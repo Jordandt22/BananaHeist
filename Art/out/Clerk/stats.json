@@ -1,0 +1,46 @@
+{
+  "name": "Clerk",
+  "triangles": 21322,
+  "parts": {
+    "Clerk": 21322
+  },
+  "size_studs": [
+    2.909,
+    1.766,
+    5.629
+  ],
+  "materials": [
+    "Bow",
+    "Brow",
+    "Freckle",
+    "Gold",
+    "Hair",
+    "Mouth",
+    "Nose",
+    "Pupil",
+    "Shirt",
+    "Shoe",
+    "Skin",
+    "Teeth",
+    "Trousers",
+    "Vest",
+    "White"
+  ],
+  "maps": [
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\Clerk\\Clerk_Color.png",
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\Clerk\\Clerk_Normal.png",
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\Clerk\\Clerk_Rough.png"
+  ],
+  "meshes": {
+    "Clerk": 21322
+  },
+  "glb": "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\Clerk\\Clerk.glb",
+  "pivots": {
+    "Clerk": [
+      0.0,
+      0.1331,
+      2.8146
+    ]
+  },
+  "seconds": 43.6
+}

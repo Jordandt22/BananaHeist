@@ -1,0 +1,19 @@
+# Image Generator
+
+## Approved character sheets
+
+The creator approved the monkey, all three guards, the teller, the manager, the elderly customer, the businessman and the young clerk. See [[character-prompts]] and Changes entries 10–13, 16, 20, 23, 24 and 26. The modeling references are in `Reference Images/characters/`.
+
+- `monkey.png` shows the tail turned aside in the back view for clarity. It points straight behind the monkey in the model, as in profile.
+- `guard_tall.png` defines the shared uniform. The long neck belongs to the character shape. Humans share a skeleton.
+- `guard_round.png` shows the short, round guard. The suggested height in entry 12 is unconfirmed.
+- `guard_burly.png` shows the broad shoulders, square jaw and rolled sleeves from the first generation. Use this sheet for 3D modeling. See [[2026-12-25 13 Burly guard approved, inner doors to widen]]. The plain-sleeve variation under `Proposals/characters/` has no approval.
+- `civilian_teller.png` defines the green uniform for the teller, young clerk and senior advisor. The manager wears a plum suit. See [[2026-12-25 16 Bank staff uniform and five more civilians]].
+- `civilian_manager.png` shows the approved smaller moustache. Per [[2026-12-25 20 Bank manager reference approved]], model it as one solid piece fixed to the head with no separate bones. Use the front view for width, as the back view looks slightly wider.
+- `civilian_old_lady.png` is the approved version 2 reference for 3D Modeling. Keep the white curls, large round glasses, four berry-coloured coat buttons and one daisy on her left. The handbag is excluded. See [[2026-12-25 23 Elderly customer reference approved]].
+- `civilian_businessman.png` is the approved version 1 reference for 3D Modeling. Keep the hair parted on his left, the thick eyebrows and two diagonal white stripes on his red tie. The briefcase is excluded. See [[2026-12-25 24 Businessman reference approved]].
+- `civilian_clerk.png` is the approved version 1 reference for 3D Modeling. Keep the tall ginger hair, big ears, freckles and nervous grin. Match the teller's uniform with two gold buttons, a blank badge on his left and dark grey trousers. See [[2026-12-25 26 Young clerk reference approved]].
+
+## Next step
+
+Wait for the next brief. The checklist in [[character-prompts]] tracks approved references. Use the approved monkey and tall guard sheets for style and the teller sheet for the green uniform. Modeling assignments are handled by the two modeling sessions.

@@ -1,0 +1,45 @@
+{
+  "name": "GuardTall",
+  "triangles": 10562,
+  "parts": {
+    "GuardTall": 10562
+  },
+  "size_studs": [
+    2.97,
+    1.593,
+    5.971
+  ],
+  "materials": [
+    "Black",
+    "Buckle",
+    "Cap",
+    "Gold",
+    "Hair",
+    "Lid",
+    "Line",
+    "Nose",
+    "Pupil",
+    "Shirt",
+    "Shoe",
+    "Skin",
+    "Trousers",
+    "White"
+  ],
+  "maps": [
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\GuardTall\\GuardTall_Color.png",
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\GuardTall\\GuardTall_Normal.png",
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\GuardTall\\GuardTall_Rough.png"
+  ],
+  "meshes": {
+    "GuardTall": 10562
+  },
+  "glb": "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\GuardTall\\GuardTall.glb",
+  "pivots": {
+    "GuardTall": [
+      0.0,
+      -0.0183,
+      2.9855
+    ]
+  },
+  "seconds": 37.0
+}

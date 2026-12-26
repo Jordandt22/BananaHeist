@@ -1,0 +1,45 @@
+{
+  "name": "Teller",
+  "triangles": 22038,
+  "parts": {
+    "Teller": 22038
+  },
+  "size_studs": [
+    2.917,
+    1.898,
+    5.205
+  ],
+  "materials": [
+    "Bow",
+    "Brow",
+    "Frame",
+    "Gold",
+    "Hair",
+    "Mouth",
+    "Nose",
+    "Pupil",
+    "Shirt",
+    "Shoe",
+    "Skin",
+    "Skirt",
+    "Vest",
+    "White"
+  ],
+  "maps": [
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\Teller\\Teller_Color.png",
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\Teller\\Teller_Normal.png",
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\Teller\\Teller_Rough.png"
+  ],
+  "meshes": {
+    "Teller": 22038
+  },
+  "glb": "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\Teller\\Teller.glb",
+  "pivots": {
+    "Teller": [
+      0.0,
+      0.1153,
+      2.6026
+    ]
+  },
+  "seconds": 42.0
+}

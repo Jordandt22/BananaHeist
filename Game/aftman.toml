@@ -1,0 +1,6 @@
+# Aftman is also installed on this PC and its "rojo" shim runs first on PATH.
+# Listing the same Rojo version here keeps both tool managers in agreement.
+# The main tool list is rokit.toml.
+
+[tools]
+rojo = "rojo-rbx/rojo@7.8.0"

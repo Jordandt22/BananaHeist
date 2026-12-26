@@ -1,0 +1,60 @@
+{
+  "name": "Drill",
+  "triangles": 9810,
+  "parts": {
+    "Drill": 9810
+  },
+  "size_studs": [
+    0.51,
+    2.046,
+    1.567
+  ],
+  "materials": [
+    "Black",
+    "Orange",
+    "Red",
+    "Silver",
+    "Steel",
+    "Well"
+  ],
+  "points": {
+    "Grip": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "BitBase": [
+      0.0,
+      -0.75,
+      0.6875
+    ],
+    "BitTip": [
+      0.0,
+      -1.4525,
+      0.6875
+    ]
+  },
+  "maps": [
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\Drill\\Drill_Color.png",
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\Drill\\Drill_Normal.png",
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\Drill\\Drill_Rough.png"
+  ],
+  "meshes": {
+    "Drill": 8436,
+    "Bit": 1374
+  },
+  "glb": "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\Drill\\Drill.glb",
+  "pivots": {
+    "Drill": [
+      0.0,
+      -0.0909,
+      0.1587
+    ],
+    "Bit": [
+      0.0,
+      -1.0987,
+      0.6875
+    ]
+  },
+  "seconds": 36.8
+}

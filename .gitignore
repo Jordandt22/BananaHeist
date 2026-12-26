@@ -1,0 +1,28 @@
+# Vendored Roblox download
+Art/vendor/
+
+# Python / Blender generated
+__pycache__/
+*.pyc
+*.blend1
+*.blend@
+Art/out/**/preview/
+Art/out/**/*.log
+Art/out/**/*_built.blend
+Art/out/**/compare_*.png
+Art/animations/out/_frames/
+
+# Obsidian per-machine state
+Vault/.obsidian/workspace.json
+Vault/.obsidian/cache
+
+# Roblox
+*.rbxl
+*.rbxlx
+*.rbxl.lock
+*.rbxlx.lock
+
+# OS
+Thumbs.db
+desktop.ini
+.env*

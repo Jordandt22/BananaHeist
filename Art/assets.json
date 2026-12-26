@@ -1,0 +1,375 @@
+{
+  "GuardTall": {
+    "uploaded": "2026-12-25",
+    "model": 138012690298280,
+    "file": "Art/out/GuardTall/rig/GuardTall_R15.glb",
+    "meshes": {
+      "Head": 76308537957436,
+      "UpperTorso": 127119992407034,
+      "LowerTorso": 100181628905711,
+      "LeftUpperArm": 102472752568857,
+      "LeftLowerArm": 105426064893059,
+      "LeftHand": 83804899234813,
+      "RightUpperArm": 116185296916320,
+      "RightLowerArm": 106301482280241,
+      "RightHand": 77141410587922,
+      "LeftUpperLeg": 99705368033091,
+      "LeftLowerLeg": 128700207263392,
+      "LeftFoot": 118138927766842,
+      "RightUpperLeg": 133884588445472,
+      "RightLowerLeg": 122923289409108,
+      "RightFoot": 105540863129492
+    },
+    "maps": {
+      "color_map": 118810536783131,
+      "normal_map": 76708660281547,
+      "roughness_map": 116640158067268,
+      "texture_pack": 79670746957066
+    },
+    "note": "All 15 parts share the maps. The importer also made MetalnessMap 91474392045910 (all metal); don't use it.",
+    "in_place": "ServerStorage.Characters.Guards.Tall (place version 16)"
+  },
+  "GuardRound": {
+    "uploaded": "2026-12-25",
+    "model": 84398106377658,
+    "file": "Art/out/GuardRound/rig/GuardRound_R15.glb",
+    "meshes": {
+      "Head": 113045014839797,
+      "UpperTorso": 126359217833078,
+      "LowerTorso": 126184050332917,
+      "LeftUpperArm": 135392685953294,
+      "LeftLowerArm": 103581669342390,
+      "LeftHand": 123924028776766,
+      "RightUpperArm": 85830168782454,
+      "RightLowerArm": 77976837719978,
+      "RightHand": 131278150917485,
+      "LeftUpperLeg": 73390621933702,
+      "LeftLowerLeg": 83785287512896,
+      "LeftFoot": 138880327280761,
+      "RightUpperLeg": 115532610855512,
+      "RightLowerLeg": 87147731957192,
+      "RightFoot": 130287163708137
+    },
+    "maps": {
+      "color_map": 78311709230333,
+      "normal_map": 77782235214553,
+      "roughness_map": 129040141022091,
+      "texture_pack": 94411889689062
+    },
+    "note": "All 15 parts share the maps. The importer also made MetalnessMap 81545930063090 (all metal); don't use it. Models 93823595135033 and 97583629410373 are earlier uploads with a smeared smile; don't use them.",
+    "in_place": "ServerStorage.Characters.Guards.Round (place version 24)"
+  },
+  "GuardBig": {
+    "uploaded": "2026-12-25",
+    "model": 77897655574706,
+    "file": "Art/out/GuardBig/rig/GuardBig_R15.glb",
+    "meshes": {
+      "Head": 116467112677436,
+      "UpperTorso": 85420323248337,
+      "LowerTorso": 86306588578183,
+      "LeftUpperArm": 137721316450379,
+      "LeftLowerArm": 135900389542597,
+      "LeftHand": 78274707222750,
+      "RightUpperArm": 93954651409071,
+      "RightLowerArm": 125267909329108,
+      "RightHand": 118666359090524,
+      "LeftUpperLeg": 103793920398708,
+      "LeftLowerLeg": 78502095749381,
+      "LeftFoot": 87257123239604,
+      "RightUpperLeg": 72780054572976,
+      "RightLowerLeg": 76028901764886,
+      "RightFoot": 134320603899205
+    },
+    "maps": {
+      "color_map": 118703332916405,
+      "normal_map": 126868188611264,
+      "roughness_map": 107439544162024
+    },
+    "note": "All 15 parts share the maps. The importer also made MetalnessMap 91187661278358 (all metal); don't use it. The model needs the attribute WideArms = true.",
+    "in_place": "ServerStorage.Characters.Guards.Big (place version 40)"
+  },
+  "Monkey": {
+    "uploaded": "2026-12-25",
+    "model": 121479088061521,
+    "file": "Art/out/Monkey/rig/Monkey_R15.glb",
+    "meshes": {
+      "Head": 74132139756358,
+      "UpperTorso": 75180976848784,
+      "LowerTorso": 75821771508101,
+      "LeftUpperArm": 122435496758228,
+      "LeftLowerArm": 108164729021117,
+      "LeftHand": 91652031989973,
+      "RightUpperArm": 131687062877938,
+      "RightLowerArm": 78869709706865,
+      "RightHand": 117734917662173,
+      "LeftUpperLeg": 122462830199207,
+      "LeftLowerLeg": 111273684472849,
+      "LeftFoot": 95741798683775,
+      "RightUpperLeg": 127527003018815,
+      "RightLowerLeg": 96899958923922,
+      "RightFoot": 94536505559263,
+      "Tail": 96226564371626
+    },
+    "maps": {
+      "color_map": 106445962097459,
+      "normal_map": 120760390947275,
+      "roughness_map": 103730443141137,
+      "texture_pack": 70575566979635
+    },
+    "note": "All 16 parts share the maps. The importer also made MetalnessMap 75757896687084 (all metal); don't use it.",
+    "in_place": "ServerStorage.Characters.Monkey (place version 20)"
+  },
+  "Bandana": {
+    "uploaded": "2026-12-25",
+    "model": 105759085970513,
+    "file": "Art/out/Bandana/Bandana.glb",
+    "meshes": {
+      "Bandana": 84552192444581
+    },
+    "maps": {
+      "color_map": 111681231972744,
+      "normal_map": 99765742166596,
+      "roughness_map": 76838928489193,
+      "texture_pack": 79411171421553
+    },
+    "tints": {
+      "blue": "#1f66f0",
+      "yellow": "#ffb81e",
+      "green": "#1fb86a",
+      "pink": "#ff7a90"
+    },
+    "note": "Near white; tinted with SurfaceAppearance.Color. The importer's MetalnessMap is cleared.",
+    "in_place": "ServerStorage.Characters.Monkey.Bandana (place version 29)"
+  },
+  "VaultDoor": {
+    "uploaded": "2026-12-25",
+    "model": 113667866333685,
+    "file": "Art/out/VaultDoor/VaultDoor.glb",
+    "note": "Two meshes, Door and Wheel, on one set of maps. Stored half turned with the pivot on the hinge pin. Don't use the importer's MetalnessMap 91187661278358 (all metal).",
+    "meshes": {
+      "Door": 96119905440625,
+      "Wheel": 110441882066786
+    },
+    "maps": {
+      "color_map": 124765502574062,
+      "normal_map": 101719528623297,
+      "roughness_map": 108221773261170
+    },
+    "in_place": "ServerStorage.Props.VaultDoor (version 59), not in the bank yet"
+  },
+  "VaultFrame": {
+    "uploaded": "2026-12-25",
+    "model": 82619344651216,
+    "file": "Art/out/VaultFrame/VaultFrame.glb",
+    "note": "Stored half turned with the pivot on the frame origin. Don't use the importer's MetalnessMap 91187661278358 (all metal).",
+    "meshes": {
+      "VaultFrame": 91322792497150
+    },
+    "maps": {
+      "color_map": 79982265333243,
+      "normal_map": 111725912593435,
+      "roughness_map": 95233401258440
+    },
+    "in_place": "ServerStorage.Props.VaultFrame (version 59), not in the bank yet"
+  },
+  "BananaCrate": {
+    "uploaded": "2026-12-25",
+    "model": 95030439548922,
+    "file": "Art/out/BananaCrate/BananaCrate.glb",
+    "meshes": {
+      "BananaCrate": 87920372262116
+    },
+    "maps": {
+      "color_map": 128553645534087,
+      "normal_map": 82284462512539,
+      "roughness_map": 105540941947504
+    },
+    "note": "The importer's MetalnessMap (91187661278358, all metal) is cleared.",
+    "in_place": "ServerStorage.Props.BananaCrate (place version 40)"
+  },
+  "Manager": {
+    "uploaded": "2026-12-25",
+    "model": 122864930890747,
+    "file": "Art/out/Manager/rig/Manager_R15.glb",
+    "note": "All 15 parts share the maps. Clear the importer's MetalnessMap.",
+    "meshes": {
+      "Head": 130593522884745,
+      "UpperTorso": 103622543792191,
+      "LowerTorso": 99907450102282,
+      "LeftUpperArm": 93272306606853,
+      "LeftLowerArm": 140690352749876,
+      "LeftHand": 95357037696814,
+      "RightUpperArm": 109882512560074,
+      "RightLowerArm": 117365699401204,
+      "RightHand": 98649883578956,
+      "LeftUpperLeg": 76527543957529,
+      "LeftLowerLeg": 139559323366884,
+      "LeftFoot": 134770782755904,
+      "RightUpperLeg": 116862221318016,
+      "RightLowerLeg": 139319112591585,
+      "RightFoot": 102786624332112
+    },
+    "maps": {
+      "color_map": 82145540789887,
+      "normal_map": 75514500231386,
+      "roughness_map": 129233596019281
+    },
+    "in_place": "ServerStorage.Characters.Manager (version 49)"
+  },
+  "LootBag": {
+    "uploaded": "2026-12-25",
+    "model": 138527689316506,
+    "file": "Art/out/LootBag/LootBag.glb",
+    "note": "One mesh. Stored half turned, so the pocket faces away from the back. Don't use the importer's MetalnessMap 126713411582362 (all metal).",
+    "meshes": {
+      "LootBag": 82083076502194
+    },
+    "maps": {
+      "color_map": 132999992734824,
+      "normal_map": 82189319250885,
+      "roughness_map": 128761003650397
+    },
+    "in_place": "ServerStorage.Props.BananaBag (version 59)"
+  },
+  "Teller": {
+    "uploaded": "2026-12-25",
+    "model": 102785112746196,
+    "file": "Art/out/Teller/rig/Teller_R15.glb",
+    "note": "All 15 parts share the maps. MetalnessMap cleared. WideArms is on. Replaces 127627502034177, whose knees came through the skirt.",
+    "meshes": {
+      "Head": 86178358662662,
+      "LeftFoot": 118315754598592,
+      "LeftHand": 103114780143889,
+      "LeftLowerArm": 121741891116078,
+      "LeftLowerLeg": 88842653511027,
+      "LeftUpperArm": 103493490083063,
+      "LeftUpperLeg": 111621964570008,
+      "LowerTorso": 102965530742364,
+      "RightFoot": 77898313908866,
+      "RightHand": 113754887733576,
+      "RightLowerArm": 127124757427708,
+      "RightLowerLeg": 88010988272101,
+      "RightUpperArm": 79688495534630,
+      "RightUpperLeg": 117260158273666,
+      "UpperTorso": 98116392055377
+    },
+    "maps": {
+      "color_map": 93813382320453,
+      "normal_map": 104733957736528,
+      "roughness_map": 96360014688269
+    },
+    "in_place": "ServerStorage.Characters.Teller, version 63"
+  },
+  "Van": {
+    "uploaded": "2026-12-25",
+    "model": 134743060351575,
+    "file": "Art/out/Van/Van.glb",
+    "note": "Seven meshes: Van, two doors with hinge pivots, four wheels. Importer's MetalnessMaps cleared. Invisible collision, the ramp and the part Bay were added in Studio, not in the upload.",
+    "meshes": {
+      "Van": 139817459056571,
+      "DoorLeft": 118544163858045,
+      "DoorRight": 82603671339250,
+      "WheelFrontLeft": 94009433420852,
+      "WheelFrontRight": 133040774569905,
+      "WheelRearLeft": 82735527595707,
+      "WheelRearRight": 99456751256100
+    },
+    "maps": {
+      "Van, doors": {
+        "color_map": 127773228478957,
+        "normal_map": 102713274747348,
+        "roughness_map": 94787949807099
+      },
+      "wheels": {
+        "color_map": 111992702728139,
+        "normal_map": 118782825911242,
+        "roughness_map": 112174948823800
+      }
+    },
+    "in_place": "ServerStorage.Props.GetawayVan, place version 61"
+  },
+  "UiImages": {
+    "uploaded": "2026-12-25",
+    "images": {
+      "Art/ui/hud-icons.png": 112417320264021,
+      "Art/ui/win-panel.png": 115860359704416,
+      "Art/ui/paper-grain.png": 123232733489842
+    },
+    "note": "Type Image. The icons are stand-ins: a final set means a new upload of hud-icons.png."
+  },
+  "Drill": {
+    "uploaded": "2026-12-25",
+    "model": 132371059127465,
+    "file": "Art/out/Drill/Drill.glb",
+    "note": "Two meshes, Drill and Bit, on one 1024 set of maps; the bit can spin. Importer's MetalnessMap cleared.",
+    "meshes": {
+      "Drill": 102496803761127,
+      "Bit": 76580916050683
+    },
+    "maps": {
+      "color_map": 104267304865600,
+      "normal_map": 76979093013543,
+      "roughness_map": 123659738375030
+    },
+    "in_place": "ServerStorage.Props.Drill, place version 61"
+  },
+  "CardReader": {
+    "uploaded": "2026-12-25",
+    "model": 131837107245398,
+    "file": "Art/out/CardReader/CardReader.glb",
+    "meshes": {
+      "CardReader": 138827818461344,
+      "Lens": 97783181572034,
+      "Keycard": 96130935459702
+    },
+    "maps": {
+      "color_map": 110958937255293,
+      "normal_map": 94245065940736,
+      "roughness_map": 131848429581644
+    },
+    "note": "Three meshes on one 1024 set of maps. Importer's MetalnessMap (128636315973594) cleared. In Studio the Lens has no SurfaceAppearance, so that KeycardService can colour it.",
+    "in_place": "ServerStorage.Props.CardReader and ServerStorage.Props.Keycard, place version 69"
+  },
+  "BananaGun": {
+    "uploaded": "2026-12-26",
+    "model": 116742964207098,
+    "file": "Art/out/BananaGun/BananaGun.glb",
+    "note": "Longer barrel and warmer yellow. One mesh on one 1024 set of maps. Replaced model 93845176412944 (versions 72 to 74).",
+    "mesh": 81465374937304,
+    "maps": {
+      "color": 72563855323566,
+      "normal": 103737079605390,
+      "roughness": 71130194373262
+    },
+    "in_place": "ServerStorage.Props.BananaGun, version 75"
+  },
+  "Clerk": {
+    "uploaded": "2026-12-26",
+    "model": 75009228913853,
+    "file": "Art/out/Clerk/rig/Clerk_R15.glb",
+    "note": "All 15 parts share the maps. MetalnessMap cleared. No WideArms.",
+    "meshes": {
+      "Head": 116322626770644,
+      "LeftFoot": 77977050278739,
+      "LeftHand": 113621477983876,
+      "LeftLowerArm": 140356578297008,
+      "LeftLowerLeg": 114660476806193,
+      "LeftUpperArm": 105202396597788,
+      "LeftUpperLeg": 123032282322025,
+      "LowerTorso": 132973173090206,
+      "RightFoot": 138966336742223,
+      "RightHand": 87671172335625,
+      "RightLowerArm": 140422332678242,
+      "RightLowerLeg": 75129407056376,
+      "RightUpperArm": 134692465601199,
+      "RightUpperLeg": 124967292533627,
+      "UpperTorso": 95668964563861
+    },
+    "maps": {
+      "color_map": 126774465797877,
+      "normal_map": 102772250191431,
+      "roughness_map": 135839213891096
+    },
+    "in_place": "ServerStorage.Characters.Clerk, version 74"
+  }
+}

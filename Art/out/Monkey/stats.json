@@ -1,0 +1,84 @@
+{
+  "name": "Monkey",
+  "triangles": 11787,
+  "parts": {
+    "Monkey": 11787
+  },
+  "size_studs": [
+    3.049,
+    2.19,
+    4.009
+  ],
+  "materials": [
+    "Body",
+    "Fur",
+    "Head",
+    "Muzzle",
+    "Nose",
+    "Skin"
+  ],
+  "points": {
+    "Waist": [
+      0.0,
+      -0.0437,
+      1.3323
+    ],
+    "Neck": [
+      0.0,
+      0.0,
+      2.2059
+    ],
+    "LeftShoulder": [
+      0.3807,
+      0.0187,
+      2.1186
+    ],
+    "LeftElbow": [
+      0.6927,
+      0.025,
+      1.7566
+    ],
+    "LeftWrist": [
+      1.0047,
+      0.025,
+      1.3947
+    ],
+    "LeftHip": [
+      0.337,
+      -0.0312,
+      1.0952
+    ],
+    "LeftKnee": [
+      0.3994,
+      -0.0312,
+      0.7083
+    ],
+    "LeftAnkle": [
+      0.4618,
+      -0.0312,
+      0.3214
+    ],
+    "TailBase": [
+      0.0,
+      0.3183,
+      1.2512
+    ]
+  },
+  "maps": [
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\Monkey\\Monkey_Color.png",
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\Monkey\\Monkey_Normal.png",
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\Monkey\\Monkey_Rough.png"
+  ],
+  "meshes": {
+    "Monkey": 11787
+  },
+  "glb": "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\Monkey\\Monkey.glb",
+  "pivots": {
+    "Monkey": [
+      0.0,
+      0.2807,
+      2.0046
+    ]
+  },
+  "seconds": 28.2
+}

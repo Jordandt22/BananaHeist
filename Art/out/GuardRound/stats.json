@@ -1,0 +1,47 @@
+{
+  "name": "GuardRound",
+  "triangles": 14138,
+  "parts": {
+    "GuardRound": 14138
+  },
+  "size_studs": [
+    3.79,
+    2.112,
+    4.778
+  ],
+  "materials": [
+    "Black",
+    "Buckle",
+    "Cap",
+    "Collar",
+    "Gold",
+    "Hair",
+    "Lid",
+    "Line",
+    "Nose",
+    "Pupil",
+    "Shirt",
+    "Shoe",
+    "Skin",
+    "Smile",
+    "Trousers",
+    "White"
+  ],
+  "maps": [
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\GuardRound\\GuardRound_Color.png",
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\GuardRound\\GuardRound_Normal.png",
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\GuardRound\\GuardRound_Rough.png"
+  ],
+  "meshes": {
+    "GuardRound": 14138
+  },
+  "glb": "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\GuardRound\\GuardRound.glb",
+  "pivots": {
+    "GuardRound": [
+      0.0,
+      -0.0466,
+      2.3892
+    ]
+  },
+  "seconds": 42.6
+}

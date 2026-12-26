@@ -1,0 +1,470 @@
+{
+ "name": "Manager",
+ "parts": {
+  "LowerTorso": {
+   "triangles": 1302,
+   "centre": [
+    -0.0,
+    1.5288,
+    -0.0862
+   ],
+   "size": [
+    2.1584,
+    0.745,
+    2.1019
+   ],
+   "bones": [
+    "LowerTorso",
+    "UpperTorso",
+    "LeftUpperLeg",
+    "RightUpperLeg"
+   ]
+  },
+  "UpperTorso": {
+   "triangles": 4183,
+   "centre": [
+    -0.0,
+    2.6505,
+    -0.122
+   ],
+   "size": [
+    2.1377,
+    1.8631,
+    2.1413
+   ],
+   "bones": [
+    "LowerTorso",
+    "UpperTorso"
+   ]
+  },
+  "Head": {
+   "triangles": 9234,
+   "centre": [
+    -0.0,
+    4.23,
+    0.0861
+   ],
+   "size": [
+    2.3324,
+    1.9,
+    1.9602
+   ],
+   "bones": [
+    "Head"
+   ]
+  },
+  "LeftUpperArm": {
+   "triangles": 300,
+   "centre": [
+    -0.8929,
+    2.7756,
+    0.18
+   ],
+   "size": [
+    0.7119,
+    0.7968,
+    0.636
+   ],
+   "bones": [
+    "LeftUpperArm",
+    "LeftLowerArm"
+   ]
+  },
+  "LeftLowerArm": {
+   "triangles": 543,
+   "centre": [
+    -1.2175,
+    2.2393,
+    0.18
+   ],
+   "size": [
+    0.757,
+    0.8055,
+    0.68
+   ],
+   "bones": [
+    "LeftUpperArm",
+    "LeftLowerArm",
+    "LeftHand"
+   ]
+  },
+  "LeftHand": {
+   "triangles": 1055,
+   "centre": [
+    -1.4624,
+    1.6573,
+    0.2019
+   ],
+   "size": [
+    0.7092,
+    0.9062,
+    0.827
+   ],
+   "bones": [
+    "LeftLowerArm",
+    "LeftHand"
+   ]
+  },
+  "LeftUpperLeg": {
+   "triangles": 195,
+   "centre": [
+    -0.4289,
+    0.9854,
+    0.0128
+   ],
+   "size": [
+    0.8579,
+    0.5832,
+    1.1022
+   ],
+   "bones": [
+    "LowerTorso",
+    "LeftUpperLeg",
+    "LeftLowerLeg",
+    "RightUpperLeg"
+   ]
+  },
+  "LeftLowerLeg": {
+   "triangles": 406,
+   "centre": [
+    -0.4319,
+    0.5558,
+    0.0387
+   ],
+   "size": [
+    0.6815,
+    0.5408,
+    0.7954
+   ],
+   "bones": [
+    "LeftUpperLeg",
+    "LeftLowerLeg"
+   ]
+  },
+  "LeftFoot": {
+   "triangles": 576,
+   "centre": [
+    -0.548,
+    0.2117,
+    -0.075
+   ],
+   "size": [
+    0.9265,
+    0.4234,
+    1.2021
+   ],
+   "bones": [
+    "LeftFoot"
+   ]
+  },
+  "RightUpperArm": {
+   "triangles": 300,
+   "centre": [
+    0.8929,
+    2.7756,
+    0.18
+   ],
+   "size": [
+    0.7119,
+    0.7968,
+    0.636
+   ],
+   "bones": [
+    "RightUpperArm",
+    "RightLowerArm"
+   ]
+  },
+  "RightLowerArm": {
+   "triangles": 543,
+   "centre": [
+    1.2175,
+    2.2393,
+    0.18
+   ],
+   "size": [
+    0.757,
+    0.8055,
+    0.68
+   ],
+   "bones": [
+    "RightUpperArm",
+    "RightLowerArm",
+    "RightHand"
+   ]
+  },
+  "RightHand": {
+   "triangles": 1055,
+   "centre": [
+    1.4624,
+    1.6573,
+    0.2019
+   ],
+   "size": [
+    0.7092,
+    0.9062,
+    0.827
+   ],
+   "bones": [
+    "RightLowerArm",
+    "RightHand"
+   ]
+  },
+  "RightUpperLeg": {
+   "triangles": 195,
+   "centre": [
+    0.4289,
+    0.9854,
+    0.0128
+   ],
+   "size": [
+    0.8579,
+    0.5832,
+    1.1022
+   ],
+   "bones": [
+    "LowerTorso",
+    "LeftUpperLeg",
+    "RightUpperLeg",
+    "RightLowerLeg"
+   ]
+  },
+  "RightLowerLeg": {
+   "triangles": 406,
+   "centre": [
+    0.4319,
+    0.5558,
+    0.0387
+   ],
+   "size": [
+    0.6815,
+    0.5408,
+    0.7954
+   ],
+   "bones": [
+    "RightUpperLeg",
+    "RightLowerLeg"
+   ]
+  },
+  "RightFoot": {
+   "triangles": 576,
+   "centre": [
+    0.548,
+    0.2117,
+    -0.075
+   ],
+   "size": [
+    0.9265,
+    0.4234,
+    1.2021
+   ],
+   "bones": [
+    "RightFoot"
+   ]
+  }
+ },
+ "joints": {
+  "Root": {
+   "parent": "HumanoidRootPart",
+   "part": "LowerTorso",
+   "at": [
+    -0.0,
+    1.5,
+    0.0
+   ]
+  },
+  "Waist": {
+   "parent": "LowerTorso",
+   "part": "UpperTorso",
+   "at": [
+    -0.0,
+    1.72,
+    0.0
+   ]
+  },
+  "Neck": {
+   "parent": "UpperTorso",
+   "part": "Head",
+   "at": [
+    -0.0,
+    3.46,
+    0.02
+   ]
+  },
+  "LeftShoulder": {
+   "parent": "UpperTorso",
+   "part": "LeftUpperArm",
+   "at": [
+    -0.74,
+    2.98,
+    0.18
+   ]
+  },
+  "LeftElbow": {
+   "parent": "LeftUpperArm",
+   "part": "LeftLowerArm",
+   "at": [
+    -1.0548,
+    2.4929,
+    0.18
+   ]
+  },
+  "LeftWrist": {
+   "parent": "LeftLowerArm",
+   "part": "LeftHand",
+   "at": [
+    -1.3587,
+    2.0225,
+    0.18
+   ]
+  },
+  "LeftHip": {
+   "parent": "LowerTorso",
+   "part": "LeftUpperLeg",
+   "at": [
+    -0.436,
+    1.2,
+    0.03
+   ]
+  },
+  "LeftKnee": {
+   "parent": "LeftUpperLeg",
+   "part": "LeftLowerLeg",
+   "at": [
+    -0.434,
+    0.76,
+    0.05
+   ]
+  },
+  "LeftAnkle": {
+   "parent": "LeftLowerLeg",
+   "part": "LeftFoot",
+   "at": [
+    -0.45,
+    0.38,
+    0.08
+   ]
+  },
+  "RightShoulder": {
+   "parent": "UpperTorso",
+   "part": "RightUpperArm",
+   "at": [
+    0.74,
+    2.98,
+    0.18
+   ]
+  },
+  "RightElbow": {
+   "parent": "RightUpperArm",
+   "part": "RightLowerArm",
+   "at": [
+    1.0548,
+    2.4929,
+    0.18
+   ]
+  },
+  "RightWrist": {
+   "parent": "RightLowerArm",
+   "part": "RightHand",
+   "at": [
+    1.3587,
+    2.0225,
+    0.18
+   ]
+  },
+  "RightHip": {
+   "parent": "LowerTorso",
+   "part": "RightUpperLeg",
+   "at": [
+    0.436,
+    1.2,
+    0.03
+   ]
+  },
+  "RightKnee": {
+   "parent": "RightUpperLeg",
+   "part": "RightLowerLeg",
+   "at": [
+    0.434,
+    0.76,
+    0.05
+   ]
+  },
+  "RightAnkle": {
+   "parent": "RightLowerLeg",
+   "part": "RightFoot",
+   "at": [
+    0.45,
+    0.38,
+    0.08
+   ]
+  }
+ },
+ "points": {
+  "HatAttachment": {
+   "part": "Head",
+   "at": [
+    -0.0,
+    5.18,
+    0.25
+   ]
+  },
+  "LeftGripAttachment": {
+   "part": "LeftHand",
+   "at": [
+    -1.5181,
+    1.4921,
+    0.1
+   ]
+  },
+  "RightGripAttachment": {
+   "part": "RightHand",
+   "at": [
+    1.5181,
+    1.4921,
+    0.1
+   ]
+  },
+  "LeftShoulderAttachment": {
+   "part": "LeftUpperArm",
+   "at": [
+    -0.8716,
+    3.1412,
+    0.18
+   ]
+  },
+  "RightShoulderAttachment": {
+   "part": "RightUpperArm",
+   "at": [
+    0.8716,
+    3.1412,
+    0.18
+   ]
+  },
+  "BodyBackAttachment": {
+   "part": "UpperTorso",
+   "at": [
+    -0.0,
+    3.2,
+    0.62
+   ]
+  }
+ },
+ "size": [
+  3.6341,
+  5.18,
+  2.2589
+ ],
+ "feet": 0.0,
+ "root": {
+  "size": [
+   2.0,
+   2.0,
+   1.0
+  ],
+  "centre": [
+   0,
+   2.4,
+   0
+  ]
+ }
+}

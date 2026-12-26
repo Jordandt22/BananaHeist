@@ -1,0 +1,138 @@
+{
+  "name": "Van",
+  "triangles": 24195,
+  "parts": {
+    "Van": 17859,
+    "WheelFrontLeft": 1584,
+    "WheelFrontRight": 1584,
+    "WheelRearLeft": 1584,
+    "WheelRearRight": 1584
+  },
+  "size_studs": [
+    8.84,
+    16.331,
+    8.95
+  ],
+  "materials": [
+    "Bay",
+    "Glass",
+    "Hub",
+    "Lens",
+    "MirrorGlass",
+    "Paint",
+    "Red",
+    "Trim",
+    "Tyre",
+    "Well",
+    "Yellow"
+  ],
+  "report": {
+    "doors": {
+      "HingeLeft": [
+        [
+          140,
+          19
+        ]
+      ],
+      "HingeRight": [
+        [
+          140,
+          19
+        ]
+      ]
+    }
+  },
+  "points": {
+    "HingeLeft": [
+      2.9,
+      8.02,
+      5.2
+    ],
+    "HingeRight": [
+      -2.9,
+      8.02,
+      5.2
+    ],
+    "BayMiddle": [
+      0.0,
+      3.3,
+      2.1
+    ],
+    "WheelFrontLeft": [
+      2.885,
+      -4.92,
+      1.58
+    ],
+    "WheelFrontRight": [
+      -2.885,
+      -4.92,
+      1.58
+    ],
+    "WheelRearLeft": [
+      2.885,
+      5.13,
+      1.58
+    ],
+    "WheelRearRight": [
+      -2.885,
+      5.13,
+      1.58
+    ]
+  },
+  "maps": [
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\Van\\Van_Color.png",
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\Van\\Van_Normal.png",
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\Van\\Van_Rough.png",
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\Van\\WheelFrontLeft_Color.png",
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\Van\\WheelFrontLeft_Normal.png",
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\Van\\WheelFrontLeft_Rough.png"
+  ],
+  "meshes": {
+    "Van": 16587,
+    "DoorLeft": 636,
+    "DoorRight": 636,
+    "WheelFrontLeft": 1584,
+    "WheelFrontRight": 1584,
+    "WheelRearLeft": 1584,
+    "WheelRearRight": 1584
+  },
+  "glb": "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\Van\\Van.glb",
+  "pivots": {
+    "Van": [
+      0.0,
+      0.0357,
+      4.95
+    ],
+    "DoorLeft": [
+      1.4538,
+      7.8198,
+      5.225
+    ],
+    "DoorRight": [
+      -1.4538,
+      7.8198,
+      5.225
+    ],
+    "WheelFrontLeft": [
+      2.9375,
+      -4.92,
+      1.58
+    ],
+    "WheelFrontRight": [
+      -2.9375,
+      -4.92,
+      1.58
+    ],
+    "WheelRearLeft": [
+      2.9375,
+      5.13,
+      1.58
+    ],
+    "WheelRearRight": [
+      -2.9375,
+      5.13,
+      1.58
+    ]
+  },
+  "seconds": 66.3
+}

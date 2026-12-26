@@ -1,0 +1,32 @@
+{
+  "name": "Bandana",
+  "triangles": 2328,
+  "parts": {
+    "Bandana": 2328
+  },
+  "size_studs": [
+    1.413,
+    1.692,
+    1.057
+  ],
+  "materials": [
+    "Cloth"
+  ],
+  "maps": [
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\Bandana\\Bandana_Color.png",
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\Bandana\\Bandana_Normal.png",
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\Bandana\\Bandana_Rough.png"
+  ],
+  "meshes": {
+    "Bandana": 2328
+  },
+  "glb": "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\Bandana\\Bandana.glb",
+  "pivots": {
+    "Bandana": [
+      -0.0002,
+      0.2983,
+      3.1596
+    ]
+  },
+  "seconds": 26.7
+}

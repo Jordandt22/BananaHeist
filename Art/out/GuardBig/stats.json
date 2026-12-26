@@ -1,0 +1,46 @@
+{
+  "name": "GuardBig",
+  "triangles": 19072,
+  "parts": {
+    "GuardBig": 19072
+  },
+  "size_studs": [
+    5.016,
+    2.654,
+    5.985
+  ],
+  "materials": [
+    "Black",
+    "Buckle",
+    "Cap",
+    "Collar",
+    "Gold",
+    "Hair",
+    "Line",
+    "Mouth",
+    "Nose",
+    "Pupil",
+    "Shirt",
+    "Shoe",
+    "Skin",
+    "Trousers",
+    "White"
+  ],
+  "maps": [
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\GuardBig\\GuardBig_Color.png",
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\GuardBig\\GuardBig_Normal.png",
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\GuardBig\\GuardBig_Rough.png"
+  ],
+  "meshes": {
+    "GuardBig": 19072
+  },
+  "glb": "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\GuardBig\\GuardBig.glb",
+  "pivots": {
+    "GuardBig": [
+      0.0,
+      0.0274,
+      2.9923
+    ]
+  },
+  "seconds": 52.0
+}

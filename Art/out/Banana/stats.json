@@ -1,0 +1,33 @@
+{
+  "name": "Banana",
+  "triangles": 204,
+  "parts": {
+    "Banana": 204
+  },
+  "size_studs": [
+    1.649,
+    0.4,
+    0.769
+  ],
+  "materials": [
+    "Peel",
+    "Tip"
+  ],
+  "maps": [
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\Banana\\Banana_Color.png",
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\Banana\\Banana_Normal.png",
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\Banana\\Banana_Rough.png"
+  ],
+  "meshes": {
+    "Banana": 204
+  },
+  "glb": "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\Banana\\Banana.glb",
+  "pivots": {
+    "Banana": [
+      0.0,
+      0.0,
+      0.1847
+    ]
+  },
+  "seconds": 19.0
+}

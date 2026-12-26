@@ -1,0 +1,39 @@
+{
+  "name": "BananaCrate",
+  "triangles": 13564,
+  "parts": {
+    "BananaCrate": 13564
+  },
+  "size_studs": [
+    6.176,
+    3.096,
+    4.728
+  ],
+  "materials": [
+    "Fill",
+    "Gold",
+    "Panel",
+    "Peel",
+    "Post",
+    "Tip",
+    "WoodX",
+    "WoodY"
+  ],
+  "maps": [
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\BananaCrate\\BananaCrate_Color.png",
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\BananaCrate\\BananaCrate_Normal.png",
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\BananaCrate\\BananaCrate_Rough.png"
+  ],
+  "meshes": {
+    "BananaCrate": 13564
+  },
+  "glb": "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\BananaCrate\\BananaCrate.glb",
+  "pivots": {
+    "BananaCrate": [
+      0.0,
+      0.0,
+      2.3642
+    ]
+  },
+  "seconds": 49.1
+}

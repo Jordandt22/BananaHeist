@@ -1,0 +1,63 @@
+{
+  "name": "CardReader",
+  "triangles": 4068,
+  "parts": {
+    "CardReader": 4068
+  },
+  "size_studs": [
+    2.476,
+    0.928,
+    1.699
+  ],
+  "materials": [
+    "Blue",
+    "CardGold",
+    "Chip",
+    "Gold",
+    "Green",
+    "Lens",
+    "Plate",
+    "Well"
+  ],
+  "points": {
+    "Lens": [
+      0.0,
+      -0.4297,
+      0.3253
+    ],
+    "Slot": [
+      0.0,
+      -0.4297,
+      -0.3173
+    ]
+  },
+  "maps": [
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\CardReader\\CardReader_Color.png",
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\CardReader\\CardReader_Normal.png",
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\CardReader\\CardReader_Rough.png"
+  ],
+  "meshes": {
+    "CardReader": 2426,
+    "Lens": 446,
+    "Keycard": 1196
+  },
+  "glb": "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\CardReader\\CardReader.glb",
+  "pivots": {
+    "CardReader": [
+      0.0,
+      -0.2701,
+      0.0
+    ],
+    "Lens": [
+      0.0,
+      -0.5161,
+      0.3253
+    ],
+    "Keycard": [
+      1.4056,
+      0.2339,
+      -0.5281
+    ]
+  },
+  "seconds": 37.2
+}

@@ -1,0 +1,132 @@
+--!strict
+-- Whether the heist is still on. Lost once every player is down. Won once a bag is in the van and
+-- everyone who is up has stood in it for the countdown: it drives off, and leaves those who are down.
+-- Clients read the workspace attributes "HeistState", "EscapeAt" (server time, during the countdown)
+-- and "HeistSeconds" (how long a won heist took), and the player attributes "AtVan" (in or beside the
+-- van) and "InVan". Starting over by itself is a placeholder until there is a lobby.
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Workspace = game:GetService("Workspace")
+
+local HeistConfig = require(ReplicatedStorage.Shared.Config.HeistConfig)
+local VanConfig = require(ReplicatedStorage.Shared.Config.VanConfig)
+local BagService = require(script.Parent.BagService)
+local GuardService = require(script.Parent.GuardService)
+local GunService = require(script.Parent.GunService)
+local HeistRules = require(script.Parent.HeistRules)
+local InjuryRules = require(script.Parent.InjuryRules)
+local InjuryService = require(script.Parent.InjuryService)
+local KeycardService = require(script.Parent.KeycardService)
+local StarService = require(script.Parent.StarService)
+local VanService = require(script.Parent.VanService)
+
+export type State = "Playing" | "Leaving" | "Won" | "Lost"
+
+local CHECK_SECONDS = 0.2
+
+local HeistService = {}
+
+local state: State = "Playing"
+local escapeAt: number? = nil
+local startedAt = 0
+
+local function setState(newState: State)
+	state = newState
+	Workspace:SetAttribute("HeistState", newState)
+	GuardService.setWatching(newState == "Playing")
+end
+
+local function setEscapeAt(time: number?)
+	escapeAt = time
+	Workspace:SetAttribute("EscapeAt", time)
+end
+
+local function begin()
+	startedAt = os.clock()
+	Workspace:SetAttribute("HeistSeconds", nil)
+	setState("Playing")
+end
+
+function HeistService.start()
+	StarService.reset()
+	GuardService.reset()
+	BagService.reset()
+	KeycardService.reset()
+	InjuryService.reset()
+	GunService.reset()
+	VanService.reset()
+	begin()
+end
+
+local function finish(result: State)
+	setEscapeAt(nil)
+	setState(result)
+	task.delay(HeistConfig.RestartSeconds, HeistService.start)
+end
+
+local function checkLost()
+	if state ~= "Playing" then
+		return
+	end
+	local downs: { boolean } = {}
+	for _, player in Players:GetPlayers() do
+		table.insert(downs, InjuryService.isDown(player))
+	end
+	if InjuryRules.everyoneDown(downs) then
+		finish("Lost")
+	end
+end
+
+-- The van drives off with whoever is in it.
+local function leave(riders: { Player })
+	setEscapeAt(nil)
+	Workspace:SetAttribute("HeistSeconds", os.clock() - startedAt)
+	VanService.leave(riders)
+	setState("Leaving")
+	task.delay(VanConfig.DoorSeconds + VanConfig.DriveSeconds, finish, "Won" :: State)
+end
+
+local function checkVan()
+	local crew: { HeistRules.Member } = {}
+	local riders: { Player } = {}
+	for _, player in Players:GetPlayers() do
+		local down = InjuryService.isDown(player)
+		local inVan = VanService.isInside(player)
+		local isUpAtVan = not down and (inVan or VanService.isBeside(player))
+		if isUpAtVan then
+			BagService.putInVan(player)
+		end
+		if inVan and not down then
+			table.insert(riders, player)
+		end
+		player:SetAttribute("AtVan", if isUpAtVan then true else nil)
+		player:SetAttribute("InVan", if inVan and not down then true else nil)
+		table.insert(crew, { down = down, inVan = inVan })
+	end
+
+	if not HeistRules.canLeave(crew, BagService.countInVan()) then
+		if escapeAt then
+			setEscapeAt(nil)
+		end
+	elseif not escapeAt then
+		setEscapeAt(Workspace:GetServerTimeNow() + HeistConfig.EscapeSeconds)
+	elseif Workspace:GetServerTimeNow() >= escapeAt then
+		leave(riders)
+	end
+end
+
+function HeistService.init()
+	StarService.reset()
+	begin()
+	InjuryService.Changed:Connect(checkLost)
+	task.spawn(function()
+		while true do
+			task.wait(CHECK_SECONDS)
+			if state == "Playing" then
+				checkVan()
+			end
+		end
+	end)
+end
+
+return HeistService

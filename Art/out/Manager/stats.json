@@ -1,0 +1,46 @@
+{
+  "name": "Manager",
+  "triangles": 20869,
+  "parts": {
+    "Manager": 20869
+  },
+  "size_studs": [
+    3.81,
+    2.259,
+    5.18
+  ],
+  "materials": [
+    "Brow",
+    "Gold",
+    "Grey",
+    "Hair",
+    "Lid",
+    "Line",
+    "Nose",
+    "Pupil",
+    "Shirt",
+    "Shoe",
+    "Skin",
+    "Suit",
+    "Tie",
+    "Vest",
+    "White"
+  ],
+  "maps": [
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\Manager\\Manager_Color.png",
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\Manager\\Manager_Normal.png",
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\Manager\\Manager_Rough.png"
+  ],
+  "meshes": {
+    "Manager": 20869
+  },
+  "glb": "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\Manager\\Manager.glb",
+  "pivots": {
+    "Manager": [
+      0.0,
+      -0.0632,
+      2.59
+    ]
+  },
+  "seconds": 45.3
+}

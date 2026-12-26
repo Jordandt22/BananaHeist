@@ -1,0 +1,52 @@
+{
+  "name": "VaultDoor",
+  "triangles": 8944,
+  "parts": {
+    "Door": 8944
+  },
+  "size_studs": [
+    13.92,
+    3.552,
+    13.44
+  ],
+  "materials": [
+    "Gold",
+    "Panel",
+    "Steel"
+  ],
+  "points": {
+    "HingePin": [
+      6.3,
+      0.792,
+      0.0
+    ],
+    "WheelMiddle": [
+      0.0,
+      -0.9,
+      0.0
+    ]
+  },
+  "maps": [
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\VaultDoor\\Door_Color.png",
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\VaultDoor\\Door_Normal.png",
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\VaultDoor\\Door_Rough.png"
+  ],
+  "meshes": {
+    "Door": 5928,
+    "Wheel": 3016
+  },
+  "glb": "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\VaultDoor\\VaultDoor.glb",
+  "pivots": {
+    "Door": [
+      0.24,
+      0.51,
+      0.0
+    ],
+    "Wheel": [
+      0.0,
+      -0.864,
+      0.0
+    ]
+  },
+  "seconds": 33.7
+}
