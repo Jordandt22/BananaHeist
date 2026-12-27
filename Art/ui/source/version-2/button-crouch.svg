@@ -1,0 +1,27 @@
+<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="48" height="48" fill="#E5E5E5"/>
+<g id="ver2 / Icons for approval">
+<rect width="1280" height="508" transform="translate(-460 -399)" fill="#3A4150"/>
+<g id="Group / Phone buttons">
+<g id="Tiles">
+<g id="Icon / Crouch">
+<g id="Sizes">
+<g id="48 px">
+<rect x="-10" y="-10" width="68" height="68" rx="34" fill="#10141C" fill-opacity="0.8"/>
+<rect x="-9.5" y="-9.5" width="67" height="67" rx="33.5" stroke="white" stroke-opacity="0.12"/>
+<g id="Crouch 48 px">
+<path id="Vector" d="M31 23C35.4183 23 39 19.4183 39 15C39 10.5817 35.4183 7 31 7C26.5817 7 23 10.5817 23 15C23 19.4183 26.5817 23 31 23Z" fill="white"/>
+<path id="Vector_2" d="M23.5 16.5C25.433 16.5 27 14.933 27 13C27 11.067 25.433 9.5 23.5 9.5C21.567 9.5 20 11.067 20 13C20 14.933 21.567 16.5 23.5 16.5Z" fill="white"/>
+<path id="Vector_3" d="M38.2 21.0998C40.0778 21.0998 41.6 19.8014 41.6 18.1998C41.6 16.5982 40.0778 15.2998 38.2 15.2998C36.3222 15.2998 34.8 16.5982 34.8 18.1998C34.8 19.8014 36.3222 21.0998 38.2 21.0998Z" fill="white"/>
+<path id="Vector_4" d="M27 24C21 25 16 29 15.5 35" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+<path id="Vector_5" d="M16 36L27 33.5L24.5 41.5H31" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+<path id="Vector_6" d="M28 26L34 32.5L36 41" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+<path id="Vector_7" d="M12.5 36C5.5 36.5 3 29.5 7 26C10 23.6 13 26.4 10.6 28.8" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</svg>

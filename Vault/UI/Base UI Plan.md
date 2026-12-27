@@ -2,6 +2,8 @@
 
 The screens version 1 needs ([[version_1_plan]]) and the open questions. What the look is, and the Figma link, are in [[UI Style and Figma Mockups]].
 
+Version 2's screens (health, ammo, stars, revive, the drill minigame) are in [[Version 2 UI Mockups]]. Look approved by the creator, 2026-12-26; built ([[2026-12-26 128 Health, ammo and star messages on screen]], [[2026-12-26 132 Drill panel on screen]]).
+
 **Built and in the game since 2026-12-25:** see [[Base UI Built]]. The table below is about the drawings.
 
 ## Screens
@@ -16,7 +18,7 @@ The screens version 1 needs ([[version_1_plan]]) and the open questions. What th
 | Objective line | Drawn in the third pass |
 | Van panel: bananas delivered, who is aboard, leave countdown | Not drawn. Place approved by the creator: under the wanted stars, only while a player is near or in the van ([[Version 1 UI]]) |
 | Filling a bag (hold to fill) | Drawn in the third pass as the action prompt with a hold circle |
-| Lobby and start | Not started; no lobby is designed yet |
+| Lobby and start | Drawn 2026-12-26 for computer and phone ([[Version 2 UI Mockups]], section "Lobby and start"; [[2026-12-26 147 Lobby and start UI mocked up]]); **look approved by the creator** ([[2026-12-26 149 Lobby and start look approved]]) |
 | Gamepad versions | Not started |
 
 **Built (2026-12-25):** the UI Builder has put the approved UI in the game ([[2026-12-25 85 Base UI switched on]]); what is built and its pictures are in [[Base UI Built]]. Where it differs from the frames is listed in that entry.
@@ -44,3 +46,4 @@ Each has a recommendation. Answers are recorded here when the creator gives them
 12. **Creator and Coding: on a phone, is aim a switch (tap on, tap off) or a hold?** Aim and shoot are both under the right thumb, so one thumb cannot hold aim and tap shoot. Recommendation: tap aim to raise the gun and show the crosshair, tap again to lower it. **Coding, 2026-12-25: agrees**; it matches the built gun, where key 1 takes it out and puts it away and the crosshair and over-the-shoulder camera stay on while it is out ([[2026-12-25 76 Banana gun built, guard feet fixed]]). **Answered by the creator, 2026-12-25: "Yes, tap switch"** ([[2026-12-25 79 Aim is a tap switch on phones]]).
 13. **UI Designer: draw the crosshair's states.** Coding's stand-in `client/GunCrosshair` has four: normal, yellow on a target, shot blocked by something, and reloading (1 second). The mockup shows only the normal one. Not asked for by the creator yet.
 14. **UI Builder: is the toolbar left out on purpose?** The approved frames and [[Version 1 UI]] have a toolbar bottom centre (banana gun, later the peel). The built pictures show none, and entry 85 does not list it as a difference. Asked 2026-12-25. **UI Builder, 2026-12-25: no, it was missed.** In the game since [[2026-12-25 92 Toolbar added]].
+15. **Creator and UI Builder: the stamina bar is blue now, so what does it do when it has run empty?** The creator, 2026-12-26: "The health bar should be red and the stamina bar should be blue" ([[2026-12-26 115 Health bar red, stamina bar blue]]). The built bar is white and turns red when run empty ([[Base UI Built]]); red now reads as health. Recommendation: blue, going pale and flashing when run empty. **Answered by the creator, 2026-12-26: yes** ([[2026-12-26 122 Empty stamina bar goes pale and flashes blue]]). Drawn on the version 2 states sheet and built.

@@ -2,7 +2,7 @@
 -- What a guard does next. Pure rules, checked by tests/GuardBrain.spec.luau.
 local GuardBrain = {}
 
--- "Down": hit by the banana gun. GuardService keeps the time; no rules apply until it is up again.
+-- "Down": knocked out by the banana gun until the next heist, or slipped on a peel. No rules apply.
 export type State = "Patrol" | "Suspicious" | "Chase" | "Search" | "Down"
 
 export type Senses = {

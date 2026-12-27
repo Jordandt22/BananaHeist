@@ -101,14 +101,24 @@ local function step()
 	end
 end
 
+-- The new character may have come while the camera was on the van; then nothing has pointed it there.
+local function giveCameraBack()
+	local camera = Workspace.CurrentCamera
+	if not camera then
+		return
+	end
+	local character = Players.LocalPlayer.Character
+	camera.CameraSubject = (character and character:FindFirstChildOfClass("Humanoid"))
+		or camera.CameraSubject
+	camera.CameraType = Enum.CameraType.Custom
+end
+
 local function update()
 	local before = trip
 	if before then
 		trip = nil
 		pose(before, 0, 0)
-		if Workspace.CurrentCamera then
-			Workspace.CurrentCamera.CameraType = Enum.CameraType.Custom
-		end
+		giveCameraBack()
 	end
 	local leftAt = Workspace:GetAttribute("LeftAt")
 	local van = CollectionService:GetTagged(MODEL_TAG)[1]

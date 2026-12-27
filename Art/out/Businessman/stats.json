@@ -1,0 +1,43 @@
+{
+  "name": "Businessman",
+  "triangles": 23631,
+  "parts": {
+    "Businessman": 23631
+  },
+  "size_studs": [
+    2.932,
+    1.528,
+    5.71
+  ],
+  "materials": [
+    "Brow",
+    "Hair",
+    "Mouth",
+    "Nose",
+    "Pupil",
+    "Shirt",
+    "Shoe",
+    "Skin",
+    "Suit",
+    "Tie",
+    "Trousers",
+    "White"
+  ],
+  "maps": [
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\Businessman\\Businessman_Color.png",
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\Businessman\\Businessman_Normal.png",
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\Businessman\\Businessman_Rough.png"
+  ],
+  "meshes": {
+    "Businessman": 23631
+  },
+  "glb": "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\Businessman\\Businessman.glb",
+  "pivots": {
+    "Businessman": [
+      0.0,
+      0.1215,
+      2.8549
+    ]
+  },
+  "seconds": 47.2
+}

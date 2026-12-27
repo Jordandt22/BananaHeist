@@ -1,9 +1,9 @@
 --!strict
--- The banana gun: everyone gets one. A shot knocks a guard down, is heard by the guards nearby and
--- raises a star. Pointing it at the manager makes him put his hands up.
+-- The banana gun: everyone gets one, with a few shots per heist. A shot hurts a guard or customer, is
+-- heard by the guards nearby and raises a star. Pointing it at the manager makes him put his hands up.
 -- The client only says which place it aims at. The server works out what is in the way.
 -- Model: ServerStorage.Props.BananaGun (a Tool with a part named Handle), else a plain yellow block.
--- Clients read the player attribute "HoldingWeapon".
+-- Clients read the player attributes "HoldingWeapon" and "Ammo" (shots left).
 local CollectionService = game:GetService("CollectionService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -14,6 +14,7 @@ local Aim = require(ReplicatedStorage.Shared.Aim)
 local GunConfig = require(ReplicatedStorage.Shared.Config.GunConfig)
 local StarConfig = require(ReplicatedStorage.Shared.Config.StarConfig)
 local Characters = require(script.Parent.Parent.Characters)
+local CivilianService = require(script.Parent.CivilianService)
 local GuardService = require(script.Parent.GuardService)
 local InjuryService = require(script.Parent.InjuryService)
 local ManagerService = require(script.Parent.ManagerService)
@@ -30,6 +31,12 @@ local GunService = {}
 
 local nextShotAt: { [Player]: number } = {}
 local nextAimAt: { [Player]: number } = {}
+local ammo: { [Player]: number } = {}
+
+local function setAmmo(player: Player, shots: number)
+	ammo[player] = shots
+	player:SetAttribute("Ammo", shots)
+end
 
 local function createGun(): Tool
 	local props = ServerStorage:FindFirstChild("Props")
@@ -156,16 +163,23 @@ end
 local function shoot(from: Vector3, point: Vector3): Vector3
 	local ending, hit = Aim.cast(from, point - from, GunConfig.Range)
 	local guard = Aim.findTagged(hit, "Guard")
+	local civilian = Aim.findTagged(hit, "Civilian")
 	if Aim.findTagged(hit, "Manager") then
 		ManagerService.holdUp(GunConfig.HandsUpSeconds)
-	else
+	elseif not civilian then
 		guard = guard or findNearMiss(from, ending)
 	end
+	StarService.raiseTo(StarConfig.ShotStars)
+	local knockedOut = false
 	if guard then
-		GuardService.knockDown(guard, GunConfig.KnockSeconds)
+		knockedOut = GuardService.hurt(guard, GunConfig.Damage, from)
+	elseif civilian then
+		knockedOut = CivilianService.hurt(civilian, GunConfig.Damage)
+	end
+	if knockedOut then
+		StarService.add()
 	end
 	GuardService.hear(from, GunConfig.NoiseRange)
-	StarService.raiseTo(StarConfig.ShotStars)
 	return ending
 end
 
@@ -181,7 +195,12 @@ function GunService.toggle(player: Player)
 	end
 end
 
--- Every gun put away (a new heist).
+-- For testing: a full gun again.
+function GunService.refill(player: Player)
+	setAmmo(player, GunConfig.Ammo)
+end
+
+-- Every gun put away and full (a new heist).
 function GunService.reset()
 	for _, player in Players:GetPlayers() do
 		local humanoid = Characters.getParts(player.Character)
@@ -189,6 +208,7 @@ function GunService.reset()
 			humanoid:UnequipTools()
 		end
 		player:SetAttribute("HoldingWeapon", nil)
+		setAmmo(player, GunConfig.Ammo)
 	end
 end
 
@@ -200,8 +220,10 @@ function GunService.init()
 		if
 			muzzle
 			and Aim.isPoint(point)
+			and (ammo[player] or 0) > 0
 			and takeTurn(nextShotAt, player, GunConfig.ReloadSeconds, RELOAD_LEEWAY)
 		then
+			setAmmo(player, ammo[player] - 1)
 			shotRemote:FireAllClients(player, shoot(muzzle, point :: Vector3))
 		end
 	end)
@@ -218,6 +240,7 @@ function GunService.init()
 	aimRemote.Parent = ReplicatedStorage
 
 	local function onPlayer(player: Player)
+		setAmmo(player, GunConfig.Ammo)
 		player.CharacterAdded:Connect(function(character)
 			giveGun(player, character)
 		end)
@@ -232,6 +255,7 @@ function GunService.init()
 	Players.PlayerRemoving:Connect(function(player)
 		nextShotAt[player] = nil
 		nextAimAt[player] = nil
+		ammo[player] = nil
 	end)
 end
 

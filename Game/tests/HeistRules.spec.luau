@@ -27,4 +27,17 @@ test("can leave someone who is down", { inVan, down }, 1, true)
 test("nobody up to drive", { downInVan }, 1, false)
 test("an empty server", {}, 1, false)
 
+local function testStart(name: string, ready: { boolean }, expected: boolean)
+	if HeistRules.canStart(ready) == expected then
+		passed += 1
+	else
+		table.insert(failures, `{name}: expected {expected}`)
+	end
+end
+
+testStart("starts alone", { true }, true)
+testStart("starts with everyone ready", { true, true, true, true }, true)
+testStart("waits for one who is not ready", { true, false, true }, false)
+testStart("does not start an empty server", {}, false)
+
 return `{passed} passed, {#failures} failed\n` .. table.concat(failures, "\n")

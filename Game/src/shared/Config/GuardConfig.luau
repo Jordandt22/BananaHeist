@@ -7,9 +7,7 @@ return table.freeze({
 	LegTimeoutSeconds = 20, -- give up on a blocked point and try the next one
 
 	ChaseSpeed = 14, -- a little slower than a player, so running away works
-	ChaseStopDistance = 4, -- studs
-	CatchDistance = 5, -- studs across the floor; keep it above ChaseStopDistance
-	CatchHeight = 6, -- studs up or down, enough for someone on the teller counter
+	ChaseStopDistance = 4, -- studs; below GuardWeaponConfig.SwingDistance
 	LoseSightSeconds = 1, -- still knows where you went just after you leave view
 	RepathSeconds = 0.5,
 

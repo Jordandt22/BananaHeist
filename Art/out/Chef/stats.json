@@ -1,0 +1,44 @@
+{
+  "name": "Chef",
+  "triangles": 21872,
+  "parts": {
+    "Chef": 21872
+  },
+  "size_studs": [
+    3.974,
+    2.387,
+    5.669
+  ],
+  "materials": [
+    "Button",
+    "Check",
+    "Hair",
+    "Hat",
+    "Jacket",
+    "Moustache",
+    "Nose",
+    "Pupil",
+    "Scarf",
+    "Shoe",
+    "Skin",
+    "Smile",
+    "White"
+  ],
+  "maps": [
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\Chef\\Chef_Color.png",
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\Chef\\Chef_Normal.png",
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\Chef\\Chef_Rough.png"
+  ],
+  "meshes": {
+    "Chef": 21872
+  },
+  "glb": "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\Chef\\Chef.glb",
+  "pivots": {
+    "Chef": [
+      0.0,
+      0.0377,
+      2.8343
+    ]
+  },
+  "seconds": 47.7
+}

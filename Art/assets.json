@@ -289,12 +289,13 @@
     "in_place": "ServerStorage.Props.GetawayVan, place version 61"
   },
   "UiImages": {
-    "uploaded": "2026-12-25",
+    "uploaded": "2026-12-25, hud-icons again 2026-12-26 (version 2 icons, then the lobby's tick and cross)",
     "images": {
-      "Art/ui/hud-icons.png": 112417320264021,
+      "Art/ui/hud-icons.png": 103671056242572,
       "Art/ui/win-panel.png": 115860359704416,
       "Art/ui/paper-grain.png": 123232733489842
     },
+    "replaced": { "Art/ui/hud-icons.png": [112417320264021, 128307920966827] },
     "note": "Type Image. The icons are stand-ins: a final set means a new upload of hud-icons.png."
   },
   "Drill": {
@@ -371,5 +372,208 @@
       "roughness_map": 135839213891096
     },
     "in_place": "ServerStorage.Characters.Clerk, version 74"
+  },
+  "OldLady": {
+    "uploaded": "2026-12-26",
+    "model": 115537580649535,
+    "file": "Art/out/OldLady/rig/OldLady_R15.glb",
+    "note": "All 15 parts share the maps. MetalnessMap cleared. No WideArms. CrouchDrop 0.15.",
+    "meshes": {
+      "Head": 85474111149887,
+      "LeftFoot": 109403716134649,
+      "LeftHand": 88901634015834,
+      "LeftLowerArm": 100464487324422,
+      "LeftLowerLeg": 101670917479956,
+      "LeftUpperArm": 127352045171823,
+      "LeftUpperLeg": 86068670780672,
+      "LowerTorso": 101111004640142,
+      "RightFoot": 130393103412411,
+      "RightHand": 97111707161355,
+      "RightLowerArm": 98401365609165,
+      "RightLowerLeg": 132710777193556,
+      "RightUpperArm": 133066724095131,
+      "RightUpperLeg": 84762174401070,
+      "UpperTorso": 72119351554568
+    },
+    "maps": {
+      "color_map": 104792755143061,
+      "normal_map": 79549574355187,
+      "roughness_map": 134549619598314
+    },
+    "in_place": "ServerStorage.Characters.Customers.OldLady, version 87"
+  },
+  "Advisor": {
+    "uploaded": "2026-12-26",
+    "model": 121817051397761,
+    "file": "Art/out/Advisor/rig/Advisor_R15.glb",
+    "note": "All 15 parts share the maps. MetalnessMap cleared. No WideArms. Model 133823729263863 is an earlier upload with a dark spot under the arms, not used.",
+    "meshes": {
+      "Head": 78682032604737,
+      "LeftFoot": 92081709647750,
+      "LeftHand": 90387891134753,
+      "LeftLowerArm": 118575202286173,
+      "LeftLowerLeg": 126900881932872,
+      "LeftUpperArm": 73198013411173,
+      "LeftUpperLeg": 128810559296927,
+      "LowerTorso": 73367339564602,
+      "RightFoot": 84309900116561,
+      "RightHand": 103955273592134,
+      "RightLowerArm": 114066902274884,
+      "RightLowerLeg": 117896191135059,
+      "RightUpperArm": 87059975985237,
+      "RightUpperLeg": 126389629800436,
+      "UpperTorso": 132472307057361
+    },
+    "maps": {
+      "color_map": 73859035063494,
+      "normal_map": 94243800089599,
+      "roughness_map": 88744571343740
+    },
+    "in_place": "ServerStorage.Characters.Advisor, version 88"
+  },
+  "GuardBaton": {
+    "uploaded": "2026-12-26",
+    "model": 121915662074726,
+    "file": "Art/out/GuardBaton/GuardBaton.glb",
+    "note": "One mesh on one 1024 set of maps. Importer's MetalnessMap cleared. Attachment Grip in the middle of the straight grip, made in Studio.",
+    "meshes": {
+      "GuardBaton": 82018280244040
+    },
+    "maps": {
+      "color_map": 136909580172464,
+      "normal_map": 127427936190248,
+      "roughness_map": 132786772185222
+    },
+    "in_place": "ServerStorage.Props.GuardBaton, version 100"
+  },
+  "Jogger": {
+    "uploaded": "2026-12-26",
+    "model": 134419726218337,
+    "file": "Art/out/Jogger/rig/Jogger_R15.glb",
+    "note": "All 15 parts share the maps. MetalnessMap cleared. No WideArms, no CrouchDrop.",
+    "meshes": {
+      "Head": 126875015529720,
+      "LeftFoot": 110416363831918,
+      "LeftHand": 134981013691844,
+      "LeftLowerArm": 95507341277499,
+      "LeftLowerLeg": 86184723773919,
+      "LeftUpperArm": 80820853452935,
+      "LeftUpperLeg": 86473556636925,
+      "LowerTorso": 117001028315658,
+      "RightFoot": 117508335116919,
+      "RightHand": 82296617733894,
+      "RightLowerArm": 89498056350294,
+      "RightLowerLeg": 139059012588403,
+      "RightUpperArm": 92978780765779,
+      "RightUpperLeg": 90671875706005,
+      "UpperTorso": 131586688731822
+    },
+    "maps": {
+      "color_map": 128710033331569,
+      "normal_map": 122776529419572,
+      "roughness_map": 87161221847551
+    },
+    "in_place": "ServerStorage.Characters.Customers.Jogger, version 100"
+  },
+  "Businessman": {
+    "uploaded": "2026-12-26",
+    "model": 78375127148880,
+    "file": "Art/out/Businessman/rig/Businessman_R15.glb",
+    "note": "All 15 parts share the maps. MetalnessMap cleared. No WideArms, no CrouchDrop.",
+    "meshes": {
+      "Head": 115665210946043,
+      "LeftFoot": 107384267283458,
+      "LeftHand": 100051242105447,
+      "LeftLowerArm": 109873799652784,
+      "LeftLowerLeg": 112621049493080,
+      "LeftUpperArm": 99430335048728,
+      "LeftUpperLeg": 109555325658198,
+      "LowerTorso": 135924111044082,
+      "RightFoot": 101457233965419,
+      "RightHand": 79830701495350,
+      "RightLowerArm": 83506751638163,
+      "RightLowerLeg": 110612322561050,
+      "RightUpperArm": 96837779111739,
+      "RightUpperLeg": 137614736953541,
+      "UpperTorso": 84874642201670
+    },
+    "maps": {
+      "color_map": 96115964380753,
+      "normal_map": 109356941474549,
+      "roughness_map": 134518472942185
+    }
+  },
+  "GuardGun": {
+    "uploaded": "2026-12-26",
+    "model": 115796016587872,
+    "file": "Art/out/GuardGun/GuardGun.glb",
+    "note": "One mesh on one 1024 set of maps. Importer's MetalnessMap cleared. Attachment Grip made in Studio, 0.0765 studs to the gun's right.",
+    "meshes": {
+      "GuardGun": 132570234293579
+    },
+    "maps": {
+      "color_map": 137443786165937,
+      "normal_map": 140047485971584,
+      "roughness_map": 73906928218380
+    },
+    "in_place": "ServerStorage.Props.GuardGun, version 112"
+  },
+  "Tourist": {
+    "uploaded": "2026-12-26",
+    "model": 73483983391056,
+    "file": "Art/out/Tourist/rig/Tourist_R15.glb",
+    "note": "All 15 parts share the maps. MetalnessMap cleared. WideArms is on. No CrouchDrop. 93840750556344 is an unused earlier upload.",
+    "meshes": {
+      "Head": 134538178347897,
+      "LeftFoot": 138210229523713,
+      "LeftHand": 111339283770452,
+      "LeftLowerArm": 74128149674573,
+      "LeftLowerLeg": 106082131775212,
+      "LeftUpperArm": 124212125841841,
+      "LeftUpperLeg": 75852736784024,
+      "LowerTorso": 77208222783298,
+      "RightFoot": 126932875262069,
+      "RightHand": 132485198066590,
+      "RightLowerArm": 99018599301511,
+      "RightLowerLeg": 94895935890305,
+      "RightUpperArm": 113074877102252,
+      "RightUpperLeg": 132528856135084,
+      "UpperTorso": 128475890459504
+    },
+    "maps": {
+      "color_map": 89105419869955,
+      "normal_map": 121297861880432,
+      "roughness_map": 97917914640981
+    },
+    "in_place": "ServerStorage.Characters.Customers.Tourist, version 113"
+  },
+  "Chef": {
+    "uploaded": "2026-12-26",
+    "model": 131474336827101,
+    "file": "Art/out/Chef/rig/Chef_R15.glb",
+    "note": "All 15 parts share the maps. MetalnessMap cleared. WideArms is on. No CrouchDrop.",
+    "meshes": {
+      "Head": 127676268518209,
+      "LeftFoot": 137460098050153,
+      "LeftHand": 119302524559198,
+      "LeftLowerArm": 102325115591213,
+      "LeftLowerLeg": 76295053799670,
+      "LeftUpperArm": 90917404966345,
+      "LeftUpperLeg": 83301308704645,
+      "LowerTorso": 130184564797699,
+      "RightFoot": 111166431858262,
+      "RightHand": 139437644923221,
+      "RightLowerArm": 110130526256452,
+      "RightLowerLeg": 71932092484981,
+      "RightUpperArm": 97049590785706,
+      "RightUpperLeg": 76862939138996,
+      "UpperTorso": 89658778782543
+    },
+    "maps": {
+      "color_map": 120734666914551,
+      "normal_map": 79958202905910,
+      "roughness_map": 80699476707736
+    },
+    "in_place": "ServerStorage.Characters.Customers.Chef, version 114"
   }
 }

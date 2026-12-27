@@ -1,0 +1,48 @@
+{
+  "name": "Tourist",
+  "triangles": 25386,
+  "parts": {
+    "Tourist": 25386
+  },
+  "size_studs": [
+    3.731,
+    2.396,
+    5.035
+  ],
+  "materials": [
+    "Band",
+    "Brow",
+    "Hair",
+    "Hat",
+    "Iris",
+    "Mouth",
+    "Nose",
+    "Pupil",
+    "Sandal",
+    "Shirt",
+    "Shorts",
+    "Skin",
+    "Sleeve",
+    "Sock",
+    "Teeth",
+    "Tongue",
+    "White"
+  ],
+  "maps": [
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\Tourist\\Tourist_Color.png",
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\Tourist\\Tourist_Normal.png",
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\Tourist\\Tourist_Rough.png"
+  ],
+  "meshes": {
+    "Tourist": 25386
+  },
+  "glb": "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\Tourist\\Tourist.glb",
+  "pivots": {
+    "Tourist": [
+      0.0,
+      -0.0567,
+      2.5174
+    ]
+  },
+  "seconds": 53.1
+}

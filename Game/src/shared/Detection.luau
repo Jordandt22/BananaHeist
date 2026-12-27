@@ -25,6 +25,16 @@ function Detection.isInCone(
 	return flatOffset.Unit:Dot(flatLook.Unit) >= math.cos(math.rad(halfAngleDegrees))
 end
 
+-- Crouching helps you go unnoticed, not shake off a guard who already spotted you.
+function Detection.getSightRange(
+	crouching: boolean,
+	spotted: boolean,
+	range: number,
+	crouchFactor: number
+): number
+	return if crouching and not spotted then range * crouchFactor else range
+end
+
 -- Whether a position is behind a body, for sneaking up on someone.
 function Detection.isBehind(body: CFrame, position: Vector3, halfAngleDegrees: number): boolean
 	return Detection.isInCone(

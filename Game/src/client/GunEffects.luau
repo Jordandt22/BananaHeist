@@ -1,26 +1,59 @@
 --!strict
--- What a shot looks and sounds like: a glossy yellow ball (Reference Images/map/banana_gun_ammo.png)
--- that flies to where the shot ended. Only for show. The sounds are stand-ins.
--- It starts at the attachment "Muzzle" in the gun's Handle, or without one at the Handle itself.
+-- What shots look and sound like. The banana gun: a glossy yellow ball
+-- (Reference Images/map/banana_gun_ammo.png) that flies to where the shot ended. The guards' gun: a
+-- slower bullet that stops at the player it hits. Only for show. The sounds are stand-ins.
+-- The ball starts at the attachment "Muzzle" in the gun's Handle, or without one at the Handle itself.
 local Debris = game:GetService("Debris")
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local TweenService = game:GetService("TweenService")
 local Workspace = game:GetService("Workspace")
 
-local BALL_SPEED = 160 -- studs per second
-local BALL_DIAMETER = 0.5 -- bigger than in the picture, or it is hard to see in flight
-local BALL_COLOR = Color3.fromRGB(255, 200, 0)
-local SHOT_SOUND = "rbxasset://sounds/Rocket shot.wav"
+local GuardWeaponConfig = require(ReplicatedStorage.Shared.Config.GuardWeaponConfig)
+
+type Shot = {
+	name: string,
+	speed: number, -- studs per second
+	size: Vector3,
+	shape: Enum.PartType,
+	color: Color3,
+	material: Enum.Material,
+	sound: string,
+	pitch: number,
+}
+
+local BALL: Shot = {
+	name = "BananaBall",
+	speed = 160,
+	size = Vector3.one * 0.5, -- bigger than in the picture, or it is hard to see in flight
+	shape = Enum.PartType.Ball,
+	color = Color3.fromRGB(255, 200, 0),
+	material = Enum.Material.SmoothPlastic,
+	sound = "rbxasset://sounds/Rocket shot.wav",
+	pitch = 1,
+}
+local BULLET: Shot = {
+	name = "Bullet",
+	speed = GuardWeaponConfig.BulletSpeed,
+	size = Vector3.new(0.9, 0.22, 0.22), -- a cylinder lies along X; long, or it is hard to see
+	shape = Enum.PartType.Cylinder,
+	color = Color3.fromRGB(150, 84, 48),
+	material = Enum.Material.Metal,
+	sound = "rbxasset://sounds/Rocket shot.wav",
+	pitch = 1.7,
+}
 local SPLAT_SOUND = "rbxasset://sounds/splat.wav"
 local HEARD_FROM = 150 -- studs
 
 local GunEffects = {}
 
-local function playSound(position: Vector3, id: string)
+local function playSound(position: Vector3, id: string, pitch: number)
 	local spot = Instance.new("Attachment")
 	spot.WorldPosition = position
 	spot.Parent = Workspace.Terrain
 	local sound = Instance.new("Sound")
 	sound.SoundId = id
+	sound.PlaybackSpeed = pitch
 	sound.RollOffMaxDistance = HEARD_FROM
 	sound.Parent = spot
 	sound:Play()
@@ -38,37 +71,65 @@ local function getMuzzle(shooter: Player): Vector3?
 	return if muzzle and muzzle:IsA("Attachment") then muzzle.WorldPosition else handle.Position
 end
 
-function GunEffects.play(shooter: Player, ending: Vector3)
-	local muzzle = getMuzzle(shooter)
-	if not muzzle then
-		return
+local function isAtPlayer(position: Vector3): boolean
+	for _, player in Players:GetPlayers() do
+		local character = player.Character
+		local root = character and character:FindFirstChild("HumanoidRootPart")
+		if
+			root
+			and root:IsA("BasePart")
+			and player:GetAttribute("Down") ~= true
+			and (root.Position - position).Magnitude <= GuardWeaponConfig.BulletRadius
+		then
+			return true
+		end
 	end
-	playSound(muzzle, SHOT_SOUND)
+	return false
+end
 
+local function launch(shot: Shot, muzzle: Vector3, ending: Vector3): (Part, Tween)
+	playSound(muzzle, shot.sound, shot.pitch)
 	local ball = Instance.new("Part")
-	ball.Name = "BananaBall"
-	ball.Shape = Enum.PartType.Ball
-	ball.Size = Vector3.one * BALL_DIAMETER
-	ball.Color = BALL_COLOR
-	ball.Material = Enum.Material.SmoothPlastic
+	ball.Name = shot.name
+	ball.Shape = shot.shape
+	ball.Size = shot.size
+	ball.Color = shot.color
+	ball.Material = shot.material
 	ball.Anchored = true
 	ball.CanCollide = false
 	ball.CanQuery = false
 	ball.CanTouch = false
-	ball.CFrame = CFrame.new(muzzle)
+	ball.CFrame = CFrame.lookAt(muzzle, ending) * CFrame.Angles(0, math.pi / 2, 0)
 	ball.Parent = Workspace
 
-	local seconds = (ending - muzzle).Magnitude / BALL_SPEED
+	local seconds = (ending - muzzle).Magnitude / shot.speed
 	local flight = TweenService:Create(
 		ball,
 		TweenInfo.new(seconds, Enum.EasingStyle.Linear),
 		{ Position = ending }
 	)
 	flight.Completed:Once(function()
+		playSound(ball.Position, SPLAT_SOUND, 1)
 		ball:Destroy()
-		playSound(ending, SPLAT_SOUND)
 	end)
 	flight:Play()
+	return ball, flight
+end
+
+function GunEffects.play(shooter: Player, ending: Vector3)
+	local muzzle = getMuzzle(shooter)
+	if muzzle then
+		launch(BALL, muzzle, ending)
+	end
+end
+
+function GunEffects.playBullet(muzzle: Vector3, ending: Vector3)
+	local bullet, flight = launch(BULLET, muzzle, ending)
+	bullet:GetPropertyChangedSignal("Position"):Connect(function()
+		if isAtPlayer(bullet.Position) then
+			flight:Cancel() -- completes it here
+		end
+	end)
 end
 
 return GunEffects

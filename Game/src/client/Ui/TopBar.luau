@@ -1,5 +1,6 @@
 --!strict
--- The top of the screen: the objective in the middle and the wanted stars on the right.
+-- The top of the screen: the objective in the middle, the wanted stars on the right, and under the
+-- objective what changed when a star was added.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
@@ -11,20 +12,34 @@ local HeistText = require(script.Parent.HeistText)
 local Icons = require(script.Parent.Icons)
 local Layout = require(script.Parent.Layout)
 local Motion = require(script.Parent.Motion)
+local Phase = require(script.Parent.Phase)
 local Theme = require(script.Parent.Theme)
 
 local STAR_SIZE = 17
 local GAP = 8 -- between the pieces, and to the top of the screen
 local PADDING_X = 13
 local STAR_OFF_TRANSPARENCY = 0.6
+local MESSAGE_SECONDS = 4
 local PLAYER_FACTS = { "Down", "CarryingBag", "HasKeycard" }
-local HEIST_FACTS =
-	{ "HeistState", "EscapeAt", "BagsInVan", "VaultOpen", "KeycardPlace", "KeycardHolder" }
+local HEIST_FACTS = {
+	"HeistState",
+	"StartAt",
+	"EscapeAt",
+	"BagsInVan",
+	"VaultOpen",
+	"KeycardPlace",
+	"KeycardHolder",
+	"DrillProgress",
+}
 
 local TopBar = {}
 
 local function getObjective(player: Player): string?
-	if Workspace:GetAttribute("HeistState") ~= "Playing" or player:GetAttribute("Down") then
+	if Phase.isGathering() then
+		return if Workspace:GetAttribute("StartAt")
+			then HeistText.Lobby.getReady
+			else HeistText.Lobby.meet
+	elseif not Phase.isPlaying() or player:GetAttribute("Down") then
 		return nil
 	end
 	local escapeAt = Workspace:GetAttribute("EscapeAt")
@@ -36,6 +51,7 @@ local function getObjective(player: Player): string?
 		keycardHolder = Workspace:GetAttribute("KeycardHolder"),
 		bagsInVan = Workspace:GetAttribute("BagsInVan") or 0,
 		secondsToEscape = escapeAt and escapeAt - Workspace:GetServerTimeNow(),
+		drillStarted = (Workspace:GetAttribute("DrillProgress") or 0) > 0,
 	})
 end
 
@@ -122,7 +138,9 @@ local function mountStars(gui: ScreenGui): (Frame, UIScale)
 	local shown = 0
 	local function render()
 		local level = Workspace:GetAttribute("Stars") or 0
-		panel.Visible = level > 0 and Workspace:GetAttribute("HeistState") ~= "Won"
+		panel.Visible = level > 0
+			and Workspace:GetAttribute("HeistState") ~= "Won"
+			and not Phase.isGathering()
 		for index, star in stars do
 			local on = index <= level
 			star.ImageColor3 = if on then Theme.Accent else Theme.Text
@@ -139,9 +157,71 @@ local function mountStars(gui: ScreenGui): (Frame, UIScale)
 	return panel, scale
 end
 
-function TopBar.mount(gui: ScreenGui)
+-- One line under the objective, for a few seconds after a star is added.
+local function mountStarMessage(gui: ScreenGui): (Frame, UIScale)
+	local player = Players.LocalPlayer
+	local scale = Instance.new("UIScale")
+	local label = Build.text({ Name = "Text", LayoutOrder = 100, TextSize = 12 })
+	local panel = Build.panel(
+		{
+			Name = "StarMessage",
+			AnchorPoint = Vector2.new(0.5, 0),
+			Visible = false,
+			Parent = gui,
+		},
+		9,
+		{
+			Build.padding(10, 5),
+			Build.list(Enum.FillDirection.Horizontal, 4),
+			scale,
+			label,
+		}
+	)
+	local stars: { ImageLabel } = {}
+	for index = 1, StarConfig.MaxStars do
+		stars[index] =
+			Build.icon(Icons.Star, 12, Theme.Accent, { LayoutOrder = index, Parent = panel })
+	end
+
+	local shown = Workspace:GetAttribute("Stars") or 0
+	local count = 0 -- of messages, so an older one does not hide a newer one
+	local function render()
+		local level = Workspace:GetAttribute("Stars") or 0
+		local text = if level > shown then HeistText.getStarMessage(level) else nil
+		shown = level
+		count += 1
+		local isPlaying = Phase.isPlaying()
+		panel.Visible = text ~= nil and isPlaying and player:GetAttribute("Down") ~= true
+		if not (text and panel.Visible) then
+			return
+		end
+		label.Text = text
+		for index, star in stars do
+			star.Visible = index <= level
+		end
+		local mine = count
+		task.delay(MESSAGE_SECONDS, function()
+			if count == mine then
+				panel.Visible = false
+			end
+		end)
+	end
+	Workspace:GetAttributeChangedSignal("Stars"):Connect(render)
+	Workspace:GetAttributeChangedSignal("HeistState"):Connect(render)
+	player:GetAttributeChangedSignal("Down"):Connect(render)
+	return panel, scale
+end
+
+-- Returns the objective's panel, for what goes under it before the heist (Lobby).
+function TopBar.mount(gui: ScreenGui): Frame
 	local objective, objectiveScale, widest = mountObjective(gui)
+	local message, messageScale = mountStarMessage(gui)
 	local stars, starsScale = mountStars(gui)
+	-- Right under the objective, however many lines that has.
+	local function placeMessage()
+		local bottom = objective.Position.Y.Offset + objective.AbsoluteSize.Y
+		message.Position = UDim2.new(0.5, 0, 0, bottom + GAP * messageScale.Scale)
+	end
 	local starsWidth = StarConfig.MaxStars * (STAR_SIZE + 4) + 14
 
 	Layout.watch(function(metrics)
@@ -161,7 +241,11 @@ function TopBar.mount(gui: ScreenGui)
 		local right = metrics.topRight - starsWidth * scale - GAP - middle
 		local room = math.max(math.min(left, right) * 2 / scale - 2 * PADDING_X, 120)
 		widest.MaxSize = Vector2.new(room, math.huge)
+		messageScale.Scale = scale
+		placeMessage()
 	end)
+	objective:GetPropertyChangedSignal("AbsoluteSize"):Connect(placeMessage)
+	return objective
 end
 
 return TopBar

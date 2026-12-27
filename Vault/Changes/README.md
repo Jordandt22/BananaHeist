@@ -1,11 +1,64 @@
 # Change log
 
-**Current state:** the general game idea is recorded in `Design/Game Overview.md`; version 1 is one complete heist (`Versions/version_1_plan.md`). Theme: cartoon classic bank. Layout approved (`Maps/Map Plan.md`). The real bank, street, round vault door and van are built in the Roblox cloud place Banana Heist (116562698789825); next: the creator plays it. Rojo setup is in `Game/` and the model pipeline in `Art/`; guard patrols and spotting are the first gameplay code (`Design/Technical Architecture.md`).
+**Current state:** the general game idea is recorded in `Design/Game Overview.md`; version 1 is one complete heist (`Versions/version_1_plan.md`). Theme: cartoon classic bank. Layout approved (`Maps/Map Plan.md`). The real bank, street, round vault door and van are built in the Roblox cloud place Banana Heist (116562698789825); the creator playtested version 1 on 2026-12-26; version 2 has started (`Versions/version_2_plan.md`), version 3 adds content and polish is for version 4. Rojo setup is in `Game/` and the model pipeline in `Art/`; guard patrols and spotting are the first gameplay code (`Design/Technical Architecture.md`).
 
 Entries are named `YYYY-MM-DD NN Short title.md`, newest at the top of the table.
 
 | Entry | Summary |
 |---|---|
+| [[2026-12-26 163 Guard bullets leave civilians unharmed]] | Only players can knock civilians out. |
+| [[2026-12-26 162 Shooting glass breaks it]] | Glass breaks when shot. |
+| [[2026-12-26 161 Ragdoll and breakable pieces in version 3]] | Both added to version 3. |
+| [[2026-12-26 160 Version 3 rules approved]] | Earnings, shop, bazooka, roll, reload. |
+| [[2026-12-26 159 Version 3 scope and version 5 goals]] | Shop, bazooka, routes, earnings; second bank in 5. |
+| [[2026-12-26 158 Version 3 is content, polish moves to 4]] | Planning only. |
+| [[2026-12-26 157 Pastry chef approved and in the place]] | Fifth customer: walks, runs, crouches scared. All version 2 customer models are in. Version 114. |
+| [[2026-12-26 156 Tourist approved and in the place]] | Fourth customer: walks, runs, crouches scared. Version 113. |
+| [[2026-12-26 155 Guard gun approved and in the place]] | The real pistol in all three guards' hands, 1.36 studs long. Version 112. |
+| [[2026-12-26 154 Lobby screen in the game]] | The approved ready screen and countdown, on computer, phone and controller. Version 110. |
+| [[2026-12-26 153 Lobby and start in the game]] | Gather in the ring, press E, 5 second countdown; plain button for now. |
+| [[2026-12-26 152 Yellow ring at the gathering spot]] | Painted on the road behind the van, version 108. |
+| [[2026-12-26 151 Peel slot on the toolbar]] | Built: right of the gun, with the number left; a tap drops a peel on a phone. Version 107. |
+| [[2026-12-26 150 Guard pistol reference approved]] | Ready to model. |
+| [[2026-12-26 149 Lobby and start look approved]] | The creator approved the lobby and start mockups and their three stand-in icons. Icons added to `Art/ui/source/version-2/`. For UI Builder to build. |
+| [[2026-12-26 148 Lobby rules approved]] | Ready on the spot, 5 second countdown. |
+| [[2026-12-26 147 Lobby and start UI mocked up]] | Five frames for gathering at the van, pressing ready and the countdown, computer and phone. Waiting for the creator's approval. |
+| [[2026-12-26 146 Gathering spot marker placed]] | Behind the van, where players appear, version 106. Ready and countdown still to be built. |
+| [[2026-12-26 145 Banana peel in the game]] | Guards slip on it for 5 seconds; plain yellow cross for now, key 2, no phone button yet. |
+| [[2026-12-26 144 Lobby and start approved]] | Gather at the van, ready up, countdown. |
+| [[2026-12-26 143 Banana peel rules approved]] | 2 per heist; guards slip for 5 seconds. |
+| [[2026-12-26 142 Stamina bar stays on screen]] | Built: always under your health, on computer and phone. Version 103. |
+| [[2026-12-26 141 Vision cones lighter]] | The creator wanted the vision cones more see-through; scared customers no longer sink into the floor. |
+| [[2026-12-26 140 Businessman approved and in the place]] | Third customer: walks, runs, crouches scared. Version 102. |
+| [[2026-12-26 139 Vision cones built, baton in use]] | Filled light shows what nearby guards see; guards hold the real baton, sized to their hands. |
+| [[2026-12-26 138 Jogger approved and in the place]] | Second customer: walks, runs, crouches scared. Version 100. |
+| [[2026-12-26 137 Guard baton approved and in the place]] | Side-handle baton in all three guards' hands, larger for the burly and round guard. Version 100. |
+| [[2026-12-26 136 Vision cone is a filled area]] | Filled area, not lines. |
+| [[2026-12-26 135 Stamina bar always shown]] | It no longer hides when not sprinting. |
+| [[2026-12-26 134 Vision cones are white, yellow and red]] | The creator's colours for the guards' vision cones: white when calm, yellow when noticing, red in a chase. For Coding to put in. |
+| [[2026-12-26 133 Drill no longer stops by itself]] | Teammates pushed the driller off the spot; now they pass through. |
+| [[2026-12-26 132 Drill panel on screen]] | Progress, heat, cool and restart on screen while drilling. Version 96. |
+| [[2026-12-26 131 Drill in the game]] | Marker placed; the whole door drilled in 30 seconds. Version 94. |
+| [[2026-12-26 130 Drill marker placed]] | The drill now works in the game, version 94. |
+| [[2026-12-26 129 Drill built]] | Loud way into the vault: 30 seconds, cool it in time, noise calls guards. Marker and panel still to come. |
+| [[2026-12-26 128 Health, ammo and star messages on screen]] | The approved version 2 UI is in, except the drill panel and peel slot. Version 92. |
+| [[2026-12-26 127 Guard baton reference approved]] | Side-handle baton, ready to model. |
+| [[2026-12-26 126 E restarts an overheated drill]] | The creator's answer: the action key E restarts an overheated drill, as drawn. |
+| [[2026-12-26 125 Version 2 mockups match the settled rules]] | Mockups checked against the creator's rules. The overheated drill now says "Restart the drill"; the 1 star message is "The guards are on alert". |
+| [[2026-12-26 124 One star message changed]] | "The guards are on alert". |
+| [[2026-12-26 123 Drill, ammo and guard health rules approved]] | Seven rules; drill still not to be built. |
+| [[2026-12-26 122 Empty stamina bar goes pale and flashes blue]] | The creator's answer for the run-empty stamina bar, instead of red. Icons confirmed approved. Not built yet. |
+| [[2026-12-26 121 Senior advisor behind the counter]] | She stands next to the teller, version 89. |
+| [[2026-12-26 120 Senior advisor approved and in the place]] | `ServerStorage.Characters.Advisor`, version 88, newer walk clips. Map Building asks the creator about her spot behind the counter. |
+| [[2026-12-26 119 Old lady in the place]] | First customer model, version 87. All six customers are old ladies until more models come. |
+| [[2026-12-26 118 Stars rise every 60 seconds]] | The creator keeps the rule: one more star every 60 seconds after the first. |
+| [[2026-12-26 117 Stars 1 to 3 and customers built]] | Customers hide at 1 star, guns at 2, two extra guards at 3. How stars go up is Coding's choice, not approved yet. |
+| [[2026-12-26 116 Version 2 UI look and icons approved]] | The creator approved the version 2 mockups and the stand-in icons. Icons exported to `Art/ui/source/version-2/`. Game rules still open. |
+| [[2026-12-26 115 Health bar red, stamina bar blue]] | The creator's colours for the two bars. Done in the mockups; the built stamina bar is still white. |
+| [[2026-12-26 114 Markers for customers and extra guards placed]] | Six routes, eight crouching spots, two arrival spots, version 82. Not used by code yet. |
+| [[2026-12-26 113 Health, baton and guard guns built]] | Health, half-health revive, 5 banana shots, three hits knock a guard out for the heist, a baton you can dodge, cork guns from 2 stars. Numbers are not approved yet. |
+| [[2026-12-26 112 Version 2 UI mocked up]] | Health, ammo, revive, stars and the drill minigame drawn in the simple style, with an icon sheet. Waiting for the creator's approval. |
+| [[2026-12-26 111 Guard weapons are realistic]] | Replaces the silly guard guns. No picture approved yet. |
 | [[2026-12-26 110 Version 1 playtested, version 2 started]] | Polish is for version 3. Version 2 may start. |
 | [[2026-12-26 109 Teller and clerk behind the counter]] | Both stand still behind the counter on a new step, version 77. |
 | [[2026-12-26 108 Banana gun with a longer barrel and warmer yellow]] | The gun the creator asked for, version 75. No code change. |

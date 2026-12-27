@@ -1,5 +1,5 @@
 --!strict
--- Studio-only text line for testing: the star level and why you look suspicious. Not the game's UI.
+-- Studio-only text line for testing: stars, health, shots, peels, the drill and why you look suspicious. Not the game's UI.
 local Players = game:GetService("Players")
 local Workspace = game:GetService("Workspace")
 
@@ -13,8 +13,8 @@ function DevHudController.init()
 	gui.ResetOnSpawn = false
 
 	local label = Instance.new("TextLabel")
-	label.AnchorPoint = Vector2.new(0.5, 0)
-	label.Position = UDim2.new(0.5, 0, 0, 4) -- under the objective line
+	label.AnchorPoint = Vector2.new(0.5, 1)
+	label.Position = UDim2.fromScale(0.5, 1) -- out of the way of the real UI
 	label.AutomaticSize = Enum.AutomaticSize.XY
 	label.BackgroundColor3 = Color3.new(0, 0, 0)
 	label.BackgroundTransparency = 0.4
@@ -26,10 +26,19 @@ function DevHudController.init()
 	local function render()
 		local stars = Workspace:GetAttribute("Stars") or 0
 		local reason = player:GetAttribute("SuspiciousReason") or "nothing suspicious"
-		label.Text = ` Stars: {stars} | {reason} | /arena /weapon /bag /card /down /calm `
+		local health, ammo = player:GetAttribute("Health") or 0, player:GetAttribute("Ammo") or 0
+		local drilled = math.round((Workspace:GetAttribute("DrillProgress") or 0) * 100)
+		local drill = `{Workspace:GetAttribute("DrillState")} {drilled}%`
+		local peels = player:GetAttribute("Peels") or 0
+		label.Text = ` Stars: {stars} | Health: {health} | Shots: {ammo} | Peels: {peels} | Drill: {drill} | {reason} `
+			.. "| /go /arena /weapon /ammo /peel /bag /card /drill /hurt /down /star /calm "
 	end
-	Workspace:GetAttributeChangedSignal("Stars"):Connect(render)
-	player:GetAttributeChangedSignal("SuspiciousReason"):Connect(render)
+	for _, name in { "Stars", "DrillState", "DrillProgress" } do
+		Workspace:GetAttributeChangedSignal(name):Connect(render)
+	end
+	for _, name in { "SuspiciousReason", "Health", "Ammo", "Peels" } do
+		player:GetAttributeChangedSignal(name):Connect(render)
+	end
 	render()
 
 	gui.Parent = player:WaitForChild("PlayerGui")

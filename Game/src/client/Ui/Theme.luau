@@ -16,7 +16,9 @@ return table.freeze({
 	Danger = Color3.fromHex("#EF4B4B"),
 	Empty = Color3.new(1, 1, 1),
 	EmptyTransparency = 0.84,
-	Stamina = Color3.fromHex("#E8EDF5"),
+	Health = Color3.fromHex("#EF4B4B"),
+	Stamina = Color3.fromHex("#4DA6FF"),
+	StaminaEmpty = Color3.fromHex("#B5D9FF"),
 	DownTint = Color3.fromHex("#1C0707"),
 	DownTintTransparency = 0.34,
 

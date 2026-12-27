@@ -1,8 +1,9 @@
 --!strict
--- The banana gun. KnockSeconds and HandsUpSeconds were approved by the creator; the rest are starting
--- numbers, to tune by playing.
+-- The banana gun. HandsUpSeconds was approved by the creator; the rest are starting numbers, to
+-- tune by playing.
 return table.freeze({
-	KnockSeconds = 10, -- a guard who was hit lies down this long
+	Damage = 34, -- three hits knock a guard out (HealthConfig.GuardHealth)
+	Ammo = 5, -- shots per player for the whole heist
 	HandsUpSeconds = 5, -- the manager stays frozen this long after the aim leaves him
 
 	Range = 100, -- studs

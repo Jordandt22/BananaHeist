@@ -4,6 +4,8 @@ local Players = game:GetService("Players")
 local ServerStorage = game:GetService("ServerStorage")
 local StarterPlayer = game:GetService("StarterPlayer")
 
+local Bodies = require(script.Parent.Parent.Bodies)
+
 local FOLDER = "Characters"
 local MODEL = "Monkey"
 local STARTER_NAME = "StarterCharacter" -- the name Roblox looks for
@@ -19,6 +21,7 @@ function PlayerModelService.init()
 	end
 	local starter = model:Clone()
 	starter.Name = STARTER_NAME
+	Bodies.markPlayer(starter)
 	starter.Parent = StarterPlayer
 
 	-- Anyone who joined before this ran already has their own avatar.

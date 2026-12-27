@@ -113,16 +113,16 @@ Do the monkey first, then `guard_tall`. Give their approved images to the later 
 
 | Name | Approved |
 |---|---|
-| `monkey` | Yes, 2026-12-25; model in the place, not the player's character yet |
+| `monkey` | Yes, 2026-12-25; model in the game, everyone plays as it |
 | `guard_tall` | Yes, 2026-12-25; model in the game |
 | `guard_round` | Yes, 2026-12-25; model in the game |
 | `guard_burly` | Yes, 2026-12-25; model in the game |
-| `civilian_teller` | Yes, 2026-12-25 |
-| `civilian_manager` | Yes, 2026-12-25 |
-| `civilian_old_lady` | Yes, 2026-12-25 |
-| `civilian_businessman` | Yes, 2026-12-25 |
+| `civilian_teller` | Yes, 2026-12-25; model in the game |
+| `civilian_manager` | Yes, 2026-12-25; model in the game |
+| `civilian_old_lady` | Yes, 2026-12-25; model in the game |
+| `civilian_businessman` | Yes, 2026-12-25; model in the game |
 | `civilian_clerk` | Yes, 2026-12-25 |
 | `civilian_advisor` | Yes, 2026-12-25 |
-| `civilian_tourist` | Yes, 2026-12-25 |
+| `civilian_tourist` | Yes, 2026-12-25; model in the game |
 | `civilian_jogger` | Yes, 2026-12-25 |
 | `civilian_chef` | Yes, 2026-12-25 |

@@ -7,14 +7,18 @@ local ActionPrompts = require(script.ActionPrompts)
 local Bars = require(script.Bars)
 local Controls = require(script.Controls)
 local CrewPanel = require(script.CrewPanel)
+local DrillPanel = require(script.DrillPanel)
+local GuardTags = require(script.GuardTags)
 local KnockedDown = require(script.KnockedDown)
 local Layout = require(script.Layout)
+local Lobby = require(script.Lobby)
 local Suspicion = require(script.Suspicion)
 local TeammateMarkers = require(script.TeammateMarkers)
 local Theme = require(script.Theme)
 local Toolbar = require(script.Toolbar)
 local TopBar = require(script.TopBar)
 local WinPanel = require(script.WinPanel)
+local WorldTag = require(script.WorldTag)
 
 local SAFE = Enum.ScreenInsets.DeviceSafeInsets
 local FULL = Enum.ScreenInsets.None
@@ -32,15 +36,21 @@ function Ui.init(actions: Controls.Actions)
 	Layout.init(hud, tint)
 
 	CrewPanel.mount(hud)
-	TopBar.mount(hud)
+	local objective = TopBar.mount(hud)
 	Controls.mount(hud, actions)
 	if actions.aim and actions.shoot then
-		Toolbar.mount(hud, actions.aim, actions.shoot)
+		Toolbar.mount(hud, actions.aim, actions.shoot, actions.peel)
+	end
+	if actions.ready then
+		Lobby.mount(hud, objective, actions.ready)
 	end
 	ActionPrompts.mount(hud, Bars.mount(hud))
+	DrillPanel.mount(hud)
 	Suspicion.mount(hud)
-	-- Safe insets, because that is where the camera measures its screen points from.
-	TeammateMarkers.mount(Layout.createGui("Teammates", Theme.Order.Markers, SAFE))
+	local markers = Layout.createGui("WorldTags", Theme.Order.Markers, SAFE)
+	WorldTag.init()
+	GuardTags.mount(markers)
+	TeammateMarkers.mount(markers)
 	KnockedDown.mount(Layout.createGui("KnockedDown", Theme.Order.Down, SAFE), tint)
 	WinPanel.mount(
 		Layout.createGui("Win", Theme.Order.Win + 1, SAFE),

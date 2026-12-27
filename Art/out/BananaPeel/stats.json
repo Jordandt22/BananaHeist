@@ -1,0 +1,34 @@
+{
+  "name": "BananaPeel",
+  "triangles": 3310,
+  "parts": {
+    "BananaPeel": 3310
+  },
+  "size_studs": [
+    2.2,
+    2.2,
+    1.019
+  ],
+  "materials": [
+    "Cut",
+    "Peel",
+    "Stem"
+  ],
+  "maps": [
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\BananaPeel\\BananaPeel_Color.png",
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\BananaPeel\\BananaPeel_Normal.png",
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\BananaPeel\\BananaPeel_Rough.png"
+  ],
+  "meshes": {
+    "BananaPeel": 3310
+  },
+  "glb": "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\BananaPeel\\BananaPeel.glb",
+  "pivots": {
+    "BananaPeel": [
+      0.0,
+      0.0,
+      0.5096
+    ]
+  },
+  "seconds": 23.6
+}

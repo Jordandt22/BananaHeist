@@ -82,7 +82,7 @@ In `Workspace.Bank`, one Model per area, same layout and sizes as the blockout.
 | Bank front, roof, alley, street | Built |
 | Round vault door, getaway van | Placed, see [[2026-12-25 89 Round vault door and van placed]] |
 | Card reader | Placed, see [[2026-12-26 98 Card reader placed, street longer]] |
-| Teller and clerk behind the counter, on a 1.5 high step | Placed, see [[2026-12-26 109 Teller and clerk behind the counter]]; x -7.2 is free for the senior advisor |
+| Teller, clerk and senior advisor behind the counter, on a 1.5 high step | Placed, see [[2026-12-26 109 Teller and clerk behind the counter]] and [[2026-12-26 121 Senior advisor behind the counter]] |
 
 ![[Bank front 2026-12-25.jpg]]
 
@@ -139,5 +139,23 @@ In `Workspace.BankMarkers`, separate from the blockout so they stay when the blo
 | `VaultDoor`, the round door (Model, `SwingDegrees` -180) | `VaultDoor` | pivot on the hinge (-14.70, 7.84, -19.91) | about 14 x 13.4 |
 | `KeycardReader`, a Model on the staff hall wall right of the vault frame | `KeycardReader` on its part `Lens` | pivot (-11.5, 3.5, -17.5) | 1.14 x 1.7 x 0.64 |
 | `ManagerRoute`, points 1 to 3 in the manager's office | `ManagerRoute` | (-45, 1, 5), (-31, 1, 5), (-34, 1, -2) | 1 x 1 x 1 |
+| `DrillSpot`, on the hall side of the vault door, see [[2026-12-26 130 Drill marker placed]]. The driller stands on the steel ramp in front, so tell Coding if the ramp changes | `DrillSpot` | (-17.3, 4.77, -18.34) | 1 x 1 x 1 |
+| `GatherSpot`, where the crew gathers and readies up, behind the van, around the `SpawnLocation`, see [[2026-12-26 146 Gathering spot marker placed]]. The painted yellow ring shows it, see [[2026-12-26 152 Yellow ring at the gathering spot]] | `GatherSpot` | (34, 5.2, 68) | 14 x 10 x 14 |
 
 The door swings on its hinge into the vault and folds back against the wall.
+
+### Customers, crouching spots and extra guards (version 2, see [[2026-12-26 114 Markers for customers and extra guards placed]])
+
+![[Version 2 spots 2026-12-26.png]]
+
+In `Workspace.BankMarkers`. Same kind of parts as the patrol routes: numbered, invisible, 1 x 1 x 1, no collisions.
+
+| Folder | Tag | Points (X, Z) |
+|---|---|---|
+| `Civilians.AtTeller`, `Civilians.AtClerk` | `CivilianRoute` | (2.4, 13.2) and (12, 13.2), facing the counter; a single point means standing there |
+| `Civilians.LeftLoop` | `CivilianRoute` | (-24, 33), (-14, 33), (-14, 21), (-24, 21) |
+| `Civilians.RightLoop` | `CivilianRoute` | (24, 33), (17, 33), (17, 21), (24, 21) |
+| `Civilians.DoorsToRightBenches` | `CivilianRoute` | (4, 35), (28, 26), (42, 26) |
+| `Civilians.DoorsToLeftBenches` | `CivilianRoute` | (-4, 35), (-28, 26), (-42, 26) |
+| `CowerSpots` | `CowerSpots` | (-39, 19), (-39, 22), (-39, 25), (-39, 28), (-39, 31), (-42, 17), (-42, 20), (-42, 34), facing the lobby |
+| `GuardArrival` | `GuardArrival` | (-110, 59), (-110, 65), at Y 0.2, facing the front doors |

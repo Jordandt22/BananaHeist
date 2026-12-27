@@ -1,45 +1,29 @@
 --!strict
--- Bends everyone who is crouching: knees bent, leaning forward, on top of the animation that is
--- playing. The arm with the banana gun goes up by as much as the body leans, so the barrel stays
+-- Bends every player who is crouching. The arm with the banana gun goes up by as much as the body leans, so the barrel stays
 -- level. A stand-in until there is a crouch animation.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
 local MovementConfig = require(ReplicatedStorage.Shared.Config.MovementConfig)
+local CrouchPose = require(script.Parent.Parent.CrouchPose)
 local JointPose = require(script.Parent.Parent.JointPose)
 
 local BLEND_SECONDS = 0.15
-local LEAN = math.rad(35)
-local KNEE = math.rad(55)
-local LOOK_UP = math.rad(28) -- the head keeps looking ahead
 local GUN_ARM = "RightShoulder"
 local LEG_SHARE = 0.73 -- how much of the drop the legs make; the lean makes the rest
+local SHAPE: CrouchPose.Shape = {
+	lean = math.rad(35),
+	knee = math.rad(55),
+	lookUp = math.rad(28),
+	drop = MovementConfig.CrouchDrop * LEG_SHARE,
+}
 
 type Pose = { joints: JointPose.JointPose, blend: number }
 
 local CrouchPoseController = {}
 
 local poses: { [Player]: Pose } = {}
-
-local function getOffset(name: string, blend: number): CFrame
-	if name == "Root" then
-		local drop = MovementConfig.CrouchDrop * LEG_SHARE
-		return CFrame.new(0, -drop * blend, 0) * CFrame.Angles(-LEAN * blend, 0, 0)
-	elseif name == "Neck" then
-		return CFrame.Angles(LOOK_UP * blend, 0, 0)
-	elseif name == GUN_ARM then
-		return CFrame.Angles(LEAN * blend, 0, 0)
-	elseif name == "LeftHip" or name == "RightHip" then
-		return CFrame.Angles((LEAN + KNEE) * blend, 0, 0)
-	elseif name == "LeftKnee" or name == "RightKnee" then
-		return CFrame.Angles(-2 * KNEE * blend, 0, 0)
-	end
-	return CFrame.Angles(KNEE * blend, 0, 0) -- the ankles keep the feet flat
-end
-
-local JOINTS =
-	{ "Root", "Neck", "LeftHip", "RightHip", "LeftKnee", "RightKnee", "LeftAnkle", "RightAnkle" }
 
 local function getPose(player: Player, character: Model): Pose
 	local pose = poses[player]
@@ -50,19 +34,11 @@ local function getPose(player: Player, character: Model): Pose
 	return pose
 end
 
-local function bend(pose: Pose, name: string)
-	local animated = pose.joints:read(name)
-	if animated then
-		pose.joints:write(name, getOffset(name, pose.blend) * animated)
-	end
-end
-
 local function apply(pose: Pose, holdsGun: boolean)
-	for _, name in JOINTS do
-		bend(pose, name)
-	end
-	if holdsGun then
-		bend(pose, GUN_ARM)
+	CrouchPose.apply(pose.joints, SHAPE, pose.blend)
+	local animated = pose.joints:read(GUN_ARM)
+	if holdsGun and animated then
+		pose.joints:write(GUN_ARM, CFrame.Angles(SHAPE.lean * pose.blend, 0, 0) * animated)
 	end
 end
 

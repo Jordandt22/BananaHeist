@@ -1,9 +1,10 @@
 --!strict
--- Whether the heist is still on. Lost once every player is down. Won once a bag is in the van and
+-- Whether the heist is on. First the crew gathers; it starts once everyone has been ready for the
+-- countdown (see LobbyService). Lost once every player is down. Won once a bag is in the van and
 -- everyone who is up has stood in it for the countdown: it drives off, and leaves those who are down.
--- Clients read the workspace attributes "HeistState", "EscapeAt" (server time, during the countdown)
--- and "HeistSeconds" (how long a won heist took), and the player attributes "AtVan" (in or beside the
--- van) and "InVan". Starting over by itself is a placeholder until there is a lobby.
+-- Clients read the workspace attributes "HeistState", "StartAt" and "EscapeAt" (server time, during
+-- the countdowns) and "HeistSeconds" (how long a won heist took), and the player attributes
+-- "AtVan" (in or beside the van) and "InVan". After a heist the crew gathers again.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
@@ -11,22 +12,27 @@ local Workspace = game:GetService("Workspace")
 local HeistConfig = require(ReplicatedStorage.Shared.Config.HeistConfig)
 local VanConfig = require(ReplicatedStorage.Shared.Config.VanConfig)
 local BagService = require(script.Parent.BagService)
+local CivilianService = require(script.Parent.CivilianService)
+local DrillService = require(script.Parent.DrillService)
 local GuardService = require(script.Parent.GuardService)
 local GunService = require(script.Parent.GunService)
 local HeistRules = require(script.Parent.HeistRules)
 local InjuryRules = require(script.Parent.InjuryRules)
 local InjuryService = require(script.Parent.InjuryService)
 local KeycardService = require(script.Parent.KeycardService)
+local LobbyService = require(script.Parent.LobbyService)
+local PeelService = require(script.Parent.PeelService)
 local StarService = require(script.Parent.StarService)
 local VanService = require(script.Parent.VanService)
 
-export type State = "Playing" | "Leaving" | "Won" | "Lost"
+export type State = "Gathering" | "Playing" | "Leaving" | "Won" | "Lost"
 
 local CHECK_SECONDS = 0.2
 
 local HeistService = {}
 
-local state: State = "Playing"
+local state: State = "Gathering"
+local startAt: number? = nil
 local escapeAt: number? = nil
 local startedAt = 0
 
@@ -34,6 +40,12 @@ local function setState(newState: State)
 	state = newState
 	Workspace:SetAttribute("HeistState", newState)
 	GuardService.setWatching(newState == "Playing")
+	LobbyService.setOpen(newState == "Gathering")
+end
+
+local function setStartAt(time: number?)
+	startAt = time
+	Workspace:SetAttribute("StartAt", time)
 end
 
 local function setEscapeAt(time: number?)
@@ -41,27 +53,39 @@ local function setEscapeAt(time: number?)
 	Workspace:SetAttribute("EscapeAt", time)
 end
 
-local function begin()
-	startedAt = os.clock()
+local function gather()
 	Workspace:SetAttribute("HeistSeconds", nil)
-	setState("Playing")
+	setState("Gathering")
 end
 
-function HeistService.start()
+-- The heist itself. Also for testing, without anyone being ready.
+function HeistService.begin()
+	if state == "Gathering" then
+		setStartAt(nil)
+		startedAt = os.clock()
+		setState("Playing")
+	end
+end
+
+-- Everything as new, with the crew back at the van.
+local function startOver()
 	StarService.reset()
 	GuardService.reset()
+	CivilianService.reset()
 	BagService.reset()
 	KeycardService.reset()
+	DrillService.reset()
+	PeelService.reset()
 	InjuryService.reset()
 	GunService.reset()
 	VanService.reset()
-	begin()
+	gather()
 end
 
 local function finish(result: State)
 	setEscapeAt(nil)
 	setState(result)
-	task.delay(HeistConfig.RestartSeconds, HeistService.start)
+	task.delay(HeistConfig.RestartSeconds, startOver)
 end
 
 local function checkLost()
@@ -84,6 +108,18 @@ local function leave(riders: { Player })
 	VanService.leave(riders)
 	setState("Leaving")
 	task.delay(VanConfig.DoorSeconds + VanConfig.DriveSeconds, finish, "Won" :: State)
+end
+
+local function checkReady()
+	if not HeistRules.canStart(LobbyService.check()) then
+		if startAt then
+			setStartAt(nil)
+		end
+	elseif not startAt then
+		setStartAt(Workspace:GetServerTimeNow() + HeistConfig.StartSeconds)
+	elseif Workspace:GetServerTimeNow() >= startAt then
+		HeistService.begin()
+	end
 end
 
 local function checkVan()
@@ -116,13 +152,15 @@ local function checkVan()
 end
 
 function HeistService.init()
-	StarService.reset()
-	begin()
+	LobbyService.init()
+	gather()
 	InjuryService.Changed:Connect(checkLost)
 	task.spawn(function()
 		while true do
 			task.wait(CHECK_SECONDS)
-			if state == "Playing" then
+			if state == "Gathering" then
+				checkReady()
+			elseif state == "Playing" then
 				checkVan()
 			end
 		end

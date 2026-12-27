@@ -102,6 +102,24 @@ local function findPathBeside(from: Vector3, goal: Vector3): { PathWaypoint }?
 	return best
 end
 
+-- The first waypoint still ahead. The guard walked on while the path was made, so starting at the
+-- beginning would send it back.
+local function findNext(waypoints: { PathWaypoint }, position: Vector3): number
+	local nearest, nearestDistance = 1, math.huge
+	for index, waypoint in waypoints do
+		local distance = flatDistance(position, waypoint.Position)
+		if distance < nearestDistance then
+			nearest, nearestDistance = index, distance
+		end
+	end
+	local here, after = waypoints[nearest], waypoints[nearest + 1]
+	if here and after then
+		local passed = (position - here.Position):Dot(after.Position - here.Position) > 0
+		return if passed then nearest + 1 else math.max(nearest, 2)
+	end
+	return math.max(nearest, 2) -- the first one is where the guard stood
+end
+
 local function computePath(self: GuardWalker, goal: Vector3)
 	self.computing = true
 	self.goal = goal
@@ -119,7 +137,7 @@ local function computePath(self: GuardWalker, goal: Vector3)
 		self.nextPathAt = os.clock() + GuardConfig.RepathSeconds
 		self.waypoints = waypoints or {} -- without a path the guard walks straight at the goal
 		self.besideGoal = beside
-		self.index = 2 -- the first waypoint is where the guard stood
+		self.index = findNext(self.waypoints, self.root.Position)
 	end)
 end
 

@@ -5,9 +5,11 @@ local Players = game:GetService("Players")
 local UserInputService = game:GetService("UserInputService")
 local Workspace = game:GetService("Workspace")
 
+local Ammo = require(script.Parent.Ammo)
 local Build = require(script.Parent.Build)
 local Icons = require(script.Parent.Icons)
 local Layout = require(script.Parent.Layout)
+local Phase = require(script.Parent.Phase)
 local Theme = require(script.Parent.Theme)
 
 local HINTS = {
@@ -36,10 +38,14 @@ export type Actions = {
 	jump: InputAction?,
 	aim: InputAction?,
 	shoot: InputAction?,
+	peel: InputAction?, -- has no thumb button: its toolbar slot is the button
+	ready: InputAction?, -- before the heist (Lobby)
 }
 type Button = { frame: TextButton, edge: UIStroke, scale: UIScale, action: InputAction, spec: Spec }
 
-local Controls = {}
+local Controls = {
+	LeftmostSpot = SPRINT.spot.X, -- where the thumb buttons start, from the aim button
+}
 
 local function createHint(order: number, key: string, text: string): Frame
 	local cap = Build.group({
@@ -88,6 +94,23 @@ local function createButton(gui: ScreenGui, action: InputAction, spec: Spec): Bu
 	return { frame = frame, edge = edge, scale = scale, action = action, spec = spec }
 end
 
+-- The shots left, on the corner of the shoot button.
+local function addAmmoBadge(button: Button)
+	local number =
+		Build.text({ FontFace = Theme.ExtraBold, TextColor3 = Theme.Panel, TextSize = 12 })
+	local badge = Build.group({
+		Name = "Shots",
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		BackgroundTransparency = 0,
+		Position = UDim2.fromScale(0.86, 0.08),
+		Parent = button.frame,
+	}, { Build.circle(), Build.padding(8, 1), number })
+	Ammo.watch(function(left, low)
+		number.Text = tostring(left)
+		badge.BackgroundColor3 = if low then Theme.Danger else Theme.Accent
+	end)
+end
+
 -- A yellow edge, like the selected item, while you crouch or sprint.
 local function setLit(edge: UIStroke, lit: boolean)
 	edge.Color = if lit then Theme.Accent else Theme.Line
@@ -113,7 +136,9 @@ function Controls.mount(gui: ScreenGui, actions: Actions)
 		table.insert(buttons, createButton(gui, actions.jump, JUMP))
 	end
 	if actions.shoot then
-		table.insert(buttons, createButton(gui, actions.shoot, SHOOT))
+		local shoot = createButton(gui, actions.shoot, SHOOT)
+		addAmmoBadge(shoot)
+		table.insert(buttons, shoot)
 	end
 	if actions.aim then
 		local aim = createButton(gui, actions.aim, AIM)
@@ -122,15 +147,19 @@ function Controls.mount(gui: ScreenGui, actions: Actions)
 		table.insert(buttons, aim)
 	end
 
+	-- Not before the heist: you cannot shoot yet.
+	local function isGunButton(button: Button): boolean
+		return button.action == actions.aim or button.action == actions.shoot
+	end
 	local function render()
 		local input = UserInputService.PreferredInput
-		local active = player:GetAttribute("Down") ~= true
-			and Workspace:GetAttribute("HeistState") == "Playing"
+		local active = player:GetAttribute("Down") ~= true and Phase.isActive()
 		hints.Visible = active and input == Enum.PreferredInput.KeyboardAndMouse
 		for _, button in buttons do
 			button.frame.Visible = active
 				and input == Enum.PreferredInput.Touch
 				and button.action.Enabled
+				and (Phase.isPlaying() or not isGunButton(button))
 		end
 	end
 	for _, button in buttons do

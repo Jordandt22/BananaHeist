@@ -1,0 +1,47 @@
+{
+  "name": "GuardGun",
+  "triangles": 7230,
+  "parts": {
+    "GuardGun": 7230
+  },
+  "size_studs": [
+    0.38,
+    1.364,
+    1.058
+  ],
+  "materials": [
+    "Frame",
+    "Panel",
+    "Slide",
+    "Well"
+  ],
+  "points": {
+    "Grip": [
+      -0.0765,
+      0.0,
+      0.0
+    ],
+    "Muzzle": [
+      0.0,
+      -1.0302,
+      0.4429
+    ]
+  },
+  "maps": [
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\GuardGun\\GuardGun_Color.png",
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\GuardGun\\GuardGun_Normal.png",
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\GuardGun\\GuardGun_Rough.png"
+  ],
+  "meshes": {
+    "GuardGun": 7230
+  },
+  "glb": "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\GuardGun\\GuardGun.glb",
+  "pivots": {
+    "GuardGun": [
+      0.0,
+      -0.3483,
+      0.1541
+    ]
+  },
+  "seconds": 36.1
+}

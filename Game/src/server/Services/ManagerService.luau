@@ -11,9 +11,11 @@ local ServerStorage = game:GetService("ServerStorage")
 local Workspace = game:GetService("Workspace")
 
 local ManagerConfig = require(ReplicatedStorage.Shared.Config.ManagerConfig)
+local Bodies = require(script.Parent.Parent.Bodies)
 local Npcs = require(script.Parent.Parent.Npcs)
 local GuardAnimator = require(script.Parent.GuardAnimator)
 local GuardWalker = require(script.Parent.GuardWalker)
+local Stroll = require(script.Parent.Stroll)
 
 local ROUTE_TAG = "ManagerRoute"
 local MANAGER_TAG = "Manager"
@@ -33,32 +35,16 @@ local function createModel(): Model
 		else Npcs.createDummy(SKIN, SUIT)
 end
 
-local function wander(model: Model, walker: GuardWalker.GuardWalker, parts: { BasePart })
-	local index, pauseLeft, legTime = 1, 0, 0
+local function wander(model: Model, stroll: Stroll.Stroll)
 	while model.Parent do
 		local dt = task.wait(THINK_SECONDS)
 		local frozen = os.clock() < frozenUntil
 		if frozen ~= (model:GetAttribute("HandsUp") == true) then
 			model:SetAttribute("HandsUp", if frozen then true else nil)
-			walker:stop()
-			legTime = 0
+			stroll:interrupt()
 		end
-		if frozen then
-			continue
-		end
-		if pauseLeft > 0 then
-			pauseLeft -= dt
-			continue
-		end
-		legTime += dt
-		if
-			walker:goTo(parts[index].Position, ManagerConfig.ArriveDistance)
-			or legTime > ManagerConfig.LegTimeoutSeconds
-		then
-			walker:stop()
-			index = index % #parts + 1
-			pauseLeft = ManagerConfig.PauseSeconds
-			legTime = 0
+		if not frozen then
+			stroll:step(dt)
 		end
 	end
 end
@@ -82,12 +68,13 @@ local function add(route: Instance, onReady: (Model) -> ())
 	humanoid.WalkSpeed = ManagerConfig.WalkSpeed
 	humanoid.DisplayDistanceType = Enum.HumanoidDisplayDistanceType.None
 	Npcs.placeOn(model, humanoid, root, parts[1])
+	Bodies.markBystander(model)
 	model:AddTag(MANAGER_TAG)
 	model.Parent = Workspace
 	root:SetNetworkOwner(nil) -- a nearby player must not steer him
 	GuardAnimator.attach(humanoid)
 	onReady(model)
-	wander(model, GuardWalker.new(humanoid, root), parts)
+	wander(model, Stroll.new(GuardWalker.new(humanoid, root), parts, ManagerConfig))
 end
 
 -- Freezes him from now on for this long.

@@ -34,6 +34,16 @@ test(
 	"Mango has the keycard. Get to the vault"
 )
 test("the card is dropped", objective({ keycardPlace = "Floor" }), "Pick up the dropped keycard")
+test(
+	"the drill is on the door",
+	objective({ keycardPlace = "Manager", drillStarted = true }),
+	"Drill the vault door open"
+)
+test(
+	"a keycard in hand beats the drill",
+	objective({ hasKeycard = true, drillStarted = true }),
+	"Open the vault with the keycard"
+)
 test("the vault is open", objective({ vaultOpen = true }), "Fill your bag in the vault")
 test(
 	"carrying beats everything but the countdown",
@@ -51,6 +61,12 @@ test(
 	"Driving off in 3"
 )
 test("a late countdown stays at 0", objective({ secondsToEscape = -0.4 }), "Driving off in 0")
+test("some are ready", HeistText.getReadyCount(2, 4), "2 of 4 ready")
+test("all are ready", HeistText.getReadyCount(4, 4), "Everyone is ready")
+test("alone and not ready", HeistText.getReadyCount(0, 1), "0 of 1 ready")
+test("three stars", HeistText.getStarMessage(3), "More guards are arriving")
+test("helped up with half", HeistText.getRevived(0.5), "Gets up with half health")
+test("helped up with some", HeistText.getRevived(0.35), "Gets up with 35% health")
 test("a hold on touch", HeistText.getTouchLabel("Fill bag", 3), "Hold to fill bag")
 test("a tap on touch", HeistText.getTouchLabel("Pick up", 0), "Pick up")
 test("a time", HeistText.formatTime(272.9), "4:32")

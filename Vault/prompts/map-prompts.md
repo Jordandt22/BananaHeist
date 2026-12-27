@@ -97,6 +97,22 @@ A silly cartoon pistol with a modern square semi-automatic handgun silhouette (a
 A single slippery banana peel lying flat on the floor, four thick floppy flaps spread out, bright yellow outside, cream inside, a small brown stem. Big enough for a guard to slip on. Shown as an object on its own; the four views are front, side, top and three-quarter.
 ```
 
+## Guard items (version 2)
+
+Guard weapons are realistic (creator, 2026-12-26), unlike the players' silly ones. Held by a guard, so attach one of the guard pictures from `characters/` and size each item for its hands.
+
+### Guard baton (`guard_baton`)
+
+```
+A realistic security guard baton: a straight matte black baton with real-world proportions, a ribbed black rubber grip, a small round end cap and a slim hand guard ring above the grip. Plain black and dark grey only, no gold or bright colours. No straps or cords.
+```
+
+### Guard pistol (`guard_gun`)
+
+```
+A realistic modern security guard handgun: a compact semi-automatic pistol with a square slide, textured grip, trigger and trigger guard, and simple sights. Matte black and dark gunmetal grey, real-world proportions. No brand names, logos or text.
+```
+
 ## Checklist
 
 Do `scene_lobby` first and give it to the later prompts as the style reference.
@@ -114,3 +130,5 @@ Do `scene_lobby` first and give it to the later prompts as the style reference.
 | `keycard` | Yes, 2026-12-25 |
 | `banana_gun` | Yes, 2026-12-25 (the all-yellow version) |
 | `banana_peel` | Yes, 2026-12-25 |
+| `guard_baton` | Yes, 2026-12-26 (side handle, navy with brass bands) |
+| `guard_gun` | Yes, 2026-12-26 |

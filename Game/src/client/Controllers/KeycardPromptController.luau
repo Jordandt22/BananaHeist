@@ -4,6 +4,7 @@
 local CollectionService = game:GetService("CollectionService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Workspace = game:GetService("Workspace")
 
 local Detection = require(ReplicatedStorage.Shared.Detection)
 local KeycardConfig = require(ReplicatedStorage.Shared.Config.KeycardConfig)
@@ -42,7 +43,10 @@ function KeycardPromptController.init()
 				setPrompt(manager, "StealKeycard", isBehind(manager, player))
 			end
 			for _, reader in CollectionService:GetTagged("KeycardReader") do
-				setPrompt(reader, "UseKeycard", player:GetAttribute("HasKeycard") == true)
+				local canUse = player:GetAttribute("HasKeycard") == true
+					and Workspace:GetAttribute("VaultOpen") ~= true -- it may have been drilled open
+					and player:GetAttribute("Drilling") ~= true -- the same key cools the drill
+				setPrompt(reader, "UseKeycard", canUse)
 			end
 			task.wait(CHECK_SECONDS)
 		end

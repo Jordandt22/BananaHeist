@@ -1,0 +1,47 @@
+{
+  "name": "OldLady",
+  "triangles": 24648,
+  "parts": {
+    "OldLady": 24648
+  },
+  "size_studs": [
+    3.062,
+    2.112,
+    4.582
+  ],
+  "materials": [
+    "Band",
+    "Brow",
+    "Button",
+    "Coat",
+    "Frame",
+    "Hair",
+    "Hat",
+    "Mouth",
+    "Nose",
+    "Petal",
+    "Pupil",
+    "Shoe",
+    "Skin",
+    "Sole",
+    "White",
+    "Yolk"
+  ],
+  "maps": [
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\OldLady\\OldLady_Color.png",
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\OldLady\\OldLady_Normal.png",
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\OldLady\\OldLady_Rough.png"
+  ],
+  "meshes": {
+    "OldLady": 24648
+  },
+  "glb": "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\OldLady\\OldLady.glb",
+  "pivots": {
+    "OldLady": [
+      0.0,
+      0.0963,
+      2.2911
+    ]
+  },
+  "seconds": 46.7
+}

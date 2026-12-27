@@ -20,20 +20,28 @@ EDGE = r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
 YELLOW = "#FFD23F"
 
 # name: (file, x, y, width, height, turn yellow into white)
-HUD_SIZE = (512, 512)
+HUD_SIZE = (640, 512)
 HUD = {
     "bag": ("hud-bag", 8, 8, 112, 112, True),
-    "card": ("hud-card", 136, 8, 112, 112, False),
-    "star": ("hud-star-on", 264, 8, 112, 112, True),
-    "bolt": ("hud-bolt", 392, 8, 112, 112, False),
-    "downArrow": ("hud-crouch", 8, 136, 112, 112, False),
+    "card": ("version-2/keycard", 136, 8, 112, 112, False),
+    "star": ("version-2/star-on", 264, 8, 112, 112, True),
+    "bolt": ("version-2/stamina", 392, 8, 112, 112, False),
+    "cool": ("version-2/button-cool", 520, 8, 112, 112, False),
+    "tick": ("version-2/button-ready", 8, 136, 112, 112, False),
     "arrow": ("arrow", 136, 136, 112, 112, False),
-    "gun": ("hud-gun", 264, 136, 112, 112, False),
-    "peel": ("hud-peel", 392, 136, 112, 112, False),
-    "aim": ("button-aim", 8, 264, 112, 112, False),
-    "jump": ("monkey-jump", 136, 264, 112, 112, False),
-    "crouch": ("monkey-crouch", 264, 264, 112, 112, False),
-    "sprint": ("monkey-sprint", 392, 264, 112, 112, False),
+    "gun": ("version-2/banana-gun", 264, 136, 112, 112, False),
+    "peel": ("version-2/banana-peel", 392, 136, 112, 112, False),
+    "cross": ("version-2/button-cancel", 520, 136, 112, 112, False),
+    "aim": ("version-2/button-aim", 8, 264, 112, 112, False),
+    "jump": ("version-2/button-jump", 136, 264, 112, 112, False),
+    "crouch": ("version-2/button-crouch", 264, 264, 112, 112, False),
+    "sprint": ("version-2/button-sprint", 392, 264, 112, 112, False),
+    "lootBag": ("version-2/loot-bag", 520, 264, 112, 112, False),
+    "heart": ("version-2/health", 8, 392, 112, 112, False),
+    "ammo": ("version-2/banana-ammo", 136, 392, 112, 112, False),
+    "helpUp": ("version-2/help-up", 264, 392, 112, 112, False),
+    "drill": ("version-2/drill", 392, 392, 112, 112, False),
+    "drillHeat": ("version-2/drill-heat", 520, 392, 112, 112, False),
 }
 WIN_SIZE = (1024, 656)  # twice the size in the frame
 WIN = {
@@ -59,6 +67,12 @@ ARROW = (
 
 def load(name: str, white: bool) -> str:
     svg = ARROW if name == "arrow" else (SOURCE / f"{name}.svg").read_text(encoding="utf-8")
+    if name.startswith("version-2/"):
+        if '<g id="' in svg:  # exported with a grey tile: keep only the drawing
+            drawing = svg[svg.rindex('<g id="') :]
+            drawing = drawing[: drawing.index("</g>") + len("</g>")]
+            svg = svg[: svg.index(">") + 1] + drawing + "</svg>"
+        name = Path(name).name
     if white:
         svg = svg.replace(YELLOW, "white")
     if name == "win-seal":  # its shine covers the outline, so draw the outline again on top
@@ -132,7 +146,7 @@ def build_preview() -> None:
         page.alpha_composite(image, spot)
     paper = Image.new("RGBA", (256, 256), "#FFF0CC")
     paper.alpha_composite(Image.open(HERE / "paper-grain.png"))
-    page.alpha_composite(paper, (640, 8))
+    page.alpha_composite(paper, (768, 8))
     page.convert("RGB").save(HERE / "preview.png")
 
 

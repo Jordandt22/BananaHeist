@@ -27,6 +27,8 @@ Before that: the creator's verdict on the second pass, relayed by Ideas & Docs (
 
 The pictures are in `UI/Mockups/`. v1 is kept only for comparison.
 
+Version 2's frames (health, ammo, stars, revive, the drill minigame and an icon sheet) are in [[Version 2 UI Mockups]]. The creator approved their look and the stand-in icons on 2026-12-26 ([[2026-12-26 116 Version 2 UI look and icons approved]]).
+
 ## The look, third pass: simple (approved by the creator, 2026-12-25)
 
 Modelled on DeadSeam's HUD, without its corner brackets and without any bank dressing.
@@ -34,8 +36,8 @@ Modelled on DeadSeam's HUD, without its corner brackets and without any bank dre
 - **Panels:** dark and see-through (#10141C at 80%), a thin light edge, softly rounded (10 px), no textures, no shadows, no outlines.
 - **Text:** Nunito for everything, Bold and ExtraBold, white on the dark panels. Dimmed grey for second lines and for a teammate who is down. Text that sits straight on the game view (the "?" and "YOU'RE DOWN") has a soft dark shadow.
 - **Accent:** banana yellow only: the selected item's edge, lit stars, the bag-fill blocks, the hold circle, the suspicion arc, the bar at the left of the objective line.
-- **Red:** only for danger: the word DOWN and the knocked-down screen.
-- **Bars:** ten small blocks. Bag fill is yellow, stamina is white. Both sit in one small panel at the bottom left: in the corner on the computer, and on a phone at the left edge just above the thumbstick (8 px gap). The creator asked for this after approving the look, relayed by Ideas & Docs: "I think for the UI the bag and stgamina should be bottom left" ([[2026-12-25 68 Bag and stamina move to bottom left]]); the frames and pictures were updated the same day.
+- **Red:** only for danger: the word DOWN and the knocked-down screen. Since 2026-12-26 red is also the health bar's colour, at the creator's request ([[2026-12-26 115 Health bar red, stamina bar blue]]).
+- **Bars:** ten small blocks. Bag fill is yellow, stamina is blue (white until 2026-12-26, when the creator asked for blue: [[2026-12-26 115 Health bar red, stamina bar blue]]). Both sit in one small panel at the bottom left: in the corner on the computer, and on a phone at the left edge just above the thumbstick (8 px gap). The creator asked for this after approving the look, relayed by Ideas & Docs: "I think for the UI the bag and stgamina should be bottom left" ([[2026-12-25 68 Bag and stamina move to bottom left]]); the frames and pictures were updated the same day.
 - **Crew status:** one row per player: bandana colour dot, name, then what they have on the right (bag, keycard) or DOWN in red.
 - **Toolbar:** dark square slots; the selected one has a yellow edge. Slot numbers only on the computer.
 - **Action prompt:** a hold circle that fills in yellow. On the computer it holds the key and sits beside the label; on a phone it is a 64 px round button near the right thumb with the label above it.
@@ -117,10 +119,12 @@ The third pass has its own Figma variables, in the collection "Simple HUD colour
 | hud-line | #FFFFFF at 12% | Panel and slot edges |
 | hud-text | #FFFFFF | Text |
 | hud-text-dim | #B8C0CC | Second lines, a downed teammate's name |
-| hud-accent | #FFD23F | Selected slot, lit stars, bag fill, hold circle, suspicion |
+| hud-accent | #FFD23F | Selected slot, lit stars, bag fill, hold circle, suspicion, and a guard's vision cone while noticing you (white when calm, hud-danger red in a chase; the creator, 2026-12-26) |
 | hud-danger | #EF4B4B | DOWN, the knocked-down rule |
 | hud-seg-empty | #FFFFFF at 16% | Empty bar blocks, key caps |
-| hud-stamina | #E8EDF5 | Stamina blocks |
+| hud-stamina | #4DA6FF | Stamina blocks. Blue at the creator's request, 2026-12-26; was #E8EDF5 |
+| hud-health | #EF4B4B | Health blocks and the crew list's health lines. Red at the creator's request, 2026-12-26; first drawn green |
+| hud-stamina-empty | #B5D9FF | Stamina blocks and bolt after the bar has run empty; they flash. The creator's answer, 2026-12-26 |
 | bandana-blue, -red, -green, -purple | #3B82F6, #EF4444, #22C55E, #A855F7 | Crew dots; stand-ins until the real bandana colours are given |
 
 ## Not in the look test

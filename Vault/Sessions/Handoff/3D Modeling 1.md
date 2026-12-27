@@ -2,13 +2,64 @@
 
 Updated 2026-12-26.
 
-**Studio order (2026-12-26):** this session finished at version 75 (new banana gun) and gave Studio to Map Building, who places the teller and the clerk.
+**Studio order (2026-12-26):** this session finished at version 113 (tourist) and told Coding and 3D Modeling 2 that Studio is free.
 
 **Studio pitfalls:**
 - The importer turns every GLB half round about Y: glTF (x, y, z) arrives as (-x, y, -z).
 - `CollisionFidelity` only sticks when it is set after the part is in the place.
 - `TextChannel:SendAsync("/bag")` from `execute_luau` runs the command but never returns: put it in `task.spawn`.
 - The game's walk clip lifts the thighs far higher than the `walk` pose of `rig15.py`. Try new characters on the real clips in Play.
+
+## The tourist (`Tourist`): in the place, version 113 ([[2026-12-26 156 Tourist approved and in the place]])
+
+- Script `Art/build/Tourist.py`, 5.04 studs to the top of his hat, 25,386 triangles, one 1024 texture set. Rigged model: `Art/out/Tourist/rig/Tourist_R15.glb`. The sheet the creator approved: `Art/out/Tourist/look_for_approval.png`.
+- `ServerStorage.Characters.Customers.Tourist`, model 73483983391056, with `WideArms` and without `CrouchDrop`. The first upload, 93840750556344, is not used: see the next line.
+- **The older walk and run clips tilt the head back up to 23 degrees against the chest, and 8 sideways.** `Art/kit/clips.json` has no head angles, so no Blender test saw it: in Play you looked through his neck. His neck and the shirt under his chin now stay whole, and the walk and run poses in his script tilt the head. Do the same for every character with `WideArms`.
+- He needs `WideArms`: with the newer clips his hands go up to 0.25 studs into his belly (13 of 16 walk frames), with the older ones never (0 of 31).
+- Shirt and sleeves stay whole under each other: trimming the hidden faces left black holes when an arm lifted.
+- Skin under sleeves, collar and shorts gets little painted shadow (`slides` in `materials()`): the cloth slides over it, and the shadow showed as an orange edge in Play.
+- The bend at his waist is spread over the whole belly. A sharp one squashed the lower flowers when he leaned forward.
+- Coding reports, through 3D Modeling 2 (2026-12-26, one player in Play, after entry 156): knocked out with three hits, he lies flat on the floor and looks right, no script errors. Still not tested: two players, a phone.
+- For the next bake: specks of shirt show through the skin in his collar when his head tilts back (from about 4 studs away, not from 9). `Chest` lies only 0.005 studs off the shirt; lift its upper rows more.
+- Tip from 3D Modeling 2 (pastry chef, not tried here): a tight corner between jaw and neck shows a zigzag of hard edges when the head tips back, because of the 50 degree edge rule. A blend of 0.24 between skull and neck was smooth; the tourist has 0.03.
+- Not told to Map Building yet, that session was closed: hiding spots 1 to 5 are 3.0 studs apart, and his raised hand goes into the hand of the customer beside him. About 3.6 would clear it.
+- His texture pack is 137432019868072 (made 2026-12-26 at about 12:17 UTC); it printed "No asset content representation found" in Play, and he looked right.
+- Unbaked pose pictures from `rig15.py` let painted patterns slip over the cloth, because the paint reads the posed position. The sheet's pose pictures were made with the paint held to the resting shape; the baked model does not have this.
+
+## Next: the banana peel (`BananaPeel`): previews made, waiting for the creator's approval
+
+- Asked for by Ideas & Docs and Coding on 2026-12-26, after the tourist. The creator approved its rules ([[2026-12-26 143 Banana peel rules approved]]) and its picture, `Reference Images/map/banana_peel.png`; the 3D look still needs the usual previews and the creator's approval.
+- What Coding needs: a Model at `ServerStorage.Props.BananaPeel` with a PrimaryPart as high as the whole peel, pivot in its middle, up along +Y, about 2.2 studs wide ([[Technical Architecture]], "Swapping in the real banana peel"). The code turns collisions off. Until then the game shows a plain yellow cross.
+- In Play: `/peel` gives 2 new ones, key 2 drops one. Coding says a heist will soon start only when everyone is ready; `/go` starts it at once.
+- Model `Art/build/BananaPeel.py`, not baked, not uploaded, nothing in Studio. Sheet for the creator: `Art/out/BananaPeel/approval.png`, sent 2026-12-26. One mesh, 3,310 triangles, 2.2 x 2.2 x 1.02 studs, one 512 texture set. `holes.py --unbaked`: 0 see-through looks, also close to the stem.
+- One difference from the drawing, on purpose: the end of every petal is cream. The drawing shows that in three views, but its side view has the petal facing the viewer yellow down to the floor.
+- After a yes: ask 3D Modeling 2 for the bake turn, bake, `uvcheck.py`, upload, place, Play test, records, tell Coding.
+
+## The businessman (`Businessman`): in the place, version 102 ([[2026-12-26 140 Businessman approved and in the place]])
+
+- Script `Art/build/Businessman.py`, 5.71 studs tall, 23,631 triangles, one 1024 texture set. Rigged model: `Art/out/Businessman/rig/Businessman_R15.glb`. The sheet the creator approved: `Art/out/Businessman/look_for_approval.png`.
+- `ServerStorage.Characters.Customers.Businessman`, model 78375127148880. No `WideArms`, no `CrouchDrop`: his short jacket bends at the waist, and `CrouchDrop` would switch on the stiff-coat pose.
+- The colours are the picture's own values; in the lobby they look like the picture. Blender's preview looks paler.
+- Crouching scared, his soles are 0.108 studs in the floor (jogger 0.009 in, old lady 0.024 above). `CivilianPoseController` takes the drop from the leg lengths, as if hip, knee and ankle were in one line. Coding reports this fixed (2026-12-26, after version 102): businessman and jogger 0.000, old lady still 0.024 above. Not looked at by this session. Nothing to change on the model.
+- `clipcheck.py` picks the biggest piece as "the coat", which on him is the trousers: its shoe and leg numbers mean nothing for him. The jacket is the piece from z 2.12 to 3.54.
+- Eyes: a soft dent for each eye. A hard socket folds in QuadriFlow.
+- His texture pack is 119053384093874 (made 2026-12-26 at 11:04 UTC); it printed "No asset content representation found" in Play, and he looked right.
+
+## The old lady (`OldLady`): in the place, version 87 ([[2026-12-26 119 Old lady in the place]])
+
+- First of the version 2 customers. Split with 3D Modeling 2, as Ideas & Docs suggested: this session takes the old lady, businessman and tourist; 3D Modeling 2 the jogger and chef after the senior advisor.
+- Script `Art/build/OldLady.py`, 4.6 studs to the top of her hat, 24,648 triangles, one 1024 texture set. Rigged model: `Art/out/OldLady/rig/OldLady_R15.glb`. The sheet the creator approved: `Art/out/OldLady/look_for_approval.png`.
+- `ServerStorage.Characters.Customers.OldLady`, model 115537580649535, attribute `CrouchDrop` 0.15. Each model in that folder is used in turn.
+- Her pink (`#ea6079`) matches the picture under the lobby lamps. Outdoors it turns magenta; a warmer pink that is right outdoors turns salmon in the lobby. **Match customers' colours in the lobby**, on balls in a `TEMP_` folder at about (0, 3.5, 27).
+- A painted shadow under a sleeve stays on the coat as a dark V when the arm lifts. `under_arm` in `materials()` fades it there; the coat's shadow reach is 0.08. Do the same for the businessman and tourist.
+- The box around a tilted shoe looks up to 0.2 studs too low. Judge feet on the floor with pictures at floor level.
+- Coding reports (2026-12-26, Play): shot, she lies on her back, and she is up again after `/calm`. Coding knows that her hands end beside her head in the stand-in crouch.
+- No `WideArms`: she needs the newer clips. With the older ones her shoes come through the coat in 14 of 31 frames, with the newer ones in 2 of 32, by 0.07 studs at most.
+- Her hips sit very low and to the front (0.58, y -0.14) for the same reason, and the bit of leg that shows moves with the shoe.
+- Her coat is stiff and ends 0.52 studs above the floor. `CrouchDrop` (0.15 on her) limits how far she sinks and also switches on the stiff-coat pose: set it on every model with a long stiff coat. Coding changed this after version 87 and reports that it works in Play.
+- Tip from 3D Modeling 2 for bare or thin legs: knee joint at the back of the leg and its weights over a taller band (0.44 studs instead of 0.22) bend cleanly at the run clip's angles.
+
+**New checks in `Art/kit`, a few seconds each, before an upload:** `clipcheck.py` (shoes, legs and hands against a stiff coat in every frame of Roblox's walk and run clips) and `holes.py` (places where you can look inside the model). Made-up poses had missed both faults.
 
 ## The banana gun (`BananaGun`): in the place, version 75 ([[2026-12-26 108 Banana gun with a longer barrel and warmer yellow]])
 
@@ -18,7 +69,7 @@ Updated 2026-12-26.
 - While the gun is out, the monkey turns with the camera. To see it from all sides in Play, copy its parts (anchored, joints removed) to an empty spot. Such copies show small tears at the joints that the live monkey does not have.
 - The orange barrel is 0.08 studs longer than in the picture (`LONGER` in the script), and the four yellow paints have their green times 0.85, because the game's light makes yellow greener. To try a colour in the game first, set `SurfaceAppearance.Color` on temporary copies. When the model's length changes, the middle of the `Handle` moves: `Tool.Grip` is (0.16, -0.02, 0.05) and `Muzzle` (0, 0.5706, -1.2220), each minus the position of the imported mesh.
 - Coding tested it on guards and the manager and levelled the arm in the crouch ([[2026-12-26 104 Real banana gun tested, held level when crouching]]).
-- The banana peel moved to version 2 ([[2026-12-26 97 Drill, peel and star system to version 2]]): not in this queue any more.
+- The banana peel moved to version 2 ([[2026-12-26 97 Drill, peel and star system to version 2]]) and is back in this queue, see "Next" above.
 
 ## The bank teller (`Teller`): in the place, version 63 ([[2026-12-25 90 Bank teller in the place]])
 
@@ -66,7 +117,7 @@ Updated 2026-12-26.
 
 - `ServerStorage.Characters.Monkey`, place version 20. Look approved by the creator on 2026-12-25. IDs in `Art/assets.json`.
 - **Everyone plays as it** ([[2026-12-25 42 Everyone plays as the monkey]]). The server copies this model when it starts, so replacing it under the same name updates every player. Not tested: holding a tool.
-- **To check from 2026-12-27:** Coding's two-player windows print "No asset content representation found" for 70575566979635 (the monkey's texture pack) and 79411171421553 (the bandana's). Both are approved, active and set on the stored parts. New packs do this for a day or more and the parts still draw (see [[Tool Notes]]). If it still prints then, or something looks untextured, look into it. The same message came on 2026-12-26 for 74009404428569, a texture pack made at 08:36 UTC, so probably the new banana gun's; the gun looked right in Play.
+- **To check from 2026-12-27:** Coding's two-player windows print "No asset content representation found" for 70575566979635 (the monkey's texture pack) and 79411171421553 (the bandana's). Both are approved, active and set on the stored parts. New packs do this for a day or more and the parts still draw (see [[Tool Notes]]). If it still prints then, or something looks untextured, look into it. The old lady's pack is 137854581507442 (uploaded 2026-12-26 at 09:36 UTC; she looked right in Play). The same message came on 2026-12-26 for 74009404428569, a texture pack made at 08:36 UTC, so probably the new banana gun's; the gun looked right in Play.
 - **Banana bag:** Coding reports (2026-12-25) that the creator chose "Small bag on back". Stand-in: 1.8 wide, 0.7 high, 1.3 deep, centred on `BodyBackAttachment`; the code tips `Tail1` down 60 degrees while it is carried. Coding reports that it works in Play.
   - A real bag must stay within that size: `ServerStorage.Props.BananaBag`, a Model whose PrimaryPart is as large as the whole bag (the code uses its depth to rest it against the back). The creator approved the [black duffle reference](../../Reference%20Images/map/loot_bag.png). Keep the front zip facing out and both bands flat against the wearer. Use the front proportions and include both handles and banana tips in the height limit. Check head and tail clearance on the moving rig. See [[2026-12-25 59 Black duffle loot bag reference approved]].
   - The space: 1.45 to 2.2 studs above the feet with the tail tipped down. Higher hits the head, lower hits the tail.
@@ -88,7 +139,8 @@ Updated 2026-12-26.
 
 ## Next
 
-- All models given to this session are in the place (version 75). Nothing is queued.
+- Version 1 models given to this session are all in the place (version 75), the old lady (version 87) and the businessman (version 102). Next: the tourist, with its own preview and approval. The guard baton and the jogger are done, and the pastry chef is with 3D Modeling 2.
+- Guard baton and guard gun, now realistic ([[2026-12-26 111 Guard weapons are realistic]]): **not to be modelled until the creator approves a reference picture.** Coding says they then go to `ServerStorage.Props.GuardBaton` and `ServerStorage.Props.GuardGun`, each a Model with a PrimaryPart, without a code change; size, grip and directions are in Technical Architecture, "Swapping in the real baton and guard gun".
 - The young clerk is in the place (3D Modeling 2, version 74). 3D Modeling 2 reports (2026-12-26) that the creator gave it the go-ahead for the senior advisor, to start after the creator's playtest. She is not for this session.
 
 ## Traps found

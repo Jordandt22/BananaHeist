@@ -1,16 +1,20 @@
 --!strict
 -- The pieces every screen is made of: panels, text, icons, block bars and the hold circle.
 local GuiService = game:GetService("GuiService")
+local UserInputService = game:GetService("UserInputService")
 
 local Icons = require(script.Parent.Icons)
 local Theme = require(script.Parent.Theme)
 
-local BLOCKS = 10
+local BLOCKS: BlockStyle = { count = 10, size = Vector2.new(8, 10), gap = 3 }
 
-local Build = {}
+local Build = {
+	KeySize = Vector2.new(25, 18),
+}
 
 export type Properties = { [string]: any }
 export type Meter = { frame: Frame, set: (share: number) -> () }
+export type BlockStyle = { count: number, size: Vector2, gap: number }
 
 -- Makes an instance, sets its properties and puts the children in it.
 function Build.make(className: string, properties: Properties, children: { Instance }?): any
@@ -46,6 +50,13 @@ function Build.edge(): UIStroke
 	})
 end
 
+-- A coloured edge, for something that is selected or needs attention, or the thin light one again.
+function Build.light(edge: UIStroke, color: Color3?)
+	edge.Color = color or Theme.Line
+	edge.Transparency = if color then 0 else Theme.LineTransparency
+	edge.Thickness = if color then 2 else 1
+end
+
 function Build.padding(x: number, y: number): UIPadding
 	return Build.make("UIPadding", {
 		PaddingLeft = UDim.new(0, x),
@@ -77,8 +88,13 @@ function Build.group(properties: Properties, children: { Instance }?): Frame
 end
 
 -- A dark see-through panel that grows around its children. Respects the player's own setting for how
--- see-through panels are.
-function Build.panel(properties: Properties, radius: number, children: { Instance }?): Frame
+-- see-through panels are. Pass an edge of your own to change it later.
+function Build.panel(
+	properties: Properties,
+	radius: number,
+	children: { Instance }?,
+	edge: UIStroke?
+): Frame
 	local all: Properties = {
 		BackgroundColor3 = Theme.Panel,
 		BackgroundTransparency = Theme.PanelTransparency * GuiService.PreferredTransparency,
@@ -89,7 +105,8 @@ function Build.panel(properties: Properties, radius: number, children: { Instanc
 	end
 	local panel = Build.group(all, children)
 	Build.corner(radius).Parent = panel
-	Build.edge().Parent = panel
+	local stroke = edge or Build.edge()
+	stroke.Parent = panel
 	return panel
 end
 
@@ -105,6 +122,52 @@ function Build.text(properties: Properties): TextLabel
 		all[name] = value
 	end
 	return Build.make("TextLabel", all)
+end
+
+-- What a key is called on this player's keyboard.
+function Build.getKeyName(key: Enum.KeyCode): string
+	local name = UserInputService:GetStringForKeyCode(key)
+	return if name ~= "" then name else key.Name
+end
+
+-- A key, or a picture of the button while you play with a controller. Returns a function that draws it,
+-- yellow or dim.
+function Build.key(key: Enum.KeyCode, button: Enum.KeyCode): (Frame, (lit: boolean) -> ())
+	local text = Build.text({
+		Name = "Text",
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		FontFace = Theme.ExtraBold,
+		Position = UDim2.fromScale(0.5, 0.5),
+		TextSize = 13,
+	})
+	local image = Build.make("ImageLabel", {
+		Name = "Button",
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		BackgroundTransparency = 1,
+		Position = UDim2.fromScale(0.5, 0.5),
+		Size = UDim2.fromOffset(20, 20),
+	})
+	local frame = Build.make("Frame", {
+		Name = "Key",
+		BorderSizePixel = 0,
+		Size = UDim2.fromOffset(Build.KeySize.X, Build.KeySize.Y),
+	}, { Build.corner(4), text, image })
+
+	return frame,
+		function(lit)
+			local gamepad = UserInputService.PreferredInput == Enum.PreferredInput.Gamepad
+			frame.BackgroundColor3 = if lit then Theme.Accent else Theme.Empty
+			frame.BackgroundTransparency = if gamepad
+				then 1
+				elseif lit then 0
+				else Theme.EmptyTransparency
+			text.Visible = not gamepad
+			text.Text = Build.getKeyName(key)
+			text.TextColor3 = if lit then Theme.Panel else Theme.TextDim
+			image.Visible = gamepad
+			image.Image = UserInputService:GetImageForKeyCode(button)
+			image.ImageTransparency = if lit then 0 else 0.5
+		end
 end
 
 -- A soft dark edge, for text that sits straight on the game view.
@@ -141,18 +204,22 @@ function Build.dot(size: number, color: Color3): Frame
 	}, { Build.circle() })
 end
 
--- A bar of ten small blocks.
-function Build.blocks(color: Color3): (Meter, (Color3) -> ())
+-- A bar of small blocks, ten unless told otherwise.
+function Build.blocks(color: Color3, blockStyle: BlockStyle?): (Meter, (Color3) -> ())
+	local style = blockStyle or BLOCKS
 	local blocks: { Frame } = {}
-	for index = 1, BLOCKS do
+	for index = 1, style.count do
 		blocks[index] = Build.make("Frame", {
 			Name = "Block",
 			BorderSizePixel = 0,
 			LayoutOrder = index,
-			Size = UDim2.fromOffset(8, 10),
+			Size = UDim2.fromOffset(style.size.X, style.size.Y),
 		}, { Build.corner(2) })
 	end
-	local frame = Build.group({ Name = "Blocks" }, { Build.list(Enum.FillDirection.Horizontal, 3) })
+	local frame = Build.group(
+		{ Name = "Blocks" },
+		{ Build.list(Enum.FillDirection.Horizontal, style.gap) }
+	)
 	for _, block in blocks do
 		block.Parent = frame
 	end
@@ -166,7 +233,7 @@ function Build.blocks(color: Color3): (Meter, (Color3) -> ())
 		end
 	end
 	local function set(share: number)
-		local count = math.clamp(math.ceil(share * BLOCKS - 0.001), 0, BLOCKS)
+		local count = math.clamp(math.ceil(share * style.count - 0.001), 0, style.count)
 		if count ~= lit then
 			lit = count
 			render()

@@ -1,7 +1,7 @@
 --!strict
 -- The UI images. Made by Art/ui/build_sheets.py, which prints these rectangles. The icons are
 -- stand-ins from the approved mockup, not the final set.
-local HUD_SHEET = 112417320264021
+local HUD_SHEET = 103671056242572
 local WIN_SHEET = 115860359704416
 local PAPER_GRAIN = 123232733489842
 
@@ -21,13 +21,20 @@ local Icons = {
 	Card = icon(HUD_SHEET, 136, 8, 112, 112),
 	Star = icon(HUD_SHEET, 264, 8, 112, 112),
 	Bolt = icon(HUD_SHEET, 392, 8, 112, 112),
-	DownArrow = icon(HUD_SHEET, 8, 136, 112, 112),
+	Cool = icon(HUD_SHEET, 520, 8, 112, 112),
+	Heart = icon(HUD_SHEET, 8, 392, 112, 112),
+	HelpUp = icon(HUD_SHEET, 264, 392, 112, 112),
+	Flame = icon(HUD_SHEET, 520, 392, 112, 112),
+	Tick = icon(HUD_SHEET, 8, 136, 112, 112),
+	Cross = icon(HUD_SHEET, 520, 136, 112, 112),
 	Arrow = icon(HUD_SHEET, 136, 136, 112, 112),
 	Aim = icon(HUD_SHEET, 8, 264, 112, 112),
 	Jump = icon(HUD_SHEET, 136, 264, 112, 112),
 	Crouch = icon(HUD_SHEET, 264, 264, 112, 112),
 	Sprint = icon(HUD_SHEET, 392, 264, 112, 112),
-	-- In colour, for the toolbar.
+	-- In colour.
+	Ammo = icon(HUD_SHEET, 136, 392, 112, 112),
+	Drill = icon(HUD_SHEET, 392, 392, 112, 112),
 	Gun = icon(HUD_SHEET, 264, 136, 112, 112),
 	Peel = icon(HUD_SHEET, 392, 136, 112, 112),
 

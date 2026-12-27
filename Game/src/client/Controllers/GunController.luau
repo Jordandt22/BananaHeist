@@ -54,6 +54,10 @@ local function getRoot(): BasePart?
 	return if root and root:IsA("BasePart") then root else nil
 end
 
+local function isEmpty(): boolean
+	return player:GetAttribute("Ammo") == 0
+end
+
 local function getMuzzle(root: BasePart): Vector3
 	return root.Position + Vector3.yAxis * GunConfig.MuzzleHeight
 end
@@ -67,9 +71,10 @@ local function look(root: BasePart): Sight
 	local point =
 		Aim.cast(camera.Position + camera.LookVector * ahead, camera.LookVector, GunConfig.Range)
 	local ending, hit = Aim.cast(muzzle, point - muzzle, GunConfig.Range)
+	local guard = Aim.findTagged(hit, "Guard")
 	return {
 		point = point,
-		target = if Aim.findTagged(hit, "Guard")
+		target = if guard and guard:GetAttribute("GuardState") ~= "Down"
 			then "Guard"
 			elseif
 				Aim.findTagged(hit, "Manager")
@@ -115,7 +120,7 @@ function GunController.init(): Actions
 		UserGameSettings.RotationType = Enum.RotationType.CameraRelative
 		local sight = look(root)
 		local now = os.clock()
-		crosshair:show(sight.target ~= nil, sight.blocked, now < readyAt)
+		crosshair:show(sight.target ~= nil, sight.blocked, now < readyAt or isEmpty())
 		if sight.target == "Manager" and now >= nextAimAt then
 			nextAimAt = now + AIM_SECONDS
 			aimRemote:FireServer(sight.point)
@@ -151,6 +156,7 @@ function GunController.init(): Actions
 		if
 			not (root and held)
 			or now < readyAt
+			or isEmpty()
 			or Workspace:GetAttribute("HeistState") ~= "Playing"
 		then
 			return

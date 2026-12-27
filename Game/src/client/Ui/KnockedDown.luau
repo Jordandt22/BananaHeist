@@ -8,6 +8,7 @@ local Workspace = game:GetService("Workspace")
 
 local InjuryConfig = require(ReplicatedStorage.Shared.Config.InjuryConfig)
 local Build = require(script.Parent.Build)
+local Icons = require(script.Parent.Icons)
 local Layout = require(script.Parent.Layout)
 local Theme = require(script.Parent.Theme)
 
@@ -41,16 +42,28 @@ function KnockedDown.mount(gui: ScreenGui, tintGui: ScreenGui)
 		LayoutOrder = 1,
 		Size = UDim2.fromOffset(56, 4),
 	}, { Build.corner(2) })
-	local dot = Build.dot(10, Theme.TextDim)
-	local words = Build.text({ Name = "Words", LayoutOrder = 1, TextSize = 14 })
-	local meter = Build.blocks(Theme.Accent)
-	meter.frame.LayoutOrder = 2
+	local meter = Build.ring(35, 3.6)
+	Build.icon(Icons.HelpUp, 20, nil, {
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.fromScale(0.5, 0.5),
+		Parent = meter.frame,
+	})
+	local words = Build.text({ Name = "Words", TextSize = 14 })
+	local holdOn = Build.text({
+		Name = "HoldOn",
+		LayoutOrder = 1,
+		Text = "Hold on",
+		TextColor3 = Theme.TextDim,
+		TextSize = 12,
+	})
 	local helping = Build.panel({ Name = "Helping", LayoutOrder = 2 }, 10, {
 		Build.padding(12, 9),
 		Build.list(Enum.FillDirection.Horizontal, 9),
-		dot,
-		words,
 		meter.frame,
+		Build.group(
+			{ Name = "Text", LayoutOrder = 1 },
+			{ Build.list(Enum.FillDirection.Vertical, 0), words, holdOn }
+		),
 	})
 	local list = Build.list(Enum.FillDirection.Vertical, 10)
 	list.HorizontalAlignment = Enum.HorizontalAlignment.Center
@@ -72,11 +85,11 @@ function KnockedDown.mount(gui: ScreenGui, tintGui: ScreenGui)
 		local helper = if type(helperId) == "number" and state == "Playing"
 			then Players:GetPlayerByUserId(helperId)
 			else nil
-		dot.Visible = helper ~= nil
 		meter.frame.Visible = helper ~= nil
+		holdOn.Visible = helper ~= nil
+		words.FontFace = if helper then Theme.ExtraBold else Theme.Bold
 		if helper then
 			words.Text = `{helper.DisplayName} is helping you up`
-			dot.BackgroundColor3 = helper:GetAttribute("BandanaColor") or Theme.TextDim
 		else
 			words.Text = if state == "Lost"
 				then LOST

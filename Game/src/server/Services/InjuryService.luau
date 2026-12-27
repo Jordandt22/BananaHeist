@@ -1,13 +1,15 @@
 --!strict
--- Knocks players down and lets a teammate help them up. Nobody dies.
--- Clients read the player attribute "Down". Lying flat on the floor is a placeholder.
+-- Players' health, knocking them down and letting a teammate help them up. Nobody dies.
+-- Clients read the player attributes "Health" and "Down". Lying flat on the floor is a placeholder.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
 
+local HealthConfig = require(ReplicatedStorage.Shared.Config.HealthConfig)
 local InjuryConfig = require(ReplicatedStorage.Shared.Config.InjuryConfig)
 local Bodies = require(script.Parent.Parent.Bodies)
 local Characters = require(script.Parent.Parent.Characters)
+local CombatRules = require(script.Parent.CombatRules)
 local InjuryRules = require(script.Parent.InjuryRules)
 
 local PROMPT_NAME = "HelpUp"
@@ -20,6 +22,12 @@ InjuryService.Changed = changed.Event -- someone went down, got up or left
 
 local standingAt: { [Player]: CFrame } = {} -- where each player who is down stood
 local safeUntil: { [Player]: number } = {}
+local healths: { [Player]: number } = {}
+
+local function setHealth(player: Player, health: number)
+	healths[player] = health
+	player:SetAttribute("Health", health)
+end
 
 -- Clients show who is helping and how far along it is. Only for show: helping up is checked when the
 -- button has been held long enough.
@@ -78,9 +86,11 @@ function InjuryService.isDown(player: Player): boolean
 	return standingAt[player] ~= nil
 end
 
--- Guards leave alone players who are down or only just got up.
+-- Nobody gets hurt outside a heist, while down, or just after getting up.
 function InjuryService.canBeCaught(player: Player): boolean
-	return not InjuryService.isDown(player) and os.clock() >= (safeUntil[player] or 0)
+	return Workspace:GetAttribute("HeistState") == "Playing"
+		and not InjuryService.isDown(player)
+		and os.clock() >= (safeUntil[player] or 0)
 end
 
 function InjuryService.knockDown(player: Player)
@@ -90,9 +100,23 @@ function InjuryService.knockDown(player: Player)
 	end
 	local standing = Bodies.getStanding(root)
 	standingAt[player] = standing
+	setHealth(player, 0)
 	player:SetAttribute("Down", true)
 	layDown(player, humanoid, root, standing)
 	changed:Fire()
+end
+
+-- Takes health; without any left the player goes down.
+function InjuryService.hurt(player: Player, damage: number)
+	if not InjuryService.canBeCaught(player) then
+		return
+	end
+	local health = CombatRules.afterHit(healths[player] or HealthConfig.PlayerHealth, damage)
+	if health > 0 then
+		setHealth(player, health)
+	else
+		InjuryService.knockDown(player)
+	end
 end
 
 function InjuryService.helpUp(player: Player)
@@ -102,6 +126,7 @@ function InjuryService.helpUp(player: Player)
 	end
 	standingAt[player] = nil
 	safeUntil[player] = os.clock() + InjuryConfig.SafeSeconds
+	setHealth(player, HealthConfig.PlayerHealth * HealthConfig.ReviveShare)
 	player:SetAttribute("Down", nil)
 	setHelper(player, nil)
 
@@ -121,6 +146,7 @@ function InjuryService.reset()
 	table.clear(standingAt)
 	table.clear(safeUntil)
 	for _, player in Players:GetPlayers() do
+		setHealth(player, HealthConfig.PlayerHealth)
 		player:SetAttribute("Down", nil)
 		setHelper(player, nil)
 		task.spawn(function()
@@ -130,6 +156,7 @@ function InjuryService.reset()
 end
 
 local function onPlayer(player: Player)
+	setHealth(player, HealthConfig.PlayerHealth)
 	-- Resetting your character does not get you up: the new one lies where the old one did.
 	player.CharacterAdded:Connect(function(character)
 		local humanoid = character:WaitForChild("Humanoid", 10)
@@ -159,6 +186,7 @@ function InjuryService.init()
 	Players.PlayerRemoving:Connect(function(player)
 		standingAt[player] = nil
 		safeUntil[player] = nil
+		healths[player] = nil
 		for _, other in Players:GetPlayers() do
 			if other:GetAttribute("HelpedBy") == player.UserId then
 				setHelper(other, nil)

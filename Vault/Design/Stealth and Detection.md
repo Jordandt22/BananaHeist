@@ -7,6 +7,8 @@ Approved by the creator for version 1 on 2026-12-25. Starting numbers, chosen by
 - **Spotted:** a full meter turns into "!" and the first star appears.
 - **Suspicious:** being in a staff area or the vault, holding a weapon, or carrying a bag. Walking the lobby empty-handed is fine.
 - **Chase:** after "!", a guard chases the player, searches where it last saw them if it loses them, then returns to its patrol (creator, 2026-12-25; numbers untuned, see the Changes entry "Guards chase and search").
-- **Caught:** one hit from a guard knocks a player down with a silly injury; a teammate can help them up. If everyone is down the heist is lost, so solo, one catch ends it (creator, 2026-12-25, as reported by Coding). What the injuries look like is not designed yet.
+- **Caught (version 2, [[version_2_plan]]):** a guard's baton knocks a player down at once, with a wind-up that can be dodged; guards' guns take health, and at zero a player lies still. A teammate gets them up with half health. If everyone is down the heist is lost, so solo, going down once ends it (creator, 2026-12-25, as reported by Coding). What the injuries look like is not designed yet.
 - **Noise:** the drill and the banana gun draw nearby guards to look.
-- **Civilians:** they panic and run to tell a guard, so players have a few seconds to stop them without hurting them.
+- **Civilians:** they panic and run to tell a guard, so players have a few seconds to stop them without hurting them. Telling a guard is not built: in version 2 customers only hide from 1 star ([[version_2_plan]]).
+
+**Vision cone look (creator, 2026-12-26):** a filled area, not lines. Light white when a guard is calm, yellow when suspicious, red when the player is discovered.

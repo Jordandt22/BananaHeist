@@ -1,0 +1,51 @@
+{
+  "name": "GuardBaton",
+  "triangles": 4950,
+  "parts": {
+    "GuardBaton": 4950
+  },
+  "size_studs": [
+    0.278,
+    0.75,
+    2.6
+  ],
+  "materials": [
+    "Black",
+    "Brass",
+    "Navy"
+  ],
+  "points": {
+    "Grip": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "Tip": [
+      0.0,
+      0.0,
+      2.2263
+    ],
+    "SideHandle": [
+      0.0,
+      -0.3192,
+      0.508
+    ]
+  },
+  "maps": [
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\GuardBaton\\GuardBaton_Color.png",
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\GuardBaton\\GuardBaton_Normal.png",
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\GuardBaton\\GuardBaton_Rough.png"
+  ],
+  "meshes": {
+    "GuardBaton": 4950
+  },
+  "glb": "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\GuardBaton\\GuardBaton.glb",
+  "pivots": {
+    "GuardBaton": [
+      0.0,
+      -0.2589,
+      0.9263
+    ]
+  },
+  "seconds": 26.9
+}

@@ -41,7 +41,9 @@ function GuardAnimator.attach(humanoid: Humanoid): () -> ()
 
 	humanoid.Running:Connect(function(speed)
 		local wanted: Gait? = nil
-		if speed > RUN_ABOVE then
+		if humanoid.PlatformStand then
+			wanted = nil -- on the floor; this can still report the speed from before the fall
+		elseif speed > RUN_ABOVE then
 			wanted = run
 		elseif speed > STANDING_BELOW then
 			wanted = walk

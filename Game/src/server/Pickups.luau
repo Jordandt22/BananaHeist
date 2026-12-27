@@ -31,10 +31,11 @@ function Pickups.addPrompt(parent: Instance, button: Button): ProximityPrompt
 	return prompt
 end
 
--- Whether the player is on their feet and near enough.
+-- Whether the player is on their feet and near enough, during a heist.
 function Pickups.canReach(player: Player, position: Vector3, reach: number): boolean
 	local humanoid = Characters.getParts(player.Character)
 	return humanoid ~= nil
+		and Workspace:GetAttribute("HeistState") == "Playing"
 		and humanoid.Health > 0
 		and not InjuryService.isDown(player)
 		and Characters.getDistance(player, position) <= reach + RANGE_LEEWAY

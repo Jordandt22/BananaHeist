@@ -1,0 +1,29 @@
+<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="48" height="48" fill="#E5E5E5"/>
+<g id="ver2 / Icons for approval">
+<rect width="1280" height="508" transform="translate(-322 -129)" fill="#3A4150"/>
+<g id="Group / Weapons and tools">
+<g id="Tiles">
+<g id="Icon / Drill">
+<g id="Sizes">
+<g id="48 px">
+<rect x="-10" y="-10" width="68" height="68" rx="12" fill="#0B0E14" fill-opacity="0.74"/>
+<rect x="-9.5" y="-9.5" width="67" height="67" rx="11.5" stroke="white" stroke-opacity="0.12"/>
+<g id="Drill 48 px">
+<path id="Vector" d="M3.5 17H15" stroke-width="3.6" stroke-linecap="round" stroke="#D5DAE2"/>
+<path id="Vector_2" d="M13.5 13.5L20 11V23L13.5 20.5V13.5Z" fill="#5A606C"/>
+<path id="Vector_3" d="M36.5 8.5H24.5C21.4624 8.5 19 10.9624 19 14V20C19 23.0376 21.4624 25.5 24.5 25.5H36.5C39.5376 25.5 42 23.0376 42 20V14C42 10.9624 39.5376 8.5 36.5 8.5Z" fill="#F28C28"/>
+<path id="Vector_4" d="M28 8.5H22.5V25.5H28V8.5Z" fill="#5A606C"/>
+<path id="Vector_5" d="M33.5 13.5L31.5 20.5M37.5 13.5L35.5 20.5" stroke-width="2.2" stroke-linecap="round" stroke="#FFD23F"/>
+<path id="Vector_6" d="M28.5 24H38L36 37H27.5L28.5 24Z" fill="#F28C28"/>
+<path id="Vector_7" d="M27.4 25.5H26.2C25.3163 25.5 24.6 26.2163 24.6 27.1V30.4C24.6 31.2837 25.3163 32 26.2 32H27.4C28.2836 32 29 31.2837 29 30.4V27.1C29 26.2163 28.2836 25.5 27.4 25.5Z" fill="#E5322D"/>
+<path id="Vector_8" d="M38.2 35.5H24.8C23.2536 35.5 22 36.7536 22 38.3V40.7C22 42.2464 23.2536 43.5 24.8 43.5H38.2C39.7464 43.5 41 42.2464 41 40.7V38.3C41 36.7536 39.7464 35.5 38.2 35.5Z" fill="#5A606C"/>
+<path id="Vector_9" d="M37.4 37.6001H31.6C30.7163 37.6001 30 38.3164 30 39.2001V39.8001C30 40.6838 30.7163 41.4001 31.6 41.4001H37.4C38.2837 41.4001 39 40.6838 39 39.8001V39.2001C39 38.3164 38.2837 37.6001 37.4 37.6001Z" fill="#F28C28"/>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</svg>

@@ -1,37 +1,125 @@
 --!strict
--- Bottom left: the bag filling up, and stamina while it drains or refills. On a touch screen it sits
--- just above the thumbstick.
+-- Bottom left: your health and stamina, always, with the bag above them while you fill one.
+-- On a touch screen it sits just above the thumbstick.
 local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local UserInputService = game:GetService("UserInputService")
+local Workspace = game:GetService("Workspace")
 
+local HealthConfig = require(ReplicatedStorage.Shared.Config.HealthConfig)
 local Build = require(script.Parent.Build)
 local Icons = require(script.Parent.Icons)
 local Layout = require(script.Parent.Layout)
+local Motion = require(script.Parent.Motion)
+local Phase = require(script.Parent.Phase)
 local Theme = require(script.Parent.Theme)
 
+local LOW_SHARE = 0.2 -- of your health; two blocks
+local ICON_SIZE = 13
+local ROW_GAP = 5
 local BOTTOM = 14
--- Clears Roblox's thumbstick, which is bigger on a tablet and does not grow with our scale.
-local BOTTOM_TOUCH = 135
+-- Clears a crew list of four above, and Roblox's thumbstick below, which is bigger on a tablet
+-- and does not grow with our scale.
+local BOTTOM_TOUCH = 124
 local BOTTOM_TABLET = 200
 local TABLET_HEIGHT = 500
 
 local Bars = {}
 
-local function createRow(name: string, order: number, icon: Icons.Icon, blocks: Frame): Frame
+local function createRow(name: string, order: number, icon: GuiObject, blocks: Frame): Frame
+	icon.LayoutOrder = -1
 	return Build.group({ Name = name, LayoutOrder = order }, {
 		Build.list(Enum.FillDirection.Horizontal, 6),
-		Build.icon(icon, 13, nil, { LayoutOrder = -1 }),
+		icon,
 		blocks,
 	})
+end
+
+-- Low health shows on the heart and on the edge of the panel, because the blocks are red already.
+local function mountHealth(player: Player, edge: UIStroke): Frame
+	local beat = Instance.new("UIScale")
+	local heart = Build.icon(Icons.Heart, ICON_SIZE, nil, {
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.fromScale(0.5, 0.5),
+	})
+	beat.Parent = heart
+	-- A slot of a fixed size, so the panel does not beat along with the heart.
+	local slot = Build.make("Frame", {
+		Name = "Heart",
+		BackgroundTransparency = 1,
+		Size = UDim2.fromOffset(ICON_SIZE, ICON_SIZE),
+	}, { heart })
+	local meter = Build.blocks(Theme.Health)
+	local row = createRow("Health", 2, slot, meter.frame)
+	local down = Build.text({
+		Name = "Down",
+		FontFace = Theme.ExtraBold,
+		LayoutOrder = 2,
+		Text = "DOWN",
+		TextColor3 = Theme.Danger,
+		TextSize = 12,
+		Parent = row,
+	})
+
+	local stopBeating: (() -> ())? = nil
+	local function render()
+		local isDown = player:GetAttribute("Down") == true
+		local health = player:GetAttribute("Health") or HealthConfig.PlayerHealth
+		local share = if isDown then 0 else health / HealthConfig.PlayerHealth
+		local low = share <= LOW_SHARE
+		meter.set(share)
+		down.Visible = isDown
+		heart.ImageColor3 = if low then Theme.Danger else Theme.Text
+
+		local warn = low and not isDown
+		Build.light(edge, if warn then Theme.Danger else nil)
+		if warn and not stopBeating then
+			stopBeating = Motion.beat(beat)
+		elseif stopBeating and not warn then
+			stopBeating()
+			stopBeating = nil
+		end
+	end
+	player:GetAttributeChangedSignal("Health"):Connect(render)
+	player:GetAttributeChangedSignal("Down"):Connect(render)
+	render()
+	return row
+end
+
+-- Pale and blinking after running empty, until you can sprint again.
+local function mountStamina(player: Player): Frame
+	local meter, setColor = Build.blocks(Theme.Stamina)
+	local bolt = Build.icon(Icons.Bolt, ICON_SIZE)
+	local row = createRow("Stamina", 3, bolt, meter.frame)
+	local stopBlinking: (() -> ())? = nil
+	local function render()
+		meter.set(player:GetAttribute("Stamina") or 1)
+		local winded = player:GetAttribute("Winded") == true
+		if winded and not stopBlinking then
+			stopBlinking = Motion.blink(function(on)
+				setColor(if on then Theme.StaminaEmpty else Theme.Stamina)
+				bolt.ImageColor3 = if on then Theme.StaminaEmpty else Theme.Text
+			end)
+		elseif stopBlinking and not winded then
+			stopBlinking()
+			stopBlinking = nil
+			setColor(Theme.Stamina)
+			bolt.ImageColor3 = Theme.Text
+		end
+	end
+	for _, name in { "Stamina", "Winded" } do
+		player:GetAttributeChangedSignal(name):Connect(render)
+	end
+	render()
+	return row
 end
 
 -- Returns a function that shows how full the bag is, or nil when nobody is filling one.
 function Bars.mount(gui: ScreenGui): (share: number?) -> ()
 	local player = Players.LocalPlayer
+	local edge = Build.edge()
 	local bagMeter = Build.blocks(Theme.Accent)
-	local staminaMeter, setStaminaColor = Build.blocks(Theme.Stamina)
-	local bagRow = createRow("BagFill", 1, Icons.Bag, bagMeter.frame)
-	local staminaRow = createRow("Stamina", 2, Icons.Bolt, staminaMeter.frame)
+	local bagRow = createRow("BagFill", 1, Build.icon(Icons.Bag, ICON_SIZE), bagMeter.frame)
 	bagRow.Visible = false
 
 	local scale = Instance.new("UIScale")
@@ -44,25 +132,14 @@ function Bars.mount(gui: ScreenGui): (share: number?) -> ()
 		10,
 		{
 			Build.padding(9, 7),
-			Build.list(Enum.FillDirection.Vertical, 5),
+			Build.list(Enum.FillDirection.Vertical, ROW_GAP),
 			scale,
 			bagRow,
-			staminaRow,
-		}
+			mountHealth(player, edge),
+			mountStamina(player),
+		},
+		edge
 	)
-
-	local function render()
-		local stamina = player:GetAttribute("Stamina") or 1
-		staminaMeter.set(stamina)
-		-- Red after running empty, until you can sprint again.
-		setStaminaColor(if player:GetAttribute("Winded") then Theme.Danger else Theme.Stamina)
-		staminaRow.Visible = stamina < 1 and player:GetAttribute("Down") ~= true
-		panel.Visible = bagRow.Visible or staminaRow.Visible
-	end
-	for _, name in { "Stamina", "Winded", "Down" } do
-		player:GetAttributeChangedSignal(name):Connect(render)
-	end
-	render()
 
 	local metrics: Layout.Metrics? = nil
 	local function place()
@@ -82,10 +159,15 @@ function Bars.mount(gui: ScreenGui): (share: number?) -> ()
 		place()
 	end)
 
+	local function render()
+		panel.Visible = Phase.isActive()
+	end
+	Workspace:GetAttributeChangedSignal("HeistState"):Connect(render)
+	render()
+
 	return function(share: number?)
 		bagRow.Visible = share ~= nil
 		bagMeter.set(share or 0)
-		render()
 	end
 end
 

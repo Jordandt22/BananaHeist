@@ -1,0 +1,45 @@
+{
+  "name": "Advisor",
+  "triangles": 22586,
+  "parts": {
+    "Advisor": 22586
+  },
+  "size_studs": [
+    3.817,
+    2.203,
+    5.19
+  ],
+  "materials": [
+    "Bow",
+    "Brow",
+    "Frame",
+    "Gold",
+    "Hair",
+    "Lip",
+    "Nose",
+    "Pupil",
+    "Shirt",
+    "Shoe",
+    "Skin",
+    "Skirt",
+    "Vest",
+    "White"
+  ],
+  "maps": [
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\Advisor\\Advisor_Color.png",
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\Advisor\\Advisor_Normal.png",
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\Advisor\\Advisor_Rough.png"
+  ],
+  "meshes": {
+    "Advisor": 22586
+  },
+  "glb": "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\Advisor\\Advisor.glb",
+  "pivots": {
+    "Advisor": [
+      0.0,
+      0.0323,
+      2.595
+    ]
+  },
+  "seconds": 44.3
+}

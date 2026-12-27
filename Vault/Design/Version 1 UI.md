@@ -10,7 +10,7 @@ What is on screen, agreed 2026-12-25. The style is approved for the in-heist and
 | Wanted stars | Top right | Roblox's player list hidden |
 | Toolbar | Bottom centre | Banana gun, later the peel |
 | Bag fill | Bottom left (on phone, just above the thumbstick) | Fills while loading bananas |
-| Stamina bar | Bottom left (on phone, just above the thumbstick) | Only while draining or refilling |
+| Stamina bar | Bottom left (on phone, just above the thumbstick) | Always during the heist |
 | Suspicion | Around screen centre | Arrow towards whoever is noticing you, plus "?" and "!" above heads |
 | Control hints | Right side, computer only | Crouch, sprint, shift lock. Phones get buttons |
 | Phone buttons | Bottom right | Aim where Roblox's jump button was, our own jump button to its left; jump, crouch and sprint have monkey icons (creator approved, as reported by UI Designer) |
@@ -24,3 +24,7 @@ What is on screen, agreed 2026-12-25. The style is approved for the in-heist and
 | Teammate markers | In the world | To find a downed teammate |
 
 Not in version 1: minimap, money, settings menu.
+
+**Bar colours (creator, 2026-12-26):** the health bar is red and the stamina bar is blue (mockups use #EF4B4B and #4DA6FF). This is an exception to red meaning only danger. When the stamina bar is run empty it goes pale blue and flashes instead of turning red.
+
+**Stamina bar (creator, 2026-12-26):** always on screen during the heist, also when the player is not sprinting.

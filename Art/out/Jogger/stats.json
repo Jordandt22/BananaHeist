@@ -1,0 +1,45 @@
+{
+  "name": "Jogger",
+  "triangles": 21968,
+  "parts": {
+    "Jogger": 21968
+  },
+  "size_studs": [
+    3.044,
+    2.264,
+    5.623
+  ],
+  "materials": [
+    "Band",
+    "Brow",
+    "Hair",
+    "Jacket",
+    "Leggings",
+    "Lip",
+    "Nose",
+    "Pupil",
+    "Shoe",
+    "Skin",
+    "Sole",
+    "Teeth",
+    "White",
+    "Zip"
+  ],
+  "maps": [
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\Jogger\\Jogger_Color.png",
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\Jogger\\Jogger_Normal.png",
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\Jogger\\Jogger_Rough.png"
+  ],
+  "meshes": {
+    "Jogger": 21968
+  },
+  "glb": "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\Jogger\\Jogger.glb",
+  "pivots": {
+    "Jogger": [
+      0.0,
+      0.4163,
+      2.8117
+    ]
+  },
+  "seconds": 46.4
+}
