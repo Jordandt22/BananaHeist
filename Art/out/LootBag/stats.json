@@ -1,13 +1,14 @@
 {
   "name": "LootBag",
-  "triangles": 5376,
+  "triangles": 7920,
   "parts": {
-    "LootBag": 5376
+    "LootBag": 6884,
+    "Strap": 1036
   },
   "size_studs": [
-    1.685,
-    0.578,
-    0.695
+    4.0,
+    2.734,
+    1.65
   ],
   "materials": [
     "Band",
@@ -21,18 +22,27 @@
   "maps": [
     "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\LootBag\\LootBag_Color.png",
     "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\LootBag\\LootBag_Normal.png",
-    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\LootBag\\LootBag_Rough.png"
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\LootBag\\LootBag_Rough.png",
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\LootBag\\Strap_Color.png",
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\LootBag\\Strap_Normal.png",
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\LootBag\\Strap_Rough.png"
   ],
   "meshes": {
-    "LootBag": 5376
+    "LootBag": 6884,
+    "Strap": 1036
   },
   "glb": "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\LootBag\\LootBag.glb",
   "pivots": {
     "LootBag": [
       0.0,
-      -0.0091,
-      0.0904
+      -0.0216,
+      0.2145
+    ],
+    "Strap": [
+      0.0326,
+      1.2375,
+      0.2918
     ]
   },
-  "seconds": 20.9
+  "seconds": 27.8
 }

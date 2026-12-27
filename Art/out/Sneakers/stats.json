@@ -1,0 +1,43 @@
+{
+  "name": "Sneakers",
+  "triangles": 7730,
+  "parts": {
+    "LeftFoot": 3865,
+    "RightFoot": 3865
+  },
+  "size_studs": [
+    1.938,
+    1.26,
+    0.822
+  ],
+  "materials": [
+    "Inside",
+    "Rubber",
+    "Stripe",
+    "Tread",
+    "Upper"
+  ],
+  "maps": [
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\Sneakers\\LeftFoot_Color.png",
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\Sneakers\\LeftFoot_Normal.png",
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\Sneakers\\LeftFoot_Rough.png"
+  ],
+  "meshes": {
+    "LeftFoot": 3865,
+    "RightFoot": 3865
+  },
+  "glb": "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\Sneakers\\Sneakers.glb",
+  "pivots": {
+    "LeftFoot": [
+      0.533,
+      -0.197,
+      0.4028
+    ],
+    "RightFoot": [
+      -0.533,
+      -0.197,
+      0.4028
+    ]
+  },
+  "seconds": 105.2
+}

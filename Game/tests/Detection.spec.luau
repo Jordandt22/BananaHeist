@@ -99,4 +99,18 @@ test("config numbers make sense", function()
 	check(config.SightHalfAngleDegrees > 0 and config.SightHalfAngleDegrees < 90)
 end)
 
+test("distance to a box", function()
+	local wall, size = CFrame.new(10, 0, 0), Vector3.new(8, 8, 2)
+	near(Detection.distanceToBox(wall, size, Vector3.new(11, 1, 0.5)), 0) -- inside
+	near(Detection.distanceToBox(wall, size, Vector3.new(10, 0, 1)), 0) -- on its side
+	near(Detection.distanceToBox(wall, size, Vector3.new(10, 0, 6)), 5)
+	near(Detection.distanceToBox(wall, size, Vector3.new(3, 0, 0)), 3)
+	near(Detection.distanceToBox(wall, size, Vector3.new(3, 0, 5)), 5) -- off a corner
+	local turned = wall * CFrame.Angles(0, math.pi / 2, 0)
+	assert(
+		math.abs(Detection.distanceToBox(turned, size, Vector3.new(10, 0, 6)) - 2) < 1e-4,
+		"a turned box"
+	)
+end)
+
 return `{passed} passed, {#failures} failed\n` .. table.concat(failures, "\n")

@@ -7,6 +7,7 @@ local UserInputService = game:GetService("UserInputService")
 local Workspace = game:GetService("Workspace")
 
 local HealthConfig = require(ReplicatedStorage.Shared.Config.HealthConfig)
+local MovementConfig = require(ReplicatedStorage.Shared.Config.MovementConfig)
 local Build = require(script.Parent.Build)
 local Icons = require(script.Parent.Icons)
 local Layout = require(script.Parent.Layout)
@@ -86,14 +87,22 @@ local function mountHealth(player: Player, edge: UIStroke): Frame
 	return row
 end
 
--- Pale and blinking after running empty, until you can sprint again.
+-- Pale and blinking after running empty, until you can sprint again. What a roll costs goes at once and
+-- shows as outlines for a moment.
 local function mountStamina(player: Player): Frame
-	local meter, setColor = Build.blocks(Theme.Stamina)
+	local meter, setColor, showSpent = Build.blocks(Theme.Stamina)
 	local bolt = Build.icon(Icons.Bolt, ICON_SIZE)
 	local row = createRow("Stamina", 3, bolt, meter.frame)
 	local stopBlinking: (() -> ())? = nil
+	local before = 1
 	local function render()
-		meter.set(player:GetAttribute("Stamina") or 1)
+		local share = player:GetAttribute("Stamina") or 1
+		meter.set(share)
+		-- Sprinting drains it in much smaller steps.
+		if before - share > MovementConfig.RollStaminaShare / 2 then
+			showSpent(before)
+		end
+		before = share
 		local winded = player:GetAttribute("Winded") == true
 		if winded and not stopBlinking then
 			stopBlinking = Motion.blink(function(on)

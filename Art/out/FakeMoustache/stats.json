@@ -1,0 +1,32 @@
+{
+  "name": "FakeMoustache",
+  "triangles": 2976,
+  "parts": {
+    "FakeMoustache": 2976
+  },
+  "size_studs": [
+    1.213,
+    0.276,
+    0.401
+  ],
+  "materials": [
+    "Black"
+  ],
+  "maps": [
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\FakeMoustache\\FakeMoustache_Color.png",
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\FakeMoustache\\FakeMoustache_Normal.png",
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\FakeMoustache\\FakeMoustache_Rough.png"
+  ],
+  "meshes": {
+    "FakeMoustache": 2976
+  },
+  "glb": "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\FakeMoustache\\FakeMoustache.glb",
+  "pivots": {
+    "FakeMoustache": [
+      0.0,
+      -0.789,
+      2.7098
+    ]
+  },
+  "seconds": 47.9
+}

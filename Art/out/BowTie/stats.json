@@ -1,0 +1,33 @@
+{
+  "name": "BowTie",
+  "triangles": 3600,
+  "parts": {
+    "BowTie": 3600
+  },
+  "size_studs": [
+    1.018,
+    0.977,
+    0.499
+  ],
+  "materials": [
+    "Dark",
+    "Purple"
+  ],
+  "maps": [
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\BowTie\\BowTie_Color.png",
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\BowTie\\BowTie_Normal.png",
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\BowTie\\BowTie_Rough.png"
+  ],
+  "meshes": {
+    "BowTie": 3600
+  },
+  "glb": "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\BowTie\\BowTie.glb",
+  "pivots": {
+    "BowTie": [
+      -0.0,
+      -0.1303,
+      2.0197
+    ]
+  },
+  "seconds": 76.7
+}

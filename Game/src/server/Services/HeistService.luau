@@ -5,6 +5,7 @@
 -- Clients read the workspace attributes "HeistState", "StartAt" and "EscapeAt" (server time, during
 -- the countdowns) and "HeistSeconds" (how long a won heist took), and the player attributes
 -- "AtVan" (in or beside the van) and "InVan". After a heist the crew gathers again.
+-- On a server that is the menu the state is "Menu", and nothing ever starts.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
@@ -12,6 +13,8 @@ local Workspace = game:GetService("Workspace")
 local HeistConfig = require(ReplicatedStorage.Shared.Config.HeistConfig)
 local VanConfig = require(ReplicatedStorage.Shared.Config.VanConfig)
 local BagService = require(script.Parent.BagService)
+local BazookaService = require(script.Parent.BazookaService)
+local BreakService = require(script.Parent.BreakService)
 local CivilianService = require(script.Parent.CivilianService)
 local DrillService = require(script.Parent.DrillService)
 local GuardService = require(script.Parent.GuardService)
@@ -21,11 +24,12 @@ local InjuryRules = require(script.Parent.InjuryRules)
 local InjuryService = require(script.Parent.InjuryService)
 local KeycardService = require(script.Parent.KeycardService)
 local LobbyService = require(script.Parent.LobbyService)
+local MoneyService = require(script.Parent.MoneyService)
 local PeelService = require(script.Parent.PeelService)
 local StarService = require(script.Parent.StarService)
 local VanService = require(script.Parent.VanService)
 
-export type State = "Gathering" | "Playing" | "Leaving" | "Won" | "Lost"
+export type State = "Menu" | "Gathering" | "Playing" | "Leaving" | "Won" | "Lost"
 
 local CHECK_SECONDS = 0.2
 
@@ -70,6 +74,7 @@ end
 -- Everything as new, with the crew back at the van.
 local function startOver()
 	StarService.reset()
+	BreakService.reset()
 	GuardService.reset()
 	CivilianService.reset()
 	BagService.reset()
@@ -78,6 +83,8 @@ local function startOver()
 	PeelService.reset()
 	InjuryService.reset()
 	GunService.reset()
+	BazookaService.reset()
+	MoneyService.reset()
 	VanService.reset()
 	gather()
 end
@@ -105,6 +112,7 @@ end
 local function leave(riders: { Player })
 	setEscapeAt(nil)
 	Workspace:SetAttribute("HeistSeconds", os.clock() - startedAt)
+	MoneyService.payCrew(BagService.countInVan())
 	VanService.leave(riders)
 	setState("Leaving")
 	task.delay(VanConfig.DoorSeconds + VanConfig.DriveSeconds, finish, "Won" :: State)
@@ -132,6 +140,7 @@ local function checkVan()
 		if isUpAtVan then
 			BagService.putInVan(player)
 		end
+		VanService.makeRoom(player, inVan and not down)
 		if inVan and not down then
 			table.insert(riders, player)
 		end
@@ -151,8 +160,12 @@ local function checkVan()
 	end
 end
 
-function HeistService.init()
+function HeistService.init(isMenu: boolean)
 	LobbyService.init()
+	if isMenu then
+		setState("Menu")
+		return
+	end
 	gather()
 	InjuryService.Changed:Connect(checkLost)
 	task.spawn(function()

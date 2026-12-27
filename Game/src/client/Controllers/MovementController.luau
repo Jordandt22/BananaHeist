@@ -1,12 +1,17 @@
 --!strict
--- Sprint (hold) and crouch (press to switch). Changes your own speed at once and tells the server,
--- which keeps the stamina and has the last word.
+-- Sprint (hold; on a touch screen tap to switch), crouch (press to switch) and roll (crouch while
+-- sprinting). Changes your own speed at once and tells the server, which keeps the stamina and has the
+-- last word.
+-- Your own player has the attribute "Sprinting", only on your own client.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local UserInputService = game:GetService("UserInputService")
 
 local MovementConfig = require(ReplicatedStorage.Shared.Config.MovementConfig)
 local MovementRules = require(ReplicatedStorage.Shared.MovementRules)
+local RollPoseController = require(script.Parent.RollPoseController)
 
+local BAR_STEP = 0.05 -- the server sends the stamina in steps this large
 local PRIORITY = 2000 -- before Roblox's own controls
 
 export type Actions = { sprint: InputAction, crouch: InputAction }
@@ -31,9 +36,27 @@ local function createAction(
 	return action
 end
 
+-- Pushes your character along the floor for as long as a roll takes. Walls still stop it.
+local function push(root: BasePart, direction: Vector3)
+	local spot = Instance.new("Attachment")
+	spot.Name = "RollAttachment"
+	spot.Parent = root
+	local velocity = Instance.new("LinearVelocity")
+	velocity.Attachment0 = spot
+	velocity.RelativeTo = Enum.ActuatorRelativeTo.World
+	velocity.VelocityConstraintMode = Enum.VelocityConstraintMode.Plane
+	velocity.PrimaryTangentAxis = Vector3.xAxis
+	velocity.SecondaryTangentAxis = Vector3.zAxis
+	velocity.PlaneVelocity = Vector2.new(direction.X, direction.Z) * MovementConfig.RollSpeed
+	velocity.ForceLimitsEnabled = false
+	velocity.Parent = spot
+	task.delay(MovementConfig.RollSeconds, spot.Destroy, spot)
+end
+
 function MovementController.init(): Actions
 	local player = Players.LocalPlayer
 	local remote = ReplicatedStorage:WaitForChild("MoveIntent") :: RemoteEvent
+	local rollRemote = ReplicatedStorage:WaitForChild("Roll") :: RemoteEvent
 
 	local context = Instance.new("InputContext")
 	context.Name = "MovementContext"
@@ -44,6 +67,8 @@ function MovementController.init(): Actions
 	context.Parent = ReplicatedStorage
 
 	local sprinting, crouching = false, false
+	local switched = false -- sprinting stays on after letting go
+	local rolledAt = -math.huge
 
 	local function set(wantsSprint: boolean, wantsCrouch: boolean)
 		local up = player:GetAttribute("Down") ~= true
@@ -54,19 +79,55 @@ function MovementController.init(): Actions
 		if humanoid then
 			humanoid.WalkSpeed = MovementRules.getSpeed(crouching, sprinting, MovementConfig)
 		end
+		player:SetAttribute("Sprinting", sprinting)
 		remote:FireServer(sprinting, crouching)
 	end
 
+	-- Returns whether you rolled. The server checks the same things.
+	local function roll(): boolean
+		local character = player.Character
+		local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+		local root = character and character:FindFirstChild("HumanoidRootPart")
+		local share = player:GetAttribute("Stamina")
+		if
+			not (sprinting and humanoid and root and root:IsA("BasePart"))
+			or humanoid.MoveDirection.Magnitude < 1e-3
+			or type(share) ~= "number"
+			or not MovementRules.canRoll(
+				{ share = share - BAR_STEP / 2, winded = player:GetAttribute("Winded") == true },
+				os.clock() - rolledAt,
+				MovementConfig
+			)
+		then
+			return false
+		end
+		rolledAt = os.clock()
+		rollRemote:FireServer()
+		local direction = humanoid.MoveDirection.Unit
+		push(root, direction)
+		RollPoseController.play(player, direction)
+		return true
+	end
+
 	sprint.Pressed:Connect(function()
-		set(true, false)
+		-- With a thumb on sprint there is none left for crouch, so nobody could roll.
+		switched = UserInputService.PreferredInput == Enum.PreferredInput.Touch
+		if switched and sprinting then
+			set(false, false)
+		else
+			set(true, false)
+		end
 	end)
 	sprint.Released:Connect(function()
-		if sprinting then
+		if sprinting and not switched then
 			set(false, crouching)
 		end
 	end)
 	crouch.Pressed:Connect(function()
-		set(false, not crouching)
+		local rolling = os.clock() - rolledAt < MovementConfig.RollSeconds
+		if not rolling and not roll() then
+			set(false, not crouching)
+		end
 	end)
 	player:GetAttributeChangedSignal("Winded"):Connect(function()
 		if sprinting and player:GetAttribute("Winded") then
@@ -79,6 +140,7 @@ function MovementController.init(): Actions
 
 	local function onCharacter(character: Model)
 		sprinting, crouching = false, false
+		player:SetAttribute("Sprinting", false)
 		local humanoid = character:WaitForChild("Humanoid", 10)
 		if humanoid and humanoid:IsA("Humanoid") then
 			humanoid.StateChanged:Connect(function(_, state)

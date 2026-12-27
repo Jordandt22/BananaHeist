@@ -5,6 +5,8 @@ return table.freeze({
 	MaxStars = 3, -- version 2 stops at 3
 	SpottedStars = 1,
 	ShotStars = 1, -- firing the banana gun
+	BazookaStars = 3, -- firing the bazooka
+	ScreamStars = 1, -- a customer who sees a gun
 	DrillStars = 1, -- starting the drill
 	RiseSeconds = 60, -- after the first star, one more each time this long passes (approved by the creator)
 

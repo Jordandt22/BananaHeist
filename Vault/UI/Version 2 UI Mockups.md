@@ -90,7 +90,7 @@ Game rules are not mine to decide. Each has a recommendation.
 
 ## Lobby and start (drawn and approved 2026-12-26)
 
-Ideas & Docs asked for this after the creator approved the rules ([[2026-12-26 144 Lobby and start approved]]): the crew gathers at a spot near the van, each player presses ready, and the heist starts after a short countdown. **The creator approved the look and the three stand-in icons ("Approve it", [[2026-12-26 149 Lobby and start look approved]]); UI Builder may build it.** Drawn in [[2026-12-26 147 Lobby and start UI mocked up]].
+Ideas & Docs asked for this after the creator approved the rules ([[2026-12-26 144 Lobby and start approved]]): the crew gathers at a spot near the van, each player presses ready, and the heist starts after a short countdown. **The creator approved the look and the three stand-in icons ("Approve it", [[2026-12-26 149 Lobby and start look approved]]); It is built and in the game ([[2026-12-26 154 Lobby screen in the game]]), without the "Crew spot" label; the yellow ring is painted on the road ([[2026-12-26 152 Yellow ring at the gathering spot]]).** Drawn in [[2026-12-26 147 Lobby and start UI mocked up]].
 
 | Frame | Node | Picture |
 |---|---|---|

@@ -1,0 +1,71 @@
+{
+  "name": "BananaBazooka",
+  "triangles": 12342,
+  "parts": {
+    "BananaBazooka": 9180,
+    "Rocket": 3162
+  },
+  "size_studs": [
+    1.039,
+    4.8,
+    1.27
+  ],
+  "materials": [
+    "Banana",
+    "Bore",
+    "Brown",
+    "Dark",
+    "Green",
+    "Olive",
+    "Tip",
+    "Yellow"
+  ],
+  "points": {
+    "Grip": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "LeftGrip": [
+      0.0,
+      0.4527,
+      -0.0283
+    ],
+    "Muzzle": [
+      0.0,
+      -0.6685,
+      0.5171
+    ],
+    "BackBlast": [
+      0.0,
+      2.7116,
+      0.5171
+    ]
+  },
+  "maps": [
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\BananaBazooka\\BananaBazooka_Color.png",
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\BananaBazooka\\BananaBazooka_Normal.png",
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\BananaBazooka\\BananaBazooka_Rough.png",
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\BananaBazooka\\Rocket_Color.png",
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\BananaBazooka\\Rocket_Normal.png",
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\BananaBazooka\\Rocket_Rough.png"
+  ],
+  "meshes": {
+    "BananaBazooka": 9180,
+    "Rocket": 3162
+  },
+  "glb": "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\BananaBazooka\\BananaBazooka.glb",
+  "pivots": {
+    "BananaBazooka": [
+      0.0,
+      1.0216,
+      0.4014
+    ],
+    "Rocket": [
+      0.0,
+      -0.6028,
+      0.5003
+    ]
+  },
+  "seconds": 169.3
+}

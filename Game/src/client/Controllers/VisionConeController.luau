@@ -13,7 +13,7 @@ local DetectionConfig = require(ReplicatedStorage.Shared.Config.DetectionConfig)
 local VisionConeConfig = require(ReplicatedStorage.Shared.Config.VisionConeConfig)
 
 local GUARD_TAG = "Guard"
-local SEEN_THROUGH_TAGS = { GUARD_TAG, "Civilian", "SuspiciousZone" } -- as on the server
+local SEEN_THROUGH_TAGS = { GUARD_TAG, "Civilian", "SuspiciousZone", "Glass" } -- as on the server
 local SLICES = 40
 local START = 1.5 -- studs in front of the guard
 local ABOVE_FLOOR = 0.12

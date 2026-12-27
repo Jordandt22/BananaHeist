@@ -4,8 +4,9 @@
 -- does the hitting and shooting. A few hits from the banana gun knock a guard out until the next
 -- heist, and its noise makes the others come and look. One who slips gets up again by itself.
 --
--- Route: a Folder or Model tagged "GuardPatrol" holding parts named 1, 2, 3... Each route gets one
--- guard, who walks the parts in order and loops, around anything in the way.
+-- Route: a Folder or Model tagged "GuardPatrol" holding parts named 1, 2, 3... Each one gets one guard,
+-- who walks the parts in order and loops, around anything in the way. Folders inside it with parts of
+-- their own are other routes for the same guard, who takes a random one every heist.
 -- Extra guards at 3 stars: a Folder tagged "GuardArrival" with parts named 1, 2...; one guard comes in at
 -- each.
 -- Guard models: a random one from the folder ServerStorage.Characters.Guards, else a plain dummy
@@ -22,7 +23,6 @@ local Detection = require(ReplicatedStorage.Shared.Detection)
 local DetectionConfig = require(ReplicatedStorage.Shared.Config.DetectionConfig)
 local GuardConfig = require(ReplicatedStorage.Shared.Config.GuardConfig)
 local HealthConfig = require(ReplicatedStorage.Shared.Config.HealthConfig)
-local MovementConfig = require(ReplicatedStorage.Shared.Config.MovementConfig)
 local StarConfig = require(ReplicatedStorage.Shared.Config.StarConfig)
 local Bodies = require(script.Parent.Parent.Bodies)
 local Characters = require(script.Parent.Parent.Characters)
@@ -34,14 +34,13 @@ local GuardAttack = require(script.Parent.GuardAttack)
 local GuardBrain = require(script.Parent.GuardBrain)
 local GuardWalker = require(script.Parent.GuardWalker)
 local InjuryService = require(script.Parent.InjuryService)
-local MovementService = require(script.Parent.MovementService)
+local Sight = require(script.Parent.Sight)
 local StarService = require(script.Parent.StarService)
 local SuspicionService = require(script.Parent.SuspicionService)
 
 local ROUTE_TAG = "GuardPatrol"
 local GUARD_TAG = "Guard"
 local ARRIVAL_TAG = "GuardArrival"
-local CIVILIAN_TAG = "Civilian"
 local DUMMY_COLOR = Color3.fromRGB(163, 162, 165) -- the default black is hard to see
 
 local SPEEDS: { [GuardBrain.State]: number } = {
@@ -75,26 +74,16 @@ type Guard = {
 	standing: CFrame, -- where it stood when it was knocked down
 	upAt: number?, -- when it gets up again after a slip; nil when knocked out
 	wasHunting: boolean, -- chasing or searching when it slipped
-	home: CFrame, -- where its route starts
 	isBackup: boolean, -- came in from the street, for this heist only
 }
 
-type Person = {
-	player: Player,
-	head: Vector3, -- lower while crouching
-	root: BasePart,
-	suspicious: boolean,
-	crouching: boolean,
-}
+type Person = Sight.Person & { suspicious: boolean }
 
 local GuardService = {}
 
 local guards: { [Instance]: Guard } = {}
 local watching = true
 local heist = 0 -- goes up with every new heist
-
-local sightParams = RaycastParams.new()
-sightParams.FilterType = Enum.RaycastFilterType.Exclude
 
 local function createModel(): Model
 	local characters = ServerStorage:FindFirstChild("Characters")
@@ -177,7 +166,7 @@ local function createGuard(key: Instance, spot: BasePart, points: { Vector3 }): 
 		root = root,
 		head = head,
 		walker = GuardWalker.new(humanoid, root),
-		attack = GuardAttack.new(model, root, head, sightParams),
+		attack = GuardAttack.new(model, root, head, Sight.reach),
 		stopLegs = stopLegs,
 		points = points,
 		index = 1,
@@ -194,24 +183,38 @@ local function createGuard(key: Instance, spot: BasePart, points: { Vector3 }): 
 		standing = root.CFrame,
 		upAt = nil,
 		wasHunting = false,
-		home = root.CFrame,
 		isBackup = false,
 	}
 	guards[key] = guard
 	return guard
 end
 
-local function addGuard(route: Instance)
-	local parts = Npcs.readRoute(route)
-	if #parts == 0 then
-		warn(`GuardPatrol {route:GetFullName()} has no parts named 1, 2, 3...`)
-		return
+-- One of the routes in there, at random: where it starts, and its points.
+local function pickRoute(patrolRoute: Instance): (BasePart?, { Vector3 })
+	local routes: { { BasePart } } = {}
+	for _, place in { patrolRoute, table.unpack(patrolRoute:GetChildren()) } do
+		local parts = Npcs.readRoute(place)
+		if #parts > 0 then
+			table.insert(routes, parts)
+		end
 	end
+	if #routes == 0 then
+		warn(`GuardPatrol {patrolRoute:GetFullName()} has no parts named 1, 2, 3...`)
+		return nil, {}
+	end
+	local parts = routes[math.random(#routes)]
 	local points: { Vector3 } = {}
 	for _, part in parts do
 		table.insert(points, part.Position)
 	end
-	createGuard(route, parts[1], points)
+	return parts[1], points
+end
+
+local function addGuard(patrolRoute: Instance)
+	local start, points = pickRoute(patrolRoute)
+	if start then
+		createGuard(patrolRoute, start, points)
+	end
 end
 
 local function removeGuard(key: Instance)
@@ -244,7 +247,7 @@ local function pickSearchGoal(guard: Guard): Vector3
 	local angle = math.random() * 2 * math.pi
 	local direction = Vector3.new(math.cos(angle), 0, math.sin(angle))
 	local hit =
-		Workspace:Raycast(guard.lastSeenAt, direction * GuardConfig.SearchRadius, sightParams)
+		Workspace:Raycast(guard.lastSeenAt, direction * GuardConfig.SearchRadius, Sight.reach)
 	local reach = if hit then math.max(hit.Distance - 3, 0) else GuardConfig.SearchRadius
 	return guard.lastSeenAt + direction * reach
 end
@@ -269,61 +272,27 @@ local function search(guard: Guard, dt: number)
 	end
 end
 
--- Every player who is up, and what a sight line passes through (people and zones).
+-- Every player a guard can go after, and whether they are doing something suspicious.
 local function readPlayers(): { Person }
 	local people: { Person } = {}
-	local ignore: { Instance } = CollectionService:GetTagged(SuspicionService.ZONE_TAG)
-	for _, guard in guards do
-		table.insert(ignore, guard.model)
-	end
-	for _, civilian in CollectionService:GetTagged(CIVILIAN_TAG) do
-		table.insert(ignore, civilian)
-	end
-	for _, player in Players:GetPlayers() do
-		local character = player.Character
-		local humanoid = character and character:FindFirstChildOfClass("Humanoid")
-		local root = character and character:FindFirstChild("HumanoidRootPart")
-		local head = character and character:FindFirstChild("Head")
-		local reason: string? = nil
-		if character then
-			table.insert(ignore, character)
-		end
-		if
-			humanoid
-			and humanoid.Health > 0
-			and watching
-			and InjuryService.canBeCaught(player)
-			and root
-			and root:IsA("BasePart")
-			and head
-			and head:IsA("BasePart")
-		then
-			reason = SuspicionService.getReason(player, root.Position)
-			local crouching = MovementService.isCrouching(player)
-			local drop = if crouching then MovementConfig.CrouchDrop else 0
+	local reasons: { [Player]: string } = {}
+	for _, seen in Sight.readPeople() do
+		if watching then
+			local reason = SuspicionService.getReason(seen.player, seen.root.Position)
+			reasons[seen.player] = reason
 			table.insert(people, {
-				player = player,
-				head = head.Position - Vector3.yAxis * drop,
-				root = root,
+				player = seen.player,
+				head = seen.head,
+				root = seen.root,
+				crouching = seen.crouching,
 				suspicious = reason ~= nil,
-				crouching = crouching,
 			})
 		end
-		player:SetAttribute("SuspiciousReason", reason)
 	end
-	sightParams.FilterDescendantsInstances = ignore
+	for _, player in Players:GetPlayers() do
+		player:SetAttribute("SuspiciousReason", reasons[player])
+	end
 	return people
-end
-
-local function canSee(guard: Guard, target: Vector3, range: number): boolean
-	local eye = guard.head.Position
-	return Detection.isInCone(
-		eye,
-		guard.root.CFrame.LookVector,
-		target,
-		range,
-		DetectionConfig.SightHalfAngleDegrees
-	) and Workspace:Raycast(eye, target - eye, sightParams) == nil
 end
 
 -- The nearest player in view worth reacting to. A guard who already spotted someone still knows
@@ -332,15 +301,16 @@ local function nearestSeen(guard: Guard, people: { Person }): (Person?, number)
 	local nearest: Person?, nearestDistance = nil, math.huge
 	for _, person in people do
 		local known = person.player == guard.target
-		local range = Detection.getSightRange(
-			person.crouching,
-			known,
-			DetectionConfig.SightRange,
-			DetectionConfig.CrouchRangeFactor
-		)
 		if
 			(person.suspicious or known)
-			and (canSee(guard, person.head, range) or canSee(guard, person.root.Position, range))
+			and Sight.sees(
+				guard.head.Position,
+				guard.root.CFrame.LookVector,
+				person,
+				known,
+				DetectionConfig.SightRange,
+				DetectionConfig.SightHalfAngleDegrees
+			)
 		then
 			local distance = (person.root.Position - guard.root.Position).Magnitude
 			if distance < nearestDistance then
@@ -424,7 +394,6 @@ local function getUp(guard: Guard)
 	guard.upAt = nil
 	guard.model:SetAttribute("Slipped", nil)
 	Bodies.standUp(guard.humanoid, guard.root, guard.standing)
-	guard.root:SetNetworkOwner(nil) -- lying down gave this up
 end
 
 -- Up again after a slip. It lost sight of whoever it was after, so it looks where it last saw them.
@@ -520,26 +489,33 @@ function GuardService.setWatching(on: boolean)
 	watching = on
 end
 
-local function fall(guard: Guard)
+-- Away from the place where the hit came from; without one it slipped.
+local function fall(guard: Guard, from: Vector3?)
 	guard.standing = Bodies.getStanding(guard.root)
 	guard.target = nil
 	setMeter(guard, 0)
 	setState(guard, "Down")
 	guard.stopLegs()
-	Bodies.layDown(guard.humanoid, guard.root, guard.standing)
+	Bodies.layDown(guard.humanoid, guard.root, guard.standing, from, from == nil)
 end
 
 -- Takes health from a guard who was hit from this place. Returns true when that knocked it out, which
 -- lasts until the next heist. Otherwise it comes to look where the shot came from.
 function GuardService.hurt(model: Model, damage: number, from: Vector3): boolean
 	for _, guard in guards do
-		if guard.model == model and guard.state ~= "Down" then
+		local slipped = guard.upAt ~= nil
+		if guard.model == model and (guard.state ~= "Down" or slipped) then
 			setHealth(guard, CombatRules.afterHit(guard.health, damage))
 			if guard.health == 0 then
-				fall(guard)
+				if slipped then -- already on the floor, and now stays there
+					guard.upAt = nil
+					guard.model:SetAttribute("Slipped", nil)
+				else
+					fall(guard, from)
+				end
 				return true
 			end
-			if guard.state ~= "Chase" then
+			if guard.state ~= "Chase" and not slipped then
 				investigate(guard, from)
 			end
 			return false
@@ -583,7 +559,7 @@ function GuardService.hear(position: Vector3, range: number)
 	end
 end
 
--- Back to an unspotted patrol at the start of the route (a new heist, or a test). Left where it was, a
+-- Back to an unspotted patrol at the start of a route (a new heist, or a test). Left where it was, a
 -- guard could be shut in the vault.
 function GuardService.reset()
 	heist += 1
@@ -604,7 +580,11 @@ function GuardService.reset()
 		guard.pauseLeft = GuardConfig.PauseSeconds
 		guard.legTime = 0
 		guard.root.AssemblyLinearVelocity = Vector3.zero
-		guard.root.CFrame = guard.home
+		local start, points = pickRoute(key)
+		if start then
+			guard.points = points
+			Npcs.placeOn(guard.model, guard.humanoid, guard.root, start)
+		end
 	end
 end
 

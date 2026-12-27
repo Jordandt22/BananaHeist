@@ -1,0 +1,38 @@
+{
+  "name": "LootBagEmpty",
+  "triangles": 8026,
+  "parts": {
+    "LootBagEmpty": 8026
+  },
+  "size_studs": [
+    3.79,
+    0.662,
+    1.445
+  ],
+  "materials": [
+    "Band",
+    "Cloth",
+    "Inside",
+    "Metal",
+    "Peel",
+    "Tip",
+    "Trim"
+  ],
+  "maps": [
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\LootBagEmpty\\LootBagEmpty_Color.png",
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\LootBagEmpty\\LootBagEmpty_Normal.png",
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\LootBagEmpty\\LootBagEmpty_Rough.png"
+  ],
+  "meshes": {
+    "LootBagEmpty": 8026
+  },
+  "glb": "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\LootBagEmpty\\LootBagEmpty.glb",
+  "pivots": {
+    "LootBagEmpty": [
+      0.0,
+      0.2485,
+      0.0082
+    ]
+  },
+  "seconds": 23.8
+}

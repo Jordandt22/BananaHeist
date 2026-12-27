@@ -73,3 +73,7 @@ UI: whatever these need.
 - Someone joining during the countdown stops it until they are ready too.
 - Health, stamina and the toolbar show before the heist starts.
 - The wording is as UI Designer drew it.
+
+## Playtest notes (creator, 2026-12-26)
+
+Moved to [[version_3_plan]] by the creator ([[2026-12-26 169 Version 3 started, playtest fixes first]]).

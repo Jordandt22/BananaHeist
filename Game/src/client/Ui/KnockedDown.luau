@@ -7,13 +7,14 @@ local RunService = game:GetService("RunService")
 local Workspace = game:GetService("Workspace")
 
 local InjuryConfig = require(ReplicatedStorage.Shared.Config.InjuryConfig)
+local MoneyConfig = require(ReplicatedStorage.Shared.Config.MoneyConfig)
 local Build = require(script.Parent.Build)
 local Icons = require(script.Parent.Icons)
 local Layout = require(script.Parent.Layout)
 local Theme = require(script.Parent.Theme)
 
 local WAITING = "A teammate can help you up"
-local LOST = "Everyone is down. Heist lost"
+local LOST = `Heist lost. No {MoneyConfig.Name} earned.`
 local LEFT_BEHIND = "The crew left without you"
 
 local KnockedDown = {}

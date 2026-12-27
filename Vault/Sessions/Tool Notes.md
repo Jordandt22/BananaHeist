@@ -76,6 +76,7 @@ General tool traps, carried over from earlier work on this PC. Facts may go stal
 - `execute_luau` on the Client puts the camera type back to what it was when the call began. A call that begins during loading or a scene leaves the camera stuck: wait outside the call, or set it to Custom from a `task.delay`.
 - Judge EmissiveStrength only on an uploaded mask, not an in-memory EditableImage.
 - Saving the place adds a Team Create version and never publishes: save once, at the end of a task. Versions can also appear by themselves about every 4 minutes (v599 to v603, 2026-12-21, no save request in Studio's log), so one may hold half-done work: use the version your own save returned.
+- **Saving fails with "Internal server error" after the computer slept (2026-12-27):** Studio had lost its Team Create link: `game:FindService("NetworkClient")` had 0 children instead of 1, and Play did not show new edits. Nothing done in that window is kept. Close and reopen the place (ask the creator first), then check the contents and Rojo.
 
 
 ## Filming a few seconds of Play (Coding, 2026-12-22)

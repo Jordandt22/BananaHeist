@@ -7,10 +7,12 @@
 -- Clients read the workspace attribute "LeftAt" (server time) from the moment the van leaves until the
 -- next heist.
 local CollectionService = game:GetService("CollectionService")
+local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
 
 local Detection = require(ReplicatedStorage.Shared.Detection)
+local Bodies = require(script.Parent.Parent.Bodies)
 local Characters = require(script.Parent.Parent.Characters)
 
 local AREA_TAG = "GetawayVan"
@@ -18,6 +20,8 @@ local MODEL_TAG = "VanModel"
 local BAY_NAME = "Bay"
 
 local VanService = {}
+
+local riders: { [Player]: Model } = {} -- who passes through the others now
 
 local function isInAny(player: Player, parts: { Instance }): boolean
 	local humanoid, root = Characters.getParts(player.Character)
@@ -51,9 +55,26 @@ function VanService.isInside(player: Player): boolean
 	return isInAny(player, bays)
 end
 
+-- Riders pass through each other: four monkeys do not fit side by side.
+function VanService.makeRoom(player: Player, isRiding: boolean)
+	local old, new = riders[player], if isRiding then player.Character else nil
+	if old == new then
+		return
+	end
+	riders[player] = new
+	local _, oldRoot = Characters.getParts(old)
+	if old and oldRoot then
+		Bodies.setSteady(old, oldRoot, false)
+	end
+	local _, newRoot = Characters.getParts(new)
+	if new and newRoot then
+		Bodies.setSteady(new, newRoot, true)
+	end
+end
+
 -- The riders are let go by the new heist, which gives everyone a new character.
-function VanService.leave(riders: { Player })
-	for _, player in riders do
+function VanService.leave(leaving: { Player })
+	for _, player in leaving do
 		local _, root = Characters.getParts(player.Character)
 		if root then
 			root.Anchored = true -- or they would fall out of a van that only moves on the clients
@@ -61,6 +82,10 @@ function VanService.leave(riders: { Player })
 	end
 	Workspace:SetAttribute("LeftAt", Workspace:GetServerTimeNow())
 end
+
+Players.PlayerRemoving:Connect(function(player)
+	riders[player] = nil
+end)
 
 function VanService.reset()
 	Workspace:SetAttribute("LeftAt", nil)

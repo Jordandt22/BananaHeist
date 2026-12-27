@@ -33,6 +33,7 @@ local queued = false
 function Layout.createGui(name: string, order: number, insets: Enum.ScreenInsets): ScreenGui
 	return Build.make("ScreenGui", {
 		Name = name,
+		ClipToDeviceSafeArea = false, -- the shoot button's badge sticks out a little
 		DisplayOrder = order,
 		ResetOnSpawn = false,
 		SafeAreaCompatibility = Enum.SafeAreaCompatibility.None,

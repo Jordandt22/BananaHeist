@@ -1,0 +1,34 @@
+{
+  "name": "Fedora",
+  "triangles": 3978,
+  "parts": {
+    "Fedora": 3978
+  },
+  "size_studs": [
+    2.164,
+    2.068,
+    1.001
+  ],
+  "materials": [
+    "Band",
+    "Felt",
+    "Lining"
+  ],
+  "maps": [
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\Fedora\\Fedora_Color.png",
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\Fedora\\Fedora_Normal.png",
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\Fedora\\Fedora_Rough.png"
+  ],
+  "meshes": {
+    "Fedora": 3978
+  },
+  "glb": "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\Fedora\\Fedora.glb",
+  "pivots": {
+    "Fedora": [
+      0.0,
+      0.1786,
+      4.0128
+    ]
+  },
+  "seconds": 23.8
+}

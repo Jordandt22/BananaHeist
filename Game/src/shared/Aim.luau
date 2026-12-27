@@ -41,6 +41,7 @@ function Aim.cast(from: Vector3, direction: Vector3, range: number): (Vector3, I
 	local params = RaycastParams.new()
 	params.FilterType = Enum.RaycastFilterType.Exclude
 	params.FilterDescendantsInstances = ignore
+	params.CollisionGroup = "Player" -- does not touch people who lie down
 	local reach = direction.Unit * range
 	local hit = Workspace:Raycast(from, reach, params)
 	if hit then

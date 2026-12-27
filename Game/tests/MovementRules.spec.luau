@@ -46,6 +46,17 @@ test("winded lasts until the bar has recovered", function()
 	check(step(0, true, 1, false).winded)
 	check(not step(0.2, true, 1, false).winded)
 end)
+local ROLL = { RollSeconds = 0.5, RollGapSeconds = 0.5, RollStaminaShare = 0.25 }
+local function canRoll(share: number, winded: boolean, sinceLast: number): boolean
+	return MovementRules.canRoll({ share = share, winded = winded }, sinceLast, ROLL)
+end
+test("a roll needs stamina and a gap after the last one", function()
+	check(canRoll(1, false, math.huge))
+	check(canRoll(0.25, false, 1))
+	check(not canRoll(0.2, false, math.huge))
+	check(not canRoll(1, false, 0.9))
+	check(not canRoll(0.5, true, math.huge))
+end)
 test("speeds, with crouching before sprinting", function()
 	near(MovementRules.getSpeed(false, false, SPEEDS), 16)
 	near(MovementRules.getSpeed(false, true, SPEEDS), 22)

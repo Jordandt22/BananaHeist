@@ -9,5 +9,12 @@ return table.freeze({
 	RefillSeconds = 6, -- an empty bar to full
 	RecoverShare = 0.25, -- after running empty, no sprinting below this share of the bar
 
-	CrouchDrop = 0.6, -- studs the head sinks, for the pose and for what guards can see
+	-- Sprint and press crouch to roll. The creator decided that it dodges batons and bullets for a moment
+	-- and costs stamina.
+	RollSpeed = 30, -- studs per second
+	RollSeconds = 0.5, -- nothing hits you meanwhile
+	RollGapSeconds = 0.5, -- after a roll, until the next one
+	RollStaminaShare = 0.25, -- of a full bar
+
+	CrouchDrop = 1.14, -- studs the head sinks, for the pose and for what guards can see
 })

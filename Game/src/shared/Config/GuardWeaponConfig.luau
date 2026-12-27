@@ -17,7 +17,7 @@ return table.freeze({
 	AimSeconds = 0.8, -- from drawing the gun to the first shot
 	ShotSeconds = 1.6, -- between shots
 	BulletDamage = 20,
-	BulletSpeed = 60, -- studs per second, slow enough to sidestep
-	BulletRadius = 1.5, -- studs a bullet may pass from your middle and still hit
+	BulletSpeed = 90, -- studs per second; from far away you can still sidestep
+	BulletRadius = 1.8, -- studs a bullet may pass from your middle and still hit
 	BulletLead = 1, -- 0 to 1: how well a guard can guess where you are running; random up to this
 })

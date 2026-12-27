@@ -10,4 +10,13 @@ return table.freeze({
 	RunSpeed = 14,
 	ReactSeconds = 0.6, -- each starts running up to this long after the first star
 	RunTimeoutSeconds = 15, -- crouches where it is if it cannot get there
+
+	-- Whoever sees a player with a gun gets a "?" and then screams. Nothing shows how far they see.
+	SightRange = 36, -- studs
+	SightHalfAngleDegrees = 35,
+	NearNoticeSeconds = 0.6, -- until the scream, right in front of them
+	FarNoticeSeconds = 1.5, -- the same, at the end of the range
+	CalmDownSeconds = 2, -- a full "?" back to empty
+	ScreamSeconds = 1.5, -- how long the "!" shows
+	ScreamRange = 60, -- studs; guards this near come and look, also through walls
 })

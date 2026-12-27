@@ -26,5 +26,14 @@ return table.freeze({
 	ExtraBold = Font.new(NUNITO, Enum.FontWeight.ExtraBold),
 
 	-- ScreenGui.DisplayOrder, back to front.
-	Order = table.freeze({ Markers = 3, Tint = 5, Hud = 10, Down = 20, Win = 30 }),
+	Order = table.freeze({
+		HitFlash = 2,
+		Markers = 3,
+		Tint = 5,
+		Hud = 10,
+		Lobby = 11, -- to 14
+		Shop = 15,
+		Down = 20,
+		Win = 30,
+	}),
 })

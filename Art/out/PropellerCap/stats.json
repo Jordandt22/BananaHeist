@@ -1,0 +1,41 @@
+{
+  "name": "PropellerCap",
+  "triangles": 3248,
+  "parts": {
+    "PropellerCap": 3248
+  },
+  "size_studs": [
+    1.569,
+    1.847,
+    1.295
+  ],
+  "materials": [
+    "Blue",
+    "Lining",
+    "Red",
+    "Yellow"
+  ],
+  "maps": [
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\PropellerCap\\PropellerCap_Color.png",
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\PropellerCap\\PropellerCap_Normal.png",
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\PropellerCap\\PropellerCap_Rough.png"
+  ],
+  "meshes": {
+    "PropellerCap": 2592,
+    "Propeller": 656
+  },
+  "glb": "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\PropellerCap\\PropellerCap.glb",
+  "pivots": {
+    "PropellerCap": [
+      0.0003,
+      -0.0623,
+      3.965
+    ],
+    "Propeller": [
+      0.0,
+      0.0905,
+      4.5831
+    ]
+  },
+  "seconds": 99.0
+}

@@ -7,6 +7,7 @@ local Icons = require(script.Parent.Icons)
 local Theme = require(script.Parent.Theme)
 
 local BLOCKS: BlockStyle = { count = 10, size = Vector2.new(8, 10), gap = 3 }
+local SPENT_SECONDS = 0.6
 
 local Build = {
 	KeySize = Vector2.new(25, 18),
@@ -110,6 +111,26 @@ function Build.panel(
 	return panel
 end
 
+-- An empty button that darkens under the mouse.
+function Build.button(name: string, properties: Properties, radius: number): TextButton
+	local all: Properties = {
+		Name = name,
+		BackgroundColor3 = Theme.Slot,
+		BackgroundTransparency = Theme.SlotTransparency,
+		BorderSizePixel = 0,
+		Text = "",
+	}
+	for property, value in properties do
+		all[property] = value
+	end
+	return Build.make("TextButton", all, { Build.corner(radius) })
+end
+
+-- TextSize is the height of a line, a mockup's font size is not: in Nunito the line is 1.36 as high.
+function Build.fontSize(drawn: number): number
+	return math.round(drawn * 1.36)
+end
+
 function Build.text(properties: Properties): TextLabel
 	local all: Properties = {
 		AutomaticSize = Enum.AutomaticSize.XY,
@@ -204,17 +225,28 @@ function Build.dot(size: number, color: Color3): Frame
 	}, { Build.circle() })
 end
 
--- A bar of small blocks, ten unless told otherwise.
-function Build.blocks(color: Color3, blockStyle: BlockStyle?): (Meter, (Color3) -> ())
+-- A bar of small blocks, ten unless told otherwise. Returns functions that change the colour, and that
+-- outline for a moment the blocks that have just gone out below this share.
+function Build.blocks(
+	color: Color3,
+	blockStyle: BlockStyle?
+): (Meter, (color: Color3) -> (), (before: number) -> ())
 	local style = blockStyle or BLOCKS
 	local blocks: { Frame } = {}
+	local outlines: { UIStroke } = {}
 	for index = 1, style.count do
+		outlines[index] = Build.make("UIStroke", {
+			BorderStrokePosition = Enum.BorderStrokePosition.Inner,
+			Color = Theme.Text,
+			Enabled = false,
+			Thickness = 1.5,
+		})
 		blocks[index] = Build.make("Frame", {
 			Name = "Block",
 			BorderSizePixel = 0,
 			LayoutOrder = index,
 			Size = UDim2.fromOffset(style.size.X, style.size.Y),
-		}, { Build.corner(2) })
+		}, { Build.corner(2), outlines[index] })
 	end
 	local frame = Build.group(
 		{ Name = "Blocks" },
@@ -225,27 +257,47 @@ function Build.blocks(color: Color3, blockStyle: BlockStyle?): (Meter, (Color3) 
 	end
 
 	local lit = -1
+	local spentTo = 0
 	local function render()
 		for index, block in blocks do
 			local on = index <= lit
 			block.BackgroundColor3 = if on then color else Theme.Empty
 			block.BackgroundTransparency = if on then 0 else Theme.EmptyTransparency
+			outlines[index].Enabled = not on and index <= spentTo
 		end
 	end
+	local function toCount(share: number): number
+		return math.clamp(math.ceil(share * style.count - 0.001), 0, style.count)
+	end
 	local function set(share: number)
-		local count = math.clamp(math.ceil(share * style.count - 0.001), 0, style.count)
+		local count = toCount(share)
 		if count ~= lit then
 			lit = count
 			render()
 		end
 	end
 	set(0)
-	return { frame = frame, set = set }, function(newColor: Color3)
+
+	local function setColor(newColor: Color3)
 		if newColor ~= color then
 			color = newColor
 			render()
 		end
 	end
+	local clearing: thread? = nil
+	local function showSpent(before: number)
+		if clearing then
+			task.cancel(clearing)
+		end
+		spentTo = toCount(before)
+		render()
+		clearing = task.delay(SPENT_SECONDS, function()
+			clearing = nil
+			spentTo = 0
+			render()
+		end)
+	end
+	return { frame = frame, set = set }, setColor, showSpent
 end
 
 -- One half of the hold circle: a clipped ring whose gradient hides what is not filled yet.
@@ -279,15 +331,16 @@ local function createHalf(right: boolean, thickness: number): (Frame, UIGradient
 	return half, gradient
 end
 
--- A circle that fills clockwise from the top.
-function Build.ring(size: number, thickness: number): Meter
+-- A circle that fills clockwise from the top. `overView` is for one that sits straight on the game view:
+-- what is not filled yet is dark, so it shows on a light floor too.
+function Build.ring(size: number, thickness: number, overView: boolean?): Meter
 	local right, rightGradient = createHalf(true, thickness)
 	local left, leftGradient = createHalf(false, thickness)
 	local track = Build.make("UIStroke", {
 		ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
 		BorderStrokePosition = Enum.BorderStrokePosition.Inner,
-		Color = Theme.Line,
-		Transparency = 0.75,
+		Color = if overView then Theme.Panel else Theme.Line,
+		Transparency = if overView then 0.45 else 0.75,
 		Thickness = thickness,
 	})
 	local frame = Build.make("Frame", {

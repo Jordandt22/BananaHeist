@@ -1,0 +1,35 @@
+{
+  "name": "GoldChain",
+  "triangles": 6564,
+  "parts": {
+    "GoldChain": 6564
+  },
+  "size_studs": [
+    1.248,
+    1.216,
+    1.029
+  ],
+  "materials": [
+    "Banana",
+    "Field",
+    "Links",
+    "Medallion"
+  ],
+  "maps": [
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\GoldChain\\GoldChain_Color.png",
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\GoldChain\\GoldChain_Normal.png",
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\GoldChain\\GoldChain_Rough.png"
+  ],
+  "meshes": {
+    "GoldChain": 6564
+  },
+  "glb": "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\GoldChain\\GoldChain.glb",
+  "pivots": {
+    "GoldChain": [
+      0.0,
+      -0.1462,
+      1.8032
+    ]
+  },
+  "seconds": 106.5
+}

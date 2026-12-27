@@ -155,7 +155,7 @@
       "normal_map": 101719528623297,
       "roughness_map": 108221773261170
     },
-    "in_place": "ServerStorage.Props.VaultDoor (version 59), not in the bank yet"
+    "in_place": "ServerStorage.Props.VaultDoor (version 59); a copy stands in the bank since version 62"
   },
   "VaultFrame": {
     "uploaded": "2026-12-25",
@@ -170,7 +170,7 @@
       "normal_map": 111725912593435,
       "roughness_map": 95233401258440
     },
-    "in_place": "ServerStorage.Props.VaultFrame (version 59), not in the bank yet"
+    "in_place": "ServerStorage.Props.VaultFrame (version 59); a copy stands in the bank since version 62"
   },
   "BananaCrate": {
     "uploaded": "2026-12-25",
@@ -216,20 +216,68 @@
     },
     "in_place": "ServerStorage.Characters.Manager (version 49)"
   },
-  "LootBag": {
-    "uploaded": "2026-12-25",
-    "model": 138527689316506,
-    "file": "Art/out/LootBag/LootBag.glb",
-    "note": "One mesh. Stored half turned, so the pocket faces away from the back. Don't use the importer's MetalnessMap 126713411582362 (all metal).",
+  "BananaBazooka": {
+    "uploaded": "2026-12-26",
+    "model": 134551094920115,
+    "file": "Art/out/BananaBazooka/BananaBazooka.glb",
     "meshes": {
-      "LootBag": 82083076502194
+      "BananaBazooka": 73346110558190,
+      "Rocket": 95507582069224
     },
     "maps": {
-      "color_map": 132999992734824,
-      "normal_map": 82189319250885,
-      "roughness_map": 128761003650397
+      "color_map": 110498813611158,
+      "normal_map": 140511186906121,
+      "roughness_map": 131702760332682
     },
-    "in_place": "ServerStorage.Props.BananaBag (version 59)"
+    "rocket_maps": {
+      "color_map": 113773271894829,
+      "normal_map": 107188885188211,
+      "roughness_map": 98517336432760
+    },
+    "note": "Extra thick (THICK 2.1). Two meshes with their own maps: the launcher 1024, the rocket 512. Clear the importer's MetalnessMap on both.",
+    "in_place": "ServerStorage.Props.BananaBazooka, version 148"
+  },
+  "LootBag": {
+    "uploaded": "2026-12-26",
+    "model": 73117750196113,
+    "mesh": 94688831298306,
+    "maps": {
+      "color_map": 100876938708592,
+      "normal_map": 85351719201306,
+      "roughness_map": 82464391583276
+    },
+    "strap_mesh": 136289645375604,
+    "strap_maps": {
+      "color_map": 110953691952539,
+      "normal_map": 115522201028461,
+      "roughness_map": 127317257316539
+    },
+    "file": "Art/out/LootBag/LootBag.glb",
+    "note": "The 4 stud duffle, full. Two meshes: LootBag and Strap; the strap also goes with the empty bag, and is hidden when the bag is not worn. Clear the importer's MetalnessMap on both.",
+    "in_place": "ServerStorage.Props.BananaBag, version 137",
+    "replaced": {
+      "model": 138527689316506,
+      "mesh": 82083076502194,
+      "maps": {
+        "color_map": 132999992734824,
+        "normal_map": 82189319250885,
+        "roughness_map": 128761003650397
+      },
+      "note": "The small bag, ServerStorage.Props.BananaBag from version 59 on."
+    }
+  },
+  "LootBagEmpty": {
+    "uploaded": "2026-12-26",
+    "model": 132918556241453,
+    "mesh": 102246783090741,
+    "maps": {
+      "color_map": 86561234733862,
+      "normal_map": 117930934782832,
+      "roughness_map": 107228272073235
+    },
+    "file": "Art/out/LootBagEmpty/LootBagEmpty.glb",
+    "note": "The same duffle flat and saggy, worn from the start. One mesh; takes the Strap of LootBag. Clear the importer's MetalnessMap.",
+    "in_place": "ServerStorage.Props.EmptyBag, version 137"
   },
   "Teller": {
     "uploaded": "2026-12-25",
@@ -289,13 +337,23 @@
     "in_place": "ServerStorage.Props.GetawayVan, place version 61"
   },
   "UiImages": {
-    "uploaded": "2026-12-25, hud-icons again 2026-12-26 (version 2 icons, then the lobby's tick and cross)",
+    "uploaded": "2026-12-25, hud-icons again 2026-12-26 (version 2 icons, then the lobby's tick and cross, then reload, roll and the item icons), hit-flash, shop-icons, loading-monkey and lobby-icons 2026-12-26, shop-icons again 2026-12-26 (gold chain, then bazooka, fedora and top hat, then propeller cap, then sunglasses and boots), and 2026-12-27 (fake moustache, then sneakers, then gold chain and bow tie)",
     "images": {
-      "Art/ui/hud-icons.png": 103671056242572,
+      "Art/ui/hud-icons.png": 84854796826883,
+      "Art/ui/shop-icons.png": 125335319565640,
+      "Art/ui/lobby-icons.png": 116570992554165,
+      "Art/ui/loading-monkey.png": 72468479693075,
       "Art/ui/win-panel.png": 115860359704416,
-      "Art/ui/paper-grain.png": 123232733489842
+      "Art/ui/paper-grain.png": 123232733489842,
+      "Art/ui/hit-flash.png": 133949976434460
     },
-    "replaced": { "Art/ui/hud-icons.png": [112417320264021, 128307920966827] },
+    "replaced": {
+      "Art/ui/hud-icons.png": [
+        112417320264021,
+        128307920966827,
+        103671056242572
+      ]
+    },
     "note": "Type Image. The icons are stand-ins: a final set means a new upload of hud-icons.png."
   },
   "Drill": {
@@ -575,5 +633,152 @@
       "roughness_map": 80699476707736
     },
     "in_place": "ServerStorage.Characters.Customers.Chef, version 114"
+  },
+  "BananaPeel": {
+    "uploaded": "2026-12-26",
+    "model": 98038434182777,
+    "file": "Art/out/BananaPeel/BananaPeel.glb",
+    "note": "One mesh. After a bake run Art/build/BananaPeel.py, which fills the texture's empty space. Don't use the importer's MetalnessMap 93375212248043.",
+    "mesh": 124542514916168,
+    "maps": {
+      "color": 137352910789627,
+      "normal": 84949872855217,
+      "roughness": 124633894082969
+    },
+    "in_place": "ServerStorage.Props.BananaPeel, version 116"
+  },
+  "Fedora": {
+    "uploaded": "2026-12-26",
+    "model": 79712158341161,
+    "file": "Art/out/Fedora/Fedora.glb",
+    "note": "One mesh, made on the 4.0 stud monkey: scale it by 1.2. After a bake run Art/kit/fill_empty.py Fedora 195. Clear the importer's MetalnessMap.",
+    "mesh": 89807215116135,
+    "maps": {
+      "color": 81373066284473,
+      "normal": 106955812475958,
+      "roughness": 96825208001684
+    },
+    "in_place": "ReplicatedStorage.Cosmetics.Fedora, version 135"
+  },
+  "TopHat": {
+    "uploaded": "2026-12-26",
+    "model": 78593756939151,
+    "file": "Art/out/TopHat/TopHat.glb",
+    "note": "One mesh, made on the 4.0 stud monkey: scale it by 1.2. After a bake run Art/kit/fill_empty.py TopHat 125. Clear the importer's MetalnessMap.",
+    "mesh": 81429396614577,
+    "maps": {
+      "color": 138591015726171,
+      "normal": 116136820459666,
+      "roughness": 124496271425372
+    },
+    "in_place": "ReplicatedStorage.Cosmetics.TopHat, version 139"
+  },
+  "PropellerCap": {
+    "uploaded": "2026-12-26",
+    "model": 102521143530459,
+    "file": "Art/out/PropellerCap/PropellerCap.glb",
+    "note": "Two meshes on one set of maps, PropellerCap and Propeller (goes inside Head in the place), made on the 4.0 stud monkey: scale them by 1.2. After a bake run Art/kit/fill_empty.py PropellerCap 115. Clear the importer's MetalnessMap.",
+    "meshes": {
+      "PropellerCap": 77344138840526,
+      "Propeller": 85247750070937
+    },
+    "maps": {
+      "color": 123668398016138,
+      "normal": 103472879101914,
+      "roughness": 137891933118530
+    },
+    "in_place": "ReplicatedStorage.Cosmetics.PropellerCap, version 151"
+  },
+  "FakeMoustache": {
+    "uploaded": "2026-12-27",
+    "model": 140183868500928,
+    "file": "Art/out/FakeMoustache/FakeMoustache.glb",
+    "note": "One mesh, made on the 4.0 stud monkey: scale it by 1.2. After a bake run Art/kit/fill_empty.py FakeMoustache 125. Clear the importer's MetalnessMap.",
+    "meshes": {
+      "FakeMoustache": 103579511544639
+    },
+    "maps": {
+      "color": 121339470590044,
+      "normal": 80795822697175,
+      "roughness": 110377186301104
+    },
+    "in_place": "ReplicatedStorage.Cosmetics.FakeMoustache, version 162"
+  },
+  "Sunglasses": {
+    "uploaded": "2026-12-26",
+    "model": 89249937374570,
+    "file": "Art/out/Sunglasses/Sunglasses.glb",
+    "note": "One mesh, made on the 4.0 stud monkey: scale it by 1.2. After a bake run Art/kit/fill_empty.py Sunglasses 64. Clear the importer's MetalnessMap.",
+    "meshes": {
+      "Sunglasses": 97009246923204
+    },
+    "maps": {
+      "color": 104444692310690,
+      "normal": 98344722313440,
+      "roughness": 136977937945585
+    },
+    "in_place": "ReplicatedStorage.Cosmetics.Sunglasses, version 157"
+  },
+  "Boots": {
+    "uploaded": "2026-12-26",
+    "model": 76040725277555,
+    "file": "Art/out/Boots/Boots.glb",
+    "note": "Two meshes on one set of maps (the PNG files are called LeftFoot_*), made on the 4.0 stud monkey: scale them by 1.2. After a bake run Art/kit/fill_empty.py Boots 145 LeftFoot. Clear the importer's MetalnessMap. In this upload both meshes are called LeftFoot: the left one is at x below 0.",
+    "meshes": {
+      "LeftFoot": 122531719118383,
+      "RightFoot": 123886311370250
+    },
+    "maps": {
+      "color": 109907410579069,
+      "normal": 75290399045707,
+      "roughness": 103505855502797
+    },
+    "in_place": "ReplicatedStorage.Cosmetics.Boots, version 158"
+  },
+  "Sneakers": {
+    "uploaded": "2026-12-27",
+    "model": 101390775508793,
+    "file": "Art/out/Sneakers/Sneakers.glb",
+    "note": "Two meshes on one set of maps (the PNG files are called LeftFoot_*), made on the 4.0 stud monkey: scale them by 1.2. After a bake run Art/kit/fill_empty.py Sneakers 135 LeftFoot. Clear the importer's MetalnessMap.",
+    "meshes": {
+      "LeftFoot": 108249310950900,
+      "RightFoot": 104114081888214
+    },
+    "maps": {
+      "color": 124690709154108,
+      "normal": 136871436906130,
+      "roughness": 131749967132522
+    },
+    "in_place": "ReplicatedStorage.Cosmetics.Sneakers, version 163"
+  },
+  "BowTie": {
+    "uploaded": "2026-12-27",
+    "model": 139958858354469,
+    "file": "Art/out/BowTie/BowTie.glb",
+    "note": "One mesh, made on the 4.0 stud monkey: scale it by 1.2. After a bake run Art/kit/fill_empty.py BowTie 135. Clear the importer's MetalnessMap.",
+    "meshes": {
+      "BowTie": 74489358425282
+    },
+    "maps": {
+      "color": 103255000932580,
+      "normal": 102651695199775,
+      "roughness": 104864716373238
+    },
+    "in_place": "ReplicatedStorage.Cosmetics.BowTie, version 166"
+  },
+  "GoldChain": {
+    "uploaded": "2026-12-27",
+    "model": 99285658869383,
+    "file": "Art/out/GoldChain/GoldChain.glb",
+    "note": "One mesh, made on the 4.0 stud monkey: scale it by 1.2. After a bake run Art/kit/fill_empty.py GoldChain 66. Clear the importer's MetalnessMap.",
+    "meshes": {
+      "GoldChain": 137071215226083
+    },
+    "maps": {
+      "color": 112730970218646,
+      "normal": 72116983214046,
+      "roughness": 127973599064545
+    },
+    "in_place": "ReplicatedStorage.Cosmetics.GoldChain, version 170"
   }
 }

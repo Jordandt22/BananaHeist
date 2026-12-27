@@ -1,8 +1,10 @@
 --!strict
 -- The "?" that fills above a guard's head, and the "!" while it chases. In a search the "?" drains.
+-- The same above a customer who sees a gun, with the "!" for the scream.
 -- Placeholder look: UI Designer and UI Builder own the final one.
 local CollectionService = game:GetService("CollectionService")
 
+local TAGS = { "Guard", "Civilian" }
 local EMPTY = Color3.fromRGB(70, 70, 70)
 local FILL = Color3.fromRGB(255, 210, 40)
 local ALERT = Color3.fromRGB(255, 60, 50)
@@ -20,8 +22,8 @@ local function fillSequence(amount: number): ColorSequence
 	})
 end
 
-local function addIndicator(guard: Instance)
-	local head = guard:WaitForChild("Head", 10)
+local function addIndicator(person: Instance)
+	local head = person:WaitForChild("Head", 10)
 	if not head or not head:IsA("BasePart") then
 		return
 	end
@@ -48,26 +50,30 @@ local function addIndicator(guard: Instance)
 	gradient.Parent = label
 
 	local function render()
-		local warning = guard:GetAttribute("Warning")
+		local warning = person:GetAttribute("Warning")
 		local amount = if type(warning) == "number" then warning else 0
-		local alerted = guard:GetAttribute("GuardState") == "Chase"
+		local alerted = person:GetAttribute("GuardState") == "Chase"
+			or person:GetAttribute("Screaming") == true
 		billboard.Enabled = alerted or amount > 0
 		label.Text = if alerted then "!" else "?"
 		label.TextColor3 = if alerted then ALERT else Color3.new(1, 1, 1)
 		gradient.Enabled = not alerted
 		gradient.Color = fillSequence(amount)
 	end
-	guard:GetAttributeChangedSignal("Warning"):Connect(render)
-	guard:GetAttributeChangedSignal("GuardState"):Connect(render)
+	for _, attribute in { "Warning", "GuardState", "Screaming" } do
+		person:GetAttributeChangedSignal(attribute):Connect(render)
+	end
 	render()
 
 	billboard.Parent = head
 end
 
 function GuardIndicatorController.init()
-	CollectionService:GetInstanceAddedSignal("Guard"):Connect(addIndicator)
-	for _, guard in CollectionService:GetTagged("Guard") do
-		task.spawn(addIndicator, guard)
+	for _, tag in TAGS do
+		CollectionService:GetInstanceAddedSignal(tag):Connect(addIndicator)
+		for _, person in CollectionService:GetTagged(tag) do
+			task.spawn(addIndicator, person)
+		end
 	end
 end
 

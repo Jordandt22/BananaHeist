@@ -1,12 +1,16 @@
 --!strict
 -- "Heist complete": the one screen in the cartoon bank theme. Shows the bags, the time (the workspace
--- attribute "HeistSeconds") and the wanted level. Sizes are those of the 1280 x 720 mockup.
--- The mockup's Play again and Lobby buttons are left out: the game starts over by itself, and there is
--- no lobby yet.
+-- attribute "HeistSeconds"), the wanted level, and beside them what you earned. Sizes are those of the
+-- 1280 x 720 mockup. No buttons: the crew goes back to the lobby by itself.
+-- Reads the player attributes "Earned" and "Money". They are empty when nothing is saved for you; the
+-- panel is then narrower, without the earnings.
+local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
 
+local MoneyConfig = require(ReplicatedStorage.Shared.Config.MoneyConfig)
 local StarConfig = require(ReplicatedStorage.Shared.Config.StarConfig)
+local Money = require(ReplicatedStorage.Shared.Money)
 local Build = require(script.Parent.Build)
 local HeistText = require(script.Parent.HeistText)
 local Icons = require(script.Parent.Icons)
@@ -15,10 +19,13 @@ local Motion = require(script.Parent.Motion)
 
 local INK = Color3.fromHex("#2B1D14")
 local GOLD_DARK = Color3.fromHex("#B97A12")
+local GREEN = Color3.fromHex("#2E8B57")
 local FONT = Font.fromEnum(Enum.Font.FredokaOne)
 
-local WIDTH = 660
-local CARD_X, CARD_Y, CARD_WIDTH = 60, 64, 540
+local CARD_X, CARD_Y = 60, 64
+local LEDGER_X, LEDGER_WIDTH = 37, 466 -- inside the card, the same on both sides
+local EARNINGS_WIDTH, EARNINGS_HEIGHT = 310, 174
+local EARNINGS_GAP = 16
 local PAPER_INSET = 10
 local LEDGER_Y = 177 -- inside the card
 local ROW_HEIGHT = 54
@@ -77,7 +84,7 @@ local function text(words: string, size: number, properties: Build.Properties?):
 end
 
 -- The card and the paper on it, which cuts off what is too big for it.
-local function createCard(height: number): (Frame, Frame)
+local function createCard(width: number, height: number): (Frame, Frame)
 	local trim = layer("Trim", 5, 12, 23, Color3.new(1, 1, 1), 2)
 	shade("#FFE596", "#D99A1E").Parent = trim
 	local face = layer("Face", PAPER_INSET, 17, 18, Color3.new(1, 1, 1), 4)
@@ -98,7 +105,7 @@ local function createCard(height: number): (Frame, Frame)
 		BackgroundColor3 = INK,
 		BorderSizePixel = 0,
 		Position = UDim2.fromOffset(CARD_X, CARD_Y),
-		Size = UDim2.fromOffset(CARD_WIDTH, height),
+		Size = UDim2.fromOffset(width, height),
 	}, {
 		Build.corner(28),
 		layer("Lip", 5, 5, 23, Color3.fromHex("#D2B165"), 1),
@@ -109,7 +116,7 @@ local function createCard(height: number): (Frame, Frame)
 	return card, face
 end
 
-local function createRibbon(): Frame
+local function createRibbon(width: number): Frame
 	local face = layer("Face", 4, 14, 8, Color3.new(1, 1, 1), 2)
 	shade("#45B37A", "#27804F").Parent = face
 	local gloss = Build.make("Frame", {
@@ -137,7 +144,7 @@ local function createRibbon(): Frame
 		BackgroundColor3 = INK,
 		BorderSizePixel = 0,
 		Position = UDim2.fromOffset(38, 110),
-		Size = UDim2.fromOffset(584, 75),
+		Size = UDim2.fromOffset(width, 75),
 		ZIndex = 4,
 	}, {
 		Build.corner(12),
@@ -185,11 +192,73 @@ local function createRow(order: number, label: string, value: Instance): Frame
 	return row
 end
 
+-- The sunken box that the numbers are in.
+local function createLedger(name: string, x: number, width: number, height: number): Frame
+	return Build.make("Frame", {
+		Name = name,
+		BackgroundColor3 = Color3.fromHex("#EFDA9E"),
+		BackgroundTransparency = 0.38,
+		BorderSizePixel = 0,
+		Position = UDim2.fromOffset(x, LEDGER_Y),
+		Size = UDim2.fromOffset(width, height),
+		ZIndex = 6,
+	}, {
+		Build.corner(14),
+		Build.padding(18, 6),
+		Build.make("UIStroke", {
+			ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
+			BorderStrokePosition = Enum.BorderStrokePosition.Inner,
+			Color = GOLD_DARK,
+			Thickness = 2,
+		}),
+	})
+end
+
+-- What this heist paid you, how it adds up, and what you have now.
+local function createEarnings(earned: number, total: number, bags: number): Frame
+	local function line(words: string, size: number, y: number, properties: Build.Properties?)
+		local label = text(words, size, properties)
+		label.AnchorPoint = Vector2.new(0.5, 0.5)
+		label.Position = UDim2.new(0.5, 0, 0, y)
+		return label
+	end
+	local box = createLedger(
+		"Earnings",
+		LEDGER_X + LEDGER_WIDTH + EARNINGS_GAP,
+		EARNINGS_WIDTH,
+		EARNINGS_HEIGHT
+	)
+	line("Each crew member earns", 18, 18).Parent = box
+	line(Money.format(earned), 48, 55, { Name = "Earned", TextColor3 = GREEN }).Parent = box
+	line(
+		`{HeistText.countBags(bags)} x {Money.format(MoneyConfig.BagPay)}`,
+		17,
+		91,
+		{ Name = "Sum", TextTransparency = 0.35 }
+	).Parent =
+		box
+	-- Shrinks when someone is very rich.
+	local have = text(Money.format(total), 25, {
+		AutomaticSize = Enum.AutomaticSize.None,
+		Size = UDim2.fromOffset(128, 28),
+		TextScaled = true,
+		TextXAlignment = Enum.TextXAlignment.Right,
+	})
+	Build.make("UITextSizeConstraint", { MaxTextSize = 25, Parent = have })
+	local row = createRow(2, "You now have", have)
+	row.Position = UDim2.fromOffset(0, 111)
+	row.Parent = box
+	return box
+end
+
 local function fill(panel: Frame)
+	local player = Players.LocalPlayer
+	local earned, total = player:GetAttribute("Earned"), player:GetAttribute("Money")
+	local bagCount = Workspace:GetAttribute("BagsInVan") or 0
 	local seconds = Workspace:GetAttribute("HeistSeconds")
 	local rows: { Frame } = {}
 
-	local bags = text(tostring(Workspace:GetAttribute("BagsInVan") or 0), 25, { LayoutOrder = 1 })
+	local bags = text(tostring(bagCount), 25, { LayoutOrder = 1 })
 	local bagRow = createRow(1, "Bags in the van", bags)
 	Build.icon(Icons.WinBag, 30, nil, { Parent = bags.Parent })
 	table.insert(rows, bagRow)
@@ -205,21 +274,30 @@ local function fill(panel: Frame)
 	table.insert(rows, createRow(3, "Wanted level", stars))
 
 	local ledgerHeight = #rows * ROW_HEIGHT + 12
+	local cardWidth = LEDGER_X * 2 + LEDGER_WIDTH
+	local earnings: Frame? = nil
+	if type(earned) == "number" and type(total) == "number" then
+		earnings = createEarnings(earned, total, bagCount)
+		cardWidth += EARNINGS_GAP + EARNINGS_WIDTH
+		ledgerHeight = math.max(ledgerHeight, EARNINGS_HEIGHT)
+	end
+	local width = cardWidth + CARD_X * 2
+	local ribbonWidth = width - 76
 	local cardHeight = LEDGER_Y + ledgerHeight + BELOW_LEDGER
 	local cardBottom = CARD_Y + cardHeight
-	panel.Size = UDim2.fromOffset(WIDTH, cardBottom + 30)
+	panel.Size = UDim2.fromOffset(width, cardBottom + 30)
 
 	local shadow = Build.make("Frame", {
 		Name = "Shadow",
 		BackgroundColor3 = INK,
 		BorderSizePixel = 0,
 		Position = UDim2.fromOffset(CARD_X, CARD_Y + 8),
-		Size = UDim2.fromOffset(CARD_WIDTH, cardHeight),
+		Size = UDim2.fromOffset(cardWidth, cardHeight),
 		ZIndex = 0,
 		Parent = panel,
 	}, { Build.corner(28) })
 	shadow.ZIndex = 0
-	local card, paper = createCard(cardHeight)
+	local card, paper = createCard(cardWidth, cardHeight)
 	card.ZIndex = 1
 	card.Parent = panel
 
@@ -232,59 +310,53 @@ local function fill(panel: Frame)
 		5,
 		paper
 	)
-	put(Build.icon(Icons.WinGuilloche, 18), 75, cardHeight - 42, 390, 18, 5, card)
-	for _, x in { 20, CARD_WIDTH - 32 } do
+	put(
+		Build.icon(Icons.WinGuilloche, 18),
+		(cardWidth - 390) / 2,
+		cardHeight - 42,
+		390,
+		18,
+		5,
+		card
+	)
+	for _, x in { 20, cardWidth - 32 } do
 		for _, y in { 20, cardHeight - 40 } do
 			put(Build.icon(Icons.WinRivet, 12), x, y, 12, 12, 6, card)
 		end
 	end
 	text("The bananas are in the van.", 20, {
 		AnchorPoint = Vector2.new(0.5, 0.5),
-		Position = UDim2.fromOffset(CARD_WIDTH / 2, 150),
+		Position = UDim2.fromOffset(cardWidth / 2, 150),
 		ZIndex = 6,
 		Parent = card,
 	})
-	local ledger = Build.make("Frame", {
-		Name = "Ledger",
-		BackgroundColor3 = Color3.fromHex("#EFDA9E"),
-		BackgroundTransparency = 0.38,
-		BorderSizePixel = 0,
-		Position = UDim2.fromOffset(37, LEDGER_Y),
-		Size = UDim2.fromOffset(CARD_WIDTH - 74, ledgerHeight),
-		ZIndex = 6,
-		Parent = card,
-	}, {
-		Build.corner(14),
-		Build.padding(18, 6),
-		Build.list(Enum.FillDirection.Vertical, 0),
-		Build.make("UIStroke", {
-			ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
-			BorderStrokePosition = Enum.BorderStrokePosition.Inner,
-			Color = GOLD_DARK,
-			Thickness = 2,
-		}),
-	})
+	local ledger = createLedger("Ledger", LEDGER_X, LEDGER_WIDTH, ledgerHeight)
+	Build.list(Enum.FillDirection.Vertical, 0).Parent = ledger
 	for _, row in rows do
 		row.Parent = ledger
 	end
+	ledger.Parent = card
+	if earnings then
+		earnings.Parent = card
+	end
 
 	put(Build.icon(Icons.WinTailLeft, 72), 8, 126, 58, 72, 2, panel)
-	put(Build.icon(Icons.WinTailRight, 72), 594, 126, 58, 72, 2, panel)
+	put(Build.icon(Icons.WinTailRight, 72), width - 66, 126, 58, 72, 2, panel)
 	Build.make("Frame", {
 		Name = "RibbonShadow",
 		BackgroundColor3 = INK,
 		BorderSizePixel = 0,
 		Position = UDim2.fromOffset(38, 115),
-		Size = UDim2.fromOffset(584, 75),
+		Size = UDim2.fromOffset(ribbonWidth, 75),
 		ZIndex = 3,
 		Parent = panel,
 	}, { Build.corner(12) })
-	createRibbon().Parent = panel
-	put(Build.icon(Icons.WinSeal, 96), 282, 8, 96, 101, 5, panel)
+	createRibbon(ribbonWidth).Parent = panel
+	put(Build.icon(Icons.WinSeal, 96), width / 2 - 48, 8, 96, 101, 5, panel)
 	put(Build.icon(Icons.WinBananas, 84), 8, cardBottom - 66, 84, 76, 5, panel)
-	put(Build.icon(Icons.WinCoin, 46), 556, cardBottom - 34, 46, 46, 5, panel)
-	put(Build.icon(Icons.WinCoin, 46), 586, cardBottom - 26, 46, 46, 5, panel)
-	put(Build.icon(Icons.WinCoin, 50), 566, cardBottom - 58, 50, 50, 5, panel)
+	put(Build.icon(Icons.WinCoin, 46), width - 104, cardBottom - 34, 46, 46, 5, panel)
+	put(Build.icon(Icons.WinCoin, 46), width - 74, cardBottom - 26, 46, 46, 5, panel)
+	put(Build.icon(Icons.WinCoin, 50), width - 94, cardBottom - 58, 50, 50, 5, panel)
 end
 
 function WinPanel.mount(gui: ScreenGui, scrimGui: ScreenGui)
@@ -310,9 +382,9 @@ function WinPanel.mount(gui: ScreenGui, scrimGui: ScreenGui)
 
 	local function resize()
 		local size = holder.Size
-		local height = math.max(size.Y.Offset, 1)
+		local width, height = math.max(size.X.Offset, 1), math.max(size.Y.Offset, 1)
 		fit.Scale =
-			math.min(screen.Y * 0.94 / height, screen.X * 0.94 / WIDTH, math.max(screen.Y / 720, 1))
+			math.min(screen.Y * 0.94 / height, screen.X * 0.98 / width, math.max(screen.Y / 720, 1))
 	end
 	local function render()
 		local won = Workspace:GetAttribute("HeistState") == "Won"
@@ -338,12 +410,16 @@ function WinPanel.mount(gui: ScreenGui, scrimGui: ScreenGui)
 		end
 	end
 	Workspace:GetAttributeChangedSignal("HeistState"):Connect(render)
-	-- In case it arrives just after the state.
-	Workspace:GetAttributeChangedSignal("HeistSeconds"):Connect(function()
+	-- In case one arrives just after the state.
+	local function renderAgain()
 		if holder.Visible then
 			render()
 		end
-	end)
+	end
+	Workspace:GetAttributeChangedSignal("HeistSeconds"):Connect(renderAgain)
+	for _, name in { "Earned", "Money" } do
+		Players.LocalPlayer:GetAttributeChangedSignal(name):Connect(renderAgain)
+	end
 	render()
 
 	Layout.watch(function(metrics)

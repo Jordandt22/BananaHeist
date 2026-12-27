@@ -1,6 +1,6 @@
 --!strict
 -- Players' health, knocking them down and letting a teammate help them up. Nobody dies.
--- Clients read the player attributes "Health" and "Down". Lying flat on the floor is a placeholder.
+-- Clients read the player attributes "Health" and "Down".
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
@@ -23,6 +23,7 @@ InjuryService.Changed = changed.Event -- someone went down, got up or left
 local standingAt: { [Player]: CFrame } = {} -- where each player who is down stood
 local safeUntil: { [Player]: number } = {}
 local healths: { [Player]: number } = {}
+local dodgingUntil: { [Player]: number } = {}
 
 local function setHealth(player: Player, health: number)
 	healths[player] = health
@@ -76,9 +77,15 @@ local function addPrompt(player: Player, root: BasePart)
 	prompt.Parent = root
 end
 
-local function layDown(player: Player, humanoid: Humanoid, root: BasePart, standing: CFrame)
+local function layDown(
+	player: Player,
+	humanoid: Humanoid,
+	root: BasePart,
+	standing: CFrame,
+	from: Vector3?
+)
 	humanoid:UnequipTools()
-	Bodies.layDown(humanoid, root, standing)
+	Bodies.layDown(humanoid, root, standing, from)
 	addPrompt(player, root)
 end
 
@@ -93,7 +100,18 @@ function InjuryService.canBeCaught(player: Player): boolean
 		and os.clock() >= (safeUntil[player] or 0)
 end
 
-function InjuryService.knockDown(player: Player)
+-- For a moment batons and bullets miss this player.
+function InjuryService.dodge(player: Player, seconds: number)
+	dodgingUntil[player] = os.clock() + seconds
+end
+
+-- Whether a baton or bullet hits now. Someone who dodges can still be seen and chased.
+function InjuryService.canBeHit(player: Player): boolean
+	return InjuryService.canBeCaught(player) and os.clock() >= (dodgingUntil[player] or 0)
+end
+
+-- `from` is where the hit came from.
+function InjuryService.knockDown(player: Player, from: Vector3?)
 	local humanoid, root = Characters.getParts(player.Character)
 	if not (humanoid and root and humanoid.Health > 0 and InjuryService.canBeCaught(player)) then
 		return
@@ -102,12 +120,12 @@ function InjuryService.knockDown(player: Player)
 	standingAt[player] = standing
 	setHealth(player, 0)
 	player:SetAttribute("Down", true)
-	layDown(player, humanoid, root, standing)
+	layDown(player, humanoid, root, standing, from)
 	changed:Fire()
 end
 
 -- Takes health; without any left the player goes down.
-function InjuryService.hurt(player: Player, damage: number)
+function InjuryService.hurt(player: Player, damage: number, from: Vector3?)
 	if not InjuryService.canBeCaught(player) then
 		return
 	end
@@ -115,7 +133,7 @@ function InjuryService.hurt(player: Player, damage: number)
 	if health > 0 then
 		setHealth(player, health)
 	else
-		InjuryService.knockDown(player)
+		InjuryService.knockDown(player, from)
 	end
 end
 
@@ -173,6 +191,7 @@ local function onPlayer(player: Player)
 			and root
 			and root:IsA("BasePart")
 		then
+			root.CFrame = standing
 			layDown(player, humanoid, root, standing)
 		end
 	end)
@@ -187,6 +206,7 @@ function InjuryService.init()
 		standingAt[player] = nil
 		safeUntil[player] = nil
 		healths[player] = nil
+		dodgingUntil[player] = nil
 		for _, other in Players:GetPlayers() do
 			if other:GetAttribute("HelpedBy") == player.UserId then
 				setHelper(other, nil)

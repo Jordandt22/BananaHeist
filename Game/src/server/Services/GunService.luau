@@ -1,9 +1,11 @@
 --!strict
 -- The banana gun: everyone gets one, with a few shots per heist. A shot hurts a guard or customer, is
--- heard by the guards nearby and raises a star. Pointing it at the manager makes him put his hands up.
+-- heard by the guards nearby and raises a star. It breaks glass and goes no further. Pointing it at the
+-- manager makes him put his hands up; pointing the bazooka at him does too.
 -- The client only says which place it aims at. The server works out what is in the way.
 -- Model: ServerStorage.Props.BananaGun (a Tool with a part named Handle), else a plain yellow block.
--- Clients read the player attributes "HoldingWeapon" and "Ammo" (shots left).
+-- Clients read the player attributes "Ammo" (shots in the gun), "SpareAmmo" and "ReloadedAt" (server time a reload will be done, only during one). They ask for a reload through the
+-- remote "ReloadGun"; it goes on with the gun put away, but not while down.
 local CollectionService = game:GetService("CollectionService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -11,19 +13,24 @@ local ServerStorage = game:GetService("ServerStorage")
 local Workspace = game:GetService("Workspace")
 
 local Aim = require(ReplicatedStorage.Shared.Aim)
+local Cosmetics = require(ReplicatedStorage.Shared.Cosmetics)
 local GunConfig = require(ReplicatedStorage.Shared.Config.GunConfig)
 local StarConfig = require(ReplicatedStorage.Shared.Config.StarConfig)
 local Characters = require(script.Parent.Parent.Characters)
+local Weapons = require(script.Parent.Parent.Weapons)
+local BreakService = require(script.Parent.BreakService)
 local CivilianService = require(script.Parent.CivilianService)
 local GuardService = require(script.Parent.GuardService)
 local InjuryService = require(script.Parent.InjuryService)
+local MagazineRules = require(script.Parent.MagazineRules)
 local ManagerService = require(script.Parent.ManagerService)
+local ShopService = require(script.Parent.ShopService)
 local StarService = require(script.Parent.StarService)
 
 local GUN_TAG = "BananaGun"
 local GUN_NAME = "Banana gun"
 local BLOCK_SIZE = Vector3.new(0.4, 0.5, 1.6)
-local RELOAD_LEEWAY = 0.3 -- seconds; messages do not arrive perfectly evenly
+local SHOT_LEEWAY = 0.3 -- seconds; messages do not arrive perfectly evenly
 local ASSIST_STEP = 0.1 -- seconds between the places a guard was that are checked
 local AIM_SECONDS = 0.1 -- messages closer together than this are ignored
 
@@ -32,10 +39,45 @@ local GunService = {}
 local nextShotAt: { [Player]: number } = {}
 local nextAimAt: { [Player]: number } = {}
 local ammo: { [Player]: number } = {}
+local spare: { [Player]: number } = {}
+local reloads: { [Player]: thread } = {} -- players who are reloading
 
-local function setAmmo(player: Player, shots: number)
-	ammo[player] = shots
+local function setAmmo(player: Player, shots: number, spareShots: number)
+	ammo[player], spare[player] = shots, spareShots
 	player:SetAttribute("Ammo", shots)
+	player:SetAttribute("SpareAmmo", spareShots)
+end
+
+local function stopReload(player: Player)
+	local reload = reloads[player]
+	if reload then
+		reloads[player] = nil
+		task.cancel(reload)
+		player:SetAttribute("ReloadedAt", nil)
+	end
+end
+
+local function fill(player: Player)
+	stopReload(player)
+	setAmmo(player, GunConfig.MagazineSize, GunConfig.MagazineSize * (GunConfig.Magazines - 1))
+end
+
+local function reload(player: Player)
+	local size = GunConfig.MagazineSize
+	if
+		reloads[player]
+		or InjuryService.isDown(player)
+		or Workspace:GetAttribute("HeistState") ~= "Playing"
+		or not MagazineRules.canReload(ammo[player] or 0, spare[player] or 0, size)
+	then
+		return
+	end
+	player:SetAttribute("ReloadedAt", Workspace:GetServerTimeNow() + GunConfig.ReloadSeconds)
+	reloads[player] = task.delay(GunConfig.ReloadSeconds, function()
+		reloads[player] = nil
+		setAmmo(player, MagazineRules.reload(ammo[player], spare[player], size))
+		player:SetAttribute("ReloadedAt", nil)
+	end)
 end
 
 local function createGun(): Tool
@@ -54,70 +96,15 @@ local function createGun(): Tool
 		handle.Material = Enum.Material.SmoothPlastic
 		handle.Parent = tool
 	end
-	for _, part in tool:GetDescendants() do
-		if part:IsA("BasePart") then
-			part.CanCollide = false
-			part.CanQuery = false
-			part.CanTouch = false
-			part.Massless = true
-		end
-	end
-	tool.Name = GUN_NAME
-	tool.CanBeDropped = false
-	tool:AddTag(GUN_TAG)
+	Weapons.prepare(tool, GUN_NAME, GUN_TAG)
 	return tool
 end
 
 local function giveGun(player: Player, character: Model)
 	player:SetAttribute("HoldingWeapon", nil)
 	local gun = createGun()
-	gun.Equipped:Connect(function()
-		if InjuryService.isDown(player) then
-			local humanoid = Characters.getParts(character)
-			if humanoid then
-				task.defer(humanoid.UnequipTools, humanoid)
-			end
-			return
-		end
-		player:SetAttribute("HoldingWeapon", true)
-	end)
-	gun.Unequipped:Connect(function()
-		player:SetAttribute("HoldingWeapon", nil)
-	end)
-	gun.Parent = player:WaitForChild("Backpack")
-end
-
--- Where the player's shots start, or nil when they cannot use the gun now.
-local function getMuzzle(player: Player): Vector3?
-	local humanoid, root = Characters.getParts(player.Character)
-	if
-		humanoid
-		and root
-		and humanoid.Health > 0
-		and player:GetAttribute("HoldingWeapon") == true
-		and not InjuryService.isDown(player)
-		and Workspace:GetAttribute("HeistState") == "Playing"
-	then
-		return root.Position + Vector3.yAxis * GunConfig.MuzzleHeight
-	end
-	return nil
-end
-
--- False when this message comes too early. A message may be early by the leeway, but the next one then
--- has to wait longer, so nobody gets more than one per `seconds` for long.
-local function takeTurn(
-	turns: { [Player]: number },
-	player: Player,
-	seconds: number,
-	leeway: number
-): boolean
-	local now = os.clock()
-	local due = turns[player] or now
-	if now < due - leeway then
-		return false
-	end
-	turns[player] = math.max(now, due) + seconds
-	return true
+	Weapons.give(player, character, gun)
+	Cosmetics.paintGun(gun, ShopService.getWorn(player, "GunSkin"))
 end
 
 -- The guard that a shot went just past, now or a moment ago. Players see a walking guard where he was
@@ -174,10 +161,16 @@ local function shoot(from: Vector3, point: Vector3): Vector3
 	if guard then
 		knockedOut = GuardService.hurt(guard, GunConfig.Damage, from)
 	elseif civilian then
-		knockedOut = CivilianService.hurt(civilian, GunConfig.Damage)
+		knockedOut = CivilianService.hurt(civilian, GunConfig.Damage, from)
 	end
 	if knockedOut then
 		StarService.add()
+	end
+	local glass = BreakService.findGlass(hit)
+	if glass then
+		-- When the ball that everyone sees gets there, also if it hurt a guard on the way.
+		local seconds = (ending - from).Magnitude / GunConfig.BallSpeed
+		task.delay(seconds, BreakService.shoot, glass, from, ending)
 	end
 	GuardService.hear(from, GunConfig.NoiseRange)
 	return ending
@@ -197,7 +190,7 @@ end
 
 -- For testing: a full gun again.
 function GunService.refill(player: Player)
-	setAmmo(player, GunConfig.Ammo)
+	fill(player)
 end
 
 -- Every gun put away and full (a new heist).
@@ -208,7 +201,7 @@ function GunService.reset()
 			humanoid:UnequipTools()
 		end
 		player:SetAttribute("HoldingWeapon", nil)
-		setAmmo(player, GunConfig.Ammo)
+		fill(player)
 	end
 end
 
@@ -216,14 +209,15 @@ function GunService.init()
 	local shotRemote = Instance.new("RemoteEvent")
 	shotRemote.Name = "BananaGunShot"
 	shotRemote.OnServerEvent:Connect(function(player, point: unknown)
-		local muzzle = getMuzzle(player)
+		local muzzle = Weapons.getMuzzle(player, GUN_TAG)
 		if
 			muzzle
 			and Aim.isPoint(point)
 			and (ammo[player] or 0) > 0
-			and takeTurn(nextShotAt, player, GunConfig.ReloadSeconds, RELOAD_LEEWAY)
+			and not reloads[player]
+			and Weapons.takeTurn(nextShotAt, player, GunConfig.ShotSeconds, SHOT_LEEWAY)
 		then
-			setAmmo(player, ammo[player] - 1)
+			setAmmo(player, ammo[player] - 1, spare[player])
 			shotRemote:FireAllClients(player, shoot(muzzle, point :: Vector3))
 		end
 	end)
@@ -232,15 +226,37 @@ function GunService.init()
 	local aimRemote = Instance.new("UnreliableRemoteEvent")
 	aimRemote.Name = "BananaGunAim"
 	aimRemote.OnServerEvent:Connect(function(player, point: unknown)
-		local muzzle = getMuzzle(player)
-		if muzzle and Aim.isPoint(point) and takeTurn(nextAimAt, player, AIM_SECONDS, 0) then
+		local muzzle = Weapons.getMuzzle(player)
+		if
+			muzzle
+			and Aim.isPoint(point)
+			and Weapons.takeTurn(nextAimAt, player, AIM_SECONDS, 0)
+		then
 			threaten(muzzle, point :: Vector3)
 		end
 	end)
 	aimRemote.Parent = ReplicatedStorage
 
+	local reloadRemote = Instance.new("RemoteEvent")
+	reloadRemote.Name = "ReloadGun"
+	reloadRemote.OnServerEvent:Connect(reload)
+	reloadRemote.Parent = ReplicatedStorage
+	ShopService.Changed:Connect(function(player: Player)
+		local gun = Weapons.find(player, GUN_TAG)
+		if gun then
+			Cosmetics.paintGun(gun, ShopService.getWorn(player, "GunSkin"))
+		end
+	end)
+	InjuryService.Changed:Connect(function()
+		for player in table.clone(reloads) do
+			if InjuryService.isDown(player) then
+				stopReload(player)
+			end
+		end
+	end)
+
 	local function onPlayer(player: Player)
-		setAmmo(player, GunConfig.Ammo)
+		fill(player)
 		player.CharacterAdded:Connect(function(character)
 			giveGun(player, character)
 		end)
@@ -255,7 +271,8 @@ function GunService.init()
 	Players.PlayerRemoving:Connect(function(player)
 		nextShotAt[player] = nil
 		nextAimAt[player] = nil
-		ammo[player] = nil
+		stopReload(player)
+		ammo[player], spare[player] = nil, nil
 	end)
 end
 

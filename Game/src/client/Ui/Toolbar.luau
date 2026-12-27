@@ -1,8 +1,8 @@
 --!strict
--- What you carry, bottom centre: the banana gun, and the banana peel to its right. A slot presses the
--- same action as its key: the gun comes out or goes away, a peel is dropped. How many are left is on
--- the slot. The shots are also bigger next to the slots while the gun is out (on a touch screen: on
--- the shoot button, Controls).
+-- What you carry, bottom centre: the banana gun, the banana peel, and the bazooka if you own it. A slot
+-- presses the same action as its key: the weapon comes out or goes away, a peel is dropped. How many
+-- are left is on the slot. While a weapon is out, its shots are also bigger next to the slots, with the
+-- gun's spare ones (on a touch screen: on the shoot button, Controls).
 local Players = game:GetService("Players")
 local UserInputService = game:GetService("UserInputService")
 local Workspace = game:GetService("Workspace")
@@ -20,7 +20,7 @@ local ICON_SIZE = 34
 local BOTTOM = 14
 local BOTTOM_TOUCH = 10
 local AMMO_GAP = 9
-local DIMMED = 0.6 -- how see-through the peel is when none are left
+local DIMMED = 0.6 -- how see-through a picture is when none are left
 
 type Slot = {
 	frame: TextButton,
@@ -98,8 +98,14 @@ local function watchPeels(player: Player, slot: Slot)
 	render()
 end
 
--- `shoot` is Enabled only while the gun is out.
-function Toolbar.mount(gui: ScreenGui, aim: InputAction, shoot: InputAction, peel: InputAction?)
+-- `shoot` is Enabled only while a weapon is out.
+function Toolbar.mount(
+	gui: ScreenGui,
+	aim: InputAction,
+	shoot: InputAction,
+	peel: InputAction?,
+	bazooka: InputAction?
+)
 	local player = Players.LocalPlayer
 	local gun = createSlot(gui, "GunSlot", "1", Icons.Gun, aim)
 	local slots = { gun }
@@ -108,6 +114,10 @@ function Toolbar.mount(gui: ScreenGui, aim: InputAction, shoot: InputAction, pee
 		watchPeels(player, slot)
 		table.insert(slots, slot)
 	end
+	local bazookaSlot: Slot? = nil
+	if bazooka then
+		bazookaSlot = createSlot(gui, "BazookaSlot", "3", Icons.Bazooka, bazooka)
+	end
 
 	local bigShots = Build.text({
 		Name = "Shots",
@@ -115,6 +125,21 @@ function Toolbar.mount(gui: ScreenGui, aim: InputAction, shoot: InputAction, pee
 		LayoutOrder = 1,
 		TextSize = 17,
 	})
+	local spareShots = Build.text({
+		Name = "Spare",
+		FontFace = Theme.ExtraBold,
+		LayoutOrder = 2,
+		TextColor3 = Theme.TextDim,
+		TextSize = 12,
+	})
+	local reloading = Build.text({
+		Name = "Reloading",
+		FontFace = Theme.ExtraBold,
+		LayoutOrder = 1,
+		Text = "Reloading",
+		TextSize = 12,
+	})
+	local ammoIcon = Build.icon(Icons.Ammo, 18)
 	local ammoScale = Instance.new("UIScale")
 	local ammo = Build.panel(
 		{
@@ -127,15 +152,30 @@ function Toolbar.mount(gui: ScreenGui, aim: InputAction, shoot: InputAction, pee
 			Build.padding(9, 5),
 			Build.list(Enum.FillDirection.Horizontal, 5),
 			ammoScale,
-			Build.icon(Icons.Ammo, 18),
+			ammoIcon,
 			bigShots,
+			spareShots,
+			reloading,
 		}
 	)
-	Ammo.watch(function(left, low)
-		for _, label in { gun.left, bigShots } do
-			label.Text = tostring(left)
-			label.TextColor3 = if low then Theme.Danger else Theme.Text
+	Ammo.watch(function(shots)
+		local rockets = shots.rockets or 0
+		gun.left.Text = tostring(shots.loaded)
+		gun.left.TextColor3 = if shots.low then Theme.Danger else Theme.Text
+		if bazookaSlot then
+			bazookaSlot.left.Text = tostring(rockets)
+			bazookaSlot.icon.ImageTransparency = if rockets == 0 then DIMMED else 0
 		end
+
+		local low = if shots.bazooka then rockets == 0 else shots.low
+		local waiting = shots.reloading and not shots.bazooka
+		Icons.apply(ammoIcon, if shots.bazooka then Icons.BazookaSmall else Icons.Ammo)
+		bigShots.Text = tostring(if shots.bazooka then rockets else shots.loaded)
+		bigShots.TextColor3 = if low then Theme.Danger else Theme.Text
+		bigShots.Visible = not waiting
+		spareShots.Text = `/ {shots.spare}`
+		spareShots.Visible = not waiting and not shots.bazooka
+		reloading.Visible = waiting
 	end)
 
 	local function render()
@@ -146,8 +186,13 @@ function Toolbar.mount(gui: ScreenGui, aim: InputAction, shoot: InputAction, pee
 			slot.key.Visible = input == Enum.PreferredInput.KeyboardAndMouse
 		end
 		ammo.Visible = shown and out and input ~= Enum.PreferredInput.Touch
-		Build.light(gun.edge, if out then Theme.Accent else nil)
+		local holdsBazooka = Ammo.isBazooka()
+		Build.light(gun.edge, if out and not holdsBazooka then Theme.Accent else nil)
+		if bazookaSlot then
+			Build.light(bazookaSlot.edge, if out and holdsBazooka then Theme.Accent else nil)
+		end
 	end
+	player:GetAttributeChangedSignal("InHand"):Connect(render)
 	shoot:GetPropertyChangedSignal("Enabled"):Connect(render)
 	Workspace:GetAttributeChangedSignal("HeistState"):Connect(render)
 	player:GetAttributeChangedSignal("Down"):Connect(render)
@@ -173,6 +218,26 @@ function Toolbar.mount(gui: ScreenGui, aim: InputAction, shoot: InputAction, pee
 		render()
 		place()
 	end)
+	-- The third slot is there only for who owns a bazooka; the others move to stay in the middle.
+	local function updateOwned()
+		if bazookaSlot then
+			local owned = player:GetAttribute("Rockets") ~= nil
+			local index = table.find(slots, bazookaSlot)
+			if owned and not index then
+				table.insert(slots, bazookaSlot)
+			elseif index and not owned then
+				table.remove(slots, index)
+				bazookaSlot.frame.Visible = false
+			end
+			render()
+			place()
+		end
+	end
+	if bazookaSlot then
+		bazookaSlot.frame.Visible = false
+	end
+	player:GetAttributeChangedSignal("Rockets"):Connect(updateOwned)
+	updateOwned()
 	Layout.watch(function(newMetrics)
 		metrics = newMetrics
 		place()

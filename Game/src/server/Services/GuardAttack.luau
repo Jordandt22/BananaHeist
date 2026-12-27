@@ -57,7 +57,7 @@ export type GuardAttack = typeof(setmetatable(
 	GuardAttack
 ))
 
--- `sight` says what guards look through.
+-- `sight` says what a baton and a bullet pass through.
 function GuardAttack.new(
 	model: Model,
 	root: BasePart,
@@ -152,14 +152,15 @@ end
 local function land(self: GuardAttack, people: { Target })
 	for _, person in people do
 		if
-			canReach(self, person, GuardWeaponConfig.SwingReach)
+			InjuryService.canBeHit(person.player)
+			and canReach(self, person, GuardWeaponConfig.SwingReach)
 			and CombatRules.isInFront(
 				self.root.CFrame.LookVector,
 				person.root.Position - self.root.Position,
 				GuardWeaponConfig.SwingHalfAngleDegrees
 			)
 		then
-			InjuryService.knockDown(person.player)
+			InjuryService.knockDown(person.player, self.root.Position)
 		end
 	end
 end

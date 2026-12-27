@@ -1,9 +1,12 @@
 --!strict
 -- Bags of bananas: taken from the vault, carried on the back, dropped when knocked down, put in the
--- van. The server keeps count; clients read the player attribute "CarryingBag" and the workspace
+-- van. Everyone without a full one wears an empty one, which is only for show. The server keeps count;
+-- clients read the player attribute "CarryingBag" and the workspace
 -- attributes "BagsInVault" and "BagsInVan".
--- Pile: a part tagged "BananaPile". Bag model: ServerStorage.Props.BananaBag, else a plain block.
+-- Pile: a part tagged "BananaPile". Bag models: ServerStorage.Props.BananaBag, else a
+-- plain block, and EmptyBag, else no empty bag. A part "Strap" in them only shows while worn.
 local CollectionService = game:GetService("CollectionService")
+local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local ServerStorage = game:GetService("ServerStorage")
 local Workspace = game:GetService("Workspace")
@@ -14,16 +17,14 @@ local Pickups = require(script.Parent.Parent.Pickups)
 local PILE_TAG = "BananaPile"
 local PROMPT_NAME = "GrabBag"
 local BESIDE_BODY = Vector3.new(3, 0, 0)
--- The most that fits between the monkey's head and its tail, with the tail tipped down.
 local BAG_SIZE = Vector3.new(1.8, 0.7, 1.3)
 local TAIL_BONE = "Tail1"
-local TAIL_TIP = CFrame.Angles(math.rad(-60), 0, 0)
+local TAIL_TIP = CFrame.Angles(math.rad(-105), 0, 0)
 
 local BagService = {}
 
-type Load = { bag: Model, tail: Bone?, tailRest: CFrame }
-
-local carried: { [Player]: Load } = {}
+local carrying: { [Player]: true } = {}
+local worn: { [Player]: Model } = {} -- the bag on their back, full or empty
 local dropped: { [Model]: true } = {}
 local inVault, inVan = 0, 0
 
@@ -43,11 +44,20 @@ local function setInVan(count: number)
 	Workspace:SetAttribute("BagsInVan", count)
 end
 
-local function createBag(): Model
+local function cloneProp(name: string): Model?
 	local props = ServerStorage:FindFirstChild("Props")
-	local template = props and props:FindFirstChild("BananaBag")
-	if template and template:IsA("Model") and template.PrimaryPart then
-		return template:Clone()
+	local template = props and props:FindFirstChild(name)
+	return if template
+			and template:IsA("Model")
+			and template.PrimaryPart
+		then template:Clone()
+		else nil
+end
+
+local function createBag(): Model
+	local real = cloneProp("BananaBag")
+	if real then
+		return real
 	end
 	local part = Instance.new("Part")
 	part.Name = "Bag"
@@ -72,48 +82,65 @@ local function addPrompt(parent: Instance, action: string, seconds: number): Pro
 end
 
 local function canTake(player: Player, from: Vector3): boolean
-	return carried[player] == nil and Pickups.canReach(player, from, BagConfig.Reach)
+	return not carrying[player] and Pickups.canReach(player, from, BagConfig.Reach)
 end
 
--- Puts a new bag on the player's back.
-local function carry(player: Player)
+-- Puts this bag on the player's back instead of the one they wear.
+local function wear(player: Player, bag: Model?): boolean
+	local old = worn[player]
+	if old then
+		old:Destroy()
+		worn[player] = nil
+	end
 	local character = player.Character
-	local bag = createBag()
-	bag.Name = "BananaBag"
-	if not (character and Pickups.wearOnBack(bag, character)) then
+	if not bag then
+		return false
+	elseif not (character and Pickups.wearOnBack(bag, character)) then
 		bag:Destroy()
 		return false
 	end
+	worn[player] = bag
+	return true
+end
 
-	local bone = character:FindFirstChild(TAIL_BONE, true)
-	local tail = if bone and bone:IsA("Bone") then bone else nil
-	local tailRest = if tail then tail.CFrame else CFrame.identity
-	if tail then
-		tail.CFrame = tailRest * TAIL_TIP -- out of the bag's way
+local function wearEmpty(player: Player)
+	local bag = cloneProp("EmptyBag")
+	if bag then
+		bag:SetAttribute("Cushion", true) -- see Ragdoll
 	end
-	carried[player] = { bag = bag, tail = tail, tailRest = tailRest }
+	wear(player, bag)
+end
+
+local function carry(player: Player): boolean
+	local bag = createBag()
+	bag.Name = "BananaBag"
+	if not wear(player, bag) then
+		wearEmpty(player)
+		return false
+	end
+	carrying[player] = true
 	player:SetAttribute("CarryingBag", true)
 	return true
 end
 
--- Takes the bag off the player's back. False when there was none.
+-- Takes the full bag off the player's back. False when there was none.
 local function takeOff(player: Player): boolean
-	local load = carried[player]
-	if not load then
+	if not carrying[player] then
 		return false
 	end
-	carried[player] = nil
+	carrying[player] = nil
 	player:SetAttribute("CarryingBag", nil)
-	load.bag:Destroy()
-	if load.tail then
-		load.tail.CFrame = load.tailRest
-	end
+	wearEmpty(player)
 	return true
 end
 
 local function putOnFloor(floor: Vector3)
 	local bag = createBag()
 	bag.Name = "DroppedBag"
+	local strap = bag:FindFirstChild("Strap") -- shaped to a chest
+	if strap then
+		strap:Destroy()
+	end
 	local handle = bag.PrimaryPart :: BasePart
 	Pickups.putOnFloor(bag, floor)
 	local prompt = addPrompt(handle, "Pick up", BagConfig.PickUpSeconds)
@@ -127,7 +154,7 @@ local function putOnFloor(floor: Vector3)
 end
 
 function BagService.isCarrying(player: Player): boolean
-	return carried[player] ~= nil
+	return carrying[player] == true
 end
 
 function BagService.countInVan(): number
@@ -164,7 +191,7 @@ end
 
 -- A full vault, an empty van and no bags anywhere else (a new heist).
 function BagService.reset()
-	for player in carried do
+	for player in table.clone(carrying) do
 		takeOff(player)
 	end
 	for bag in dropped do
@@ -202,6 +229,32 @@ function BagService.init()
 	end
 
 	Pickups.onLost(BagService.drop)
+
+	local function onCharacter(player: Player, character: Model)
+		character:WaitForChild("UpperTorso", 10)
+		local tail = character:FindFirstChild(TAIL_BONE, true)
+		if tail and tail:IsA("Bone") then
+			tail.CFrame *= TAIL_TIP -- out of the bag's way
+		end
+		if player.Character == character and not carrying[player] then
+			wearEmpty(player)
+		end
+	end
+	local function onPlayer(player: Player)
+		player.CharacterAdded:Connect(function(character)
+			onCharacter(player, character)
+		end)
+		if player.Character then
+			task.spawn(onCharacter, player, player.Character)
+		end
+	end
+	Players.PlayerAdded:Connect(onPlayer)
+	for _, player in Players:GetPlayers() do
+		onPlayer(player)
+	end
+	Players.PlayerRemoving:Connect(function(player)
+		worn[player] = nil
+	end)
 end
 
 return BagService

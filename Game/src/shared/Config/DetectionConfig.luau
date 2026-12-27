@@ -1,7 +1,7 @@
 --!strict
--- How guards (later civilians too) see and get suspicious. Starting numbers, to tune by playing.
+-- How guards see and get suspicious. Customers: CivilianConfig. Starting numbers, to tune by playing.
 return table.freeze({
-	SightRange = 45, -- studs
+	SightRange = 36, -- studs
 	SightHalfAngleDegrees = 35, -- 70 degree cone in front of the head
 	NearFillSeconds = 0.8, -- time to be spotted right in front of a guard
 	FarFillSeconds = 2.5, -- time to be spotted at the end of the range

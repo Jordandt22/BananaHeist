@@ -47,7 +47,7 @@ local metrics: Layout.Metrics? = nil
 -- On a touch screen: the picture and its colour, or nil when it has colours of its own.
 local function getIcon(prompt: ProximityPrompt): (Icons.Icon, Color3?)
 	if string.find(prompt.Name, "Keycard") then
-		return Icons.Card, Theme.Accent
+		return Icons.Keycard, nil
 	elseif prompt.Name == HELP_UP then
 		return Icons.HelpUp, Theme.Accent
 	elseif prompt.Name == START_DRILL then
@@ -55,7 +55,7 @@ local function getIcon(prompt: ProximityPrompt): (Icons.Icon, Color3?)
 	elseif prompt.Name == COOL_DRILL then
 		return Icons.Cool, Theme.Text
 	end
-	return Icons.Bag, Theme.Accent
+	return Icons.LootBag, nil
 end
 
 -- The bottom row of the drill panel shows these instead (DrillPanel), except on a touch screen.

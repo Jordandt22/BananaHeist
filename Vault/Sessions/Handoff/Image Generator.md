@@ -38,10 +38,32 @@ The creator approved [handheld drill version 2](../../Reference%20Images/map/dri
 
 The creator approved the [reader and gold keycard, version 2](../../Reference%20Images/map/keycard.png) for 3D Modeling. Use the front card proportions, leave clearance for the short edge in the slot and keep the lens separate for the red and green states. See [[2026-12-25 66 Reader and gold keycard reference approved]].
 
-The creator reopened the banana gun and requested a Glock-like silhouette with a banana theme and yellow BBs. This replaces the earlier curved toy proposal as the current direction.
+The creator chose the [all-yellow banana gun](../../Reference%20Images/map/banana_gun.png) and supplied the [glossy yellow balls](../../Reference%20Images/map/banana_gun_ammo.png). See Changes 94 and 95. Entry 108 records the longer barrel and warmer yellow. Use [the current in-game gun](../../../Art/out/BananaGun/in_game.png) for the skin sheet. The previous graphite proposal is superseded.
 
 The creator approved [banana peel version 1](../../Reference%20Images/map/banana_peel.png) for 3D Modeling. The front and side views are about 45 degrees apart. Use the overhead view for spacing the four flaps and the three-quarter view for their curl. See [[2026-12-25 71 Banana peel reference approved]].
 
+The [side-handle guard baton](../../Reference%20Images/map/guard_baton.png) and [guard pistol](../../Reference%20Images/map/guard_gun.png) complete [[map-prompts]] (Changes 127 and 150). Use the pistol’s side view for the two sight blocks.
+
+## Version 3 gear
+
+**Creator’s standing instruction** — After each explicit approval, save and log that item, update its checklist and handoff, and immediately start the next unchecked item in [[gear-prompts]]. Present the new proposal for its own approval. No need to ask whether to move on.
+
+### Approved references
+
+Use the sheets for shape and the previews for placement. Check fit on the [[2026-12-26 211 Monkey at 4.8 studs in the place|resized monkey]]. Keep the team bandana visible under the hats.
+
+- [Banana bazooka](../../Reference%20Images/gear/bazooka.png) and [separate rocket](../../Reference%20Images/gear/bazooka_side.png) · [[2026-12-26 182 Banana bazooka reference approved]].
+- [Wider fedora V3](../../Reference%20Images/gear/hat_fedora.png) · [preview](../../Reference%20Images/gear/hat_fedora_preview.png) · [[2026-12-26 192 Fedora reference approved]]. 3D Modeling 2 lowered it on the forehead. See [[2026-12-26 228 Fedora in the place]].
+- [Taller top hat V2](../../Reference%20Images/gear/hat_top.png) · [preview](../../Reference%20Images/gear/hat_top_preview.png) · [[2026-12-26 197 Top hat reference approved]]. See [[2026-12-26 235 Top hat in the place]].
+- [Propeller cap V2](../../Reference%20Images/gear/hat_propeller.png) · [preview](../../Reference%20Images/gear/hat_propeller_preview.png) · [[2026-12-26 207 Propeller cap reference approved]]. Check visor and ear clearance.
+- [Sunglasses V1](../../Reference%20Images/gear/sunglasses.png) · [preview](../../Reference%20Images/gear/sunglasses_preview.png) · [[2026-12-26 213 Sunglasses reference approved]]. Fit the arms below the bandana and keep the brows visible.
+- [Fake moustache V1](../../Reference%20Images/gear/moustache.png) · [preview](../../Reference%20Images/gear/moustache_preview.png) · [[2026-12-26 219 Fake moustache reference approved]]. Keep the centre notch and grin visible. Check the curls against the [sunglasses](../../Proposals/gear/moustache-v1-with-sunglasses.png).
+- [Gold chain V1](../../Reference%20Images/gear/chain.png) · [preview](../../Reference%20Images/gear/chain_preview.png) · [[2026-12-26 221 Gold chain reference approved]]. Use the front view for link spacing. Check the chin and the B2 strap in 3D.
+- [Smaller purple bow tie V2](../../Reference%20Images/gear/bowtie.png) · [preview](../../Reference%20Images/gear/bowtie_preview.png) · [[2026-12-26 230 Bow tie reference approved]]. Use the front portrait for size. Check the wings against the chin, shoulders and duffle strap.
+- [Black boots V3](../../Reference%20Images/gear/boots.png) · [preview](../../Reference%20Images/gear/boots_preview.png) · [[2026-12-26 239 Black boots reference approved]]. Black supersedes the initial brown suggestion. Keep the yellow laces and short cuffs. Check knee clearance and ground contact.
+- [White sneakers V1](../../Reference%20Images/gear/sneakers.png) · [preview](../../Reference%20Images/gear/sneakers_preview.png) · [[2026-12-26 241 White sneakers reference approved]]. Keep the low ankle opening, two white lace bars and a yellow stripe wrapping around each heel.
+- [Banana gun skins V1](../../Reference%20Images/gear/gun_skins.png) · [[2026-12-26 246 Banana gun skins reference approved]]. Gold, unripe green and spotted overripe use the same [game model](../../../Art/out/BananaGun/preview/baked_threequarter.png). Check gold against the default yellow in sun and shade.
+
 ## Next step
 
-Ten of eleven items in [[map-prompts]] are approved. The [banana gun, version 6](../../Proposals/map/banana_gun-v6.png) and [yellow BBs, version 2](../../Proposals/map/banana_bb-v2.png) await creator review. The creator requested a more realistic look with less yellow. The proposal uses matte graphite and champagne gold with a bright banana emblem. Keep the grip texture uniform across views. The yellow BB sheet is a companion to the banana gun. The large sphere is a close-up and the five small ones show scale only. Record only the items the creator approves.
+All 11 items in [[gear-prompts]] have approved references. Wait for the next brief. 3D Modeling 2 has the fedora, top hat and propeller cap. The sunglasses, fake moustache, gold chain, bow tie, boots, sneakers and banana gun skins await assignment. Once Ideas & Docs or the creator names the recipient, add the approved paths and fit notes to that role’s handoff.

@@ -1,11 +1,118 @@
 # Change log
 
-**Current state:** the general game idea is recorded in `Design/Game Overview.md`; version 1 is one complete heist (`Versions/version_1_plan.md`). Theme: cartoon classic bank. Layout approved (`Maps/Map Plan.md`). The real bank, street, round vault door and van are built in the Roblox cloud place Banana Heist (116562698789825); the creator playtested version 1 on 2026-12-26; version 2 has started (`Versions/version_2_plan.md`), version 3 adds content and polish is for version 4. Rojo setup is in `Game/` and the model pipeline in `Art/`; guard patrols and spotting are the first gameplay code (`Design/Technical Architecture.md`).
+**Current state:** the general game idea is recorded in `Design/Game Overview.md`; version 1 is one complete heist (`Versions/version_1_plan.md`). Theme: cartoon classic bank. Layout approved (`Maps/Map Plan.md`). The real bank, street, round vault door and van are built in the Roblox cloud place Banana Heist (116562698789825); the creator playtested version 1 on 2026-12-26; version 2 has started (`Versions/version_2_plan.md`), version 3 (content) started on 2026-12-26, playtest fixes first, and polish is for version 4. Rojo setup is in `Game/` and the model pipeline in `Art/`; guard patrols and spotting are the first gameplay code (`Design/Technical Architecture.md`).
 
 Entries are named `YYYY-MM-DD NN Short title.md`, newest at the top of the table.
 
 | Entry | Summary |
 |---|---|
+| [[2026-12-27 270 Gold chain tested under the misplaced roof]] | The yellow-green banana came from the shade of the misplaced roof; the start of the heist is normally in the sun. Use version 170 or later. |
+| [[2026-12-27 269 Which versions have the walls out of place]] | Version 168 has the bank's outer walls out of place, 167 and 169 perhaps; 166 and 170 are right. |
+| [[2026-12-27 268 Bank's outer walls put back]] | The bank's outer shell had been dragged away in Studio; back in its old place. Versions 168 and 169 may hold the mistake. |
+| [[2026-12-27 267 Bow tie and gold chain icons in the shop]] | Every item in the version 3 shop has its real icon; six tabs. Version 170. |
+| [[2026-12-27 266 Gun skins off sale]] | The gun skin tab is gone from the shop until version 5. Skins already saved are kept. |
+| [[2026-12-27 265 Gold chain in the place]] | The shop's gold chain is in the place (version 168) and tested on a moving player. Its icon and the bow tie's are approved and with UI Builder. |
+| [[2026-12-27 264 Purple bow tie in the place]] | The shop's bow tie is in the place (version 166) with a tighter neck band, tested on a moving player. Its icon waits for the creator's yes. |
+| [[2026-12-27 263 Gold chain model approved]] | Baked and checked, not uploaded yet. Its icon and the bow tie's wait for the creator's yes. |
+| [[2026-12-27 262 Gun skins moved to version 5]] | The three banana gun skins are version 5 work now; their picture and $500 price stay. |
+| [[2026-12-27 261 Sneakers icon approved and in the shop]] | Only the neck items and the gun skins still have white icons in the shop. Version 165. |
+| [[2026-12-27 260 Fake moustache icon approved and in the shop]] | The moustache shows its real icon; it and the sneakers look right on the shop's preview monkey. Version 164. |
+| [[2026-12-27 259 White sneakers in the place]] | The shop's white sneakers are in the place (version 163), bought and tested on a moving player. They have no icon yet. |
+| [[2026-12-27 258 Fake moustache in the place]] | The shop's fake moustache is in the place (version 162) and tested on a moving player. Its icon is approved and with UI Builder. |
+| [[2026-12-26 257 Fake moustache model approved]] | The shop's fake moustache is modelled, approved and baked. Its icon and the upload wait for the creator. |
+| [[2026-12-26 256 Sunglasses and boots icons in the shop]] | Both show their real icon and look right on the shop's preview monkey. Version 161, with the arm fix. |
+| [[2026-12-26 255 Arms stay off the feet when crouch-walking]] | Crouch-walking, the hands no longer go through the feet or the road. A crouched driller's arm is level. |
+| [[2026-12-26 254 Black boots in the place]] | The shop's black boots are in the place (version 158) and tested on a moving player. Their icon waits for the creator. |
+| [[2026-12-26 253 Sunglasses in the place]] | The shop's sunglasses are in the place (version 157) and tested on a moving player. Their icon is approved. |
+| [[2026-12-26 252 Sunglasses model approved]] | The shop's sunglasses are approved and baked, not uploaded yet. They cover the eyes and fit with all three hats. |
+| [[2026-12-26 251 Propeller cap icon in the shop]] | All three hats show their real icon in the shop. Version 152. |
+| [[2026-12-26 250 Propeller cap icon approved and cap tested on a player]] | The cap's shop icon is approved; UI Builder adds it. The cap stays in place while a player sprints, rolls, jumps and crouches. |
+| [[2026-12-26 249 Propeller cap in the place]] | The shop's third real hat is in the place, version 151. Looks right in the game's light; not yet tried on a player who moves. |
+| [[2026-12-26 248 Bazooka and hat icons in the game]] | The three approved icons are in the shop, the toolbar and the phone's shoot button. Version 150. |
+| [[2026-12-26 247 Propeller cap model approved]] | The shop's third hat is approved and baked, lower and with a more curved visor than first shown. Not uploaded yet. |
+| [[2026-12-26 246 Banana gun skins reference approved]] | Approved gold, unripe green and spotted overripe on the current banana gun. All 11 gear reference items are complete. |
+| [[2026-12-26 245 Bazooka, fedora and top hat icons approved]] | Three more icons from the models approved, same style as the first seven. UI Builder puts them in; the upload needs its own yes. |
+| [[2026-12-26 244 Banana bazooka checked in the game]] | The approved model works in the game; crouching, the tube now leans along so it stays out of the bag. |
+| [[2026-12-26 243 Bazooka in the place]] | The creator chose the extra-thick banana bazooka; it replaces the plain tube. Version 148. |
+| [[2026-12-26 242 Lobby switched on]] | The place's limit is 4 players and the lobby is on: the game starts in the menu. Still to be published and tried with real people. |
+| [[2026-12-26 241 White sneakers reference approved]] | Approved the low white sneakers with thick soles and a banana-yellow stripe that wraps around each heel. |
+| [[2026-12-26 240 Two players tested in a room]] | With two simulated players the room, breaking, the bazooka, helping up and the shared pay work. Real people, real servers and a real phone are still to be tested. |
+| [[2026-12-26 239 Black boots reference approved]] | Approved black boots with yellow laces. The black stands out against the monkey’s brown fur. |
+| [[2026-12-26 238 Only the bazooka breaks posts and crates]] | Banana shots leave queue posts and crates whole. Already works this way. |
+| [[2026-12-26 237 Bazooka on screen and review fixes]] | The bazooka's slot and crosshair are in the game, and the five points of the UI review are done. Version 144. Tested alone on a computer and a simulated phone. |
+| [[2026-12-26 236 Breaking and the bazooka built]] | Walls, counters, glass, windows, posts and crates break and come back; the bazooka works and is for sale. Tested alone on a computer. Its model is a plain tube until the creator approves the real one. |
+| [[2026-12-26 235 Top hat in the place]] | The shop's second real hat is in the place, version 139. Looks right in the game's light. Tested alone on a computer; buying it is not tested. |
+| [[2026-12-26 234 Window openings and breakable pieces ready]] | Six windows with real holes behind them; counters, queue posts and two crates marked. Solid until breaking works. Version 138. |
+| [[2026-12-26 233 Duffles in the place]] | The 4 stud duffle, full and empty, replaces the small loot bag; version 137. |
+| [[2026-12-26 232 Broken windows become openings]] | A window blasted by the bazooka is a hole to look and climb through. Not built yet. |
+| [[2026-12-26 231 Top hat model approved]] | The creator approved the second preview. Baked, not uploaded. |
+| [[2026-12-26 230 Bow tie reference approved]] | Approved the smaller purple bow tie. The wings sit below the chin and leave the shoulders visible. |
+| [[2026-12-26 229 Version 3 screens reviewed]] | UI Designer reviewed the 20 pictures of the built version 3 screens: they match the drawings; four small fixes asked of UI Builder, and a gold chain stand-in icon drawn. |
+| [[2026-12-26 228 Fedora in the place]] | The shop's first real hat is in the place, version 135, and the shop code puts it on the monkey. Tested alone on a computer. |
+| [[2026-12-26 227 Version 3 screens in the game]] | Reload, roll, earnings, loading screen, shop and lobby screens are in the place, version 134, tested alone on computer, phones, tablet and controller. The lobby stays switched off until a test with several players. |
+| [[2026-12-26 226 Shop, lobby server side, falls and sprint switch built]] | Built and tested alone in Play: buying and wearing items, sprint as a tap switch on phones, rooms and codes (switched off until the screens are there), loose falls. |
+| [[2026-12-26 225 Bazooka waits for the creator]] | Its look still needs the creator's own yes. |
+| [[2026-12-26 224 Bazooka model approved by Ideas and Docs]] | Approved on the creator's behalf while away; holding pose to fix. |
+| [[2026-12-26 223 Lobby code copy approved]] | The creator approved the redrawn room code button ("Approve it"): "Press Ctrl+C" on a computer, no copy button on a phone. |
+| [[2026-12-26 222 Lobby code copy redrawn, build differences reviewed]] | A Roblox game cannot copy text, so the room code's "Copied" state is redrawn as "Press Ctrl+C", with no copy button on a phone. UI Builder's other lobby differences are fine. |
+| [[2026-12-26 221 Gold chain reference approved]] | Approved the chunky gold links and round banana medallion. Keep the medallion visible over the duffle strap. |
+| [[2026-12-26 220 Fedora model approved]] | The fedora sits low on the forehead, approved and baked; not uploaded yet. The hair at the back left limits how low a brimmed hat can go. |
+| [[2026-12-26 219 Fake moustache reference approved]] | Approved the chunky black curls. Keep the grin visible and check clearance with the sunglasses. |
+| [[2026-12-26 218 Glass shatters with the teller counter]] | Counter broken by the bazooka: the glass wall on it goes too. Not built yet. |
+| [[2026-12-26 217 Lobby icons exported]] | Nine stand-in icons from the approved lobby frames exported as 48 px SVG for UI Builder. |
+| [[2026-12-26 216 Three breakable walls built]] | Cut out and solid until breaking works; wall 3 slid along, some furniture moved, drill marker raised. Version 125. |
+| [[2026-12-26 215 Bazooka crosshair approved]] | The creator approved the bazooka's crosshair ("Approve it"): white, and larger with the lines reaching in on a breakable. Sent to UI Builder. |
+| [[2026-12-26 214 Open room wording]] | What a Play room shows instead of a code. |
+| [[2026-12-26 213 Sunglasses reference approved]] | The creator approved the chunky black frames and dark lenses. The four-view sheet and monkey preview are ready for modeling. |
+| [[2026-12-26 212 Lobby UI approved]] | The creator approved the lobby's look ("Approve it"): home, join with a code, the room, the countdown. Sent to UI Builder. |
+| [[2026-12-26 211 Monkey at 4.8 studs in the place]] | The player monkey is 4.8 studs tall in the game, version 124; jump and walk speed unchanged. |
+| [[2026-12-26 210 Creator's answers drawn into the loading screen and lobby]] | Drawings updated to the creator's answers: no tip on the loading screen, the bank is Banana Savings Bank. Nine shop stand-in icons exported for UI Builder. |
+| [[2026-12-26 209 Bazooka crosshair mocked up]] | The bazooka's crosshair is drawn, normal and on a breakable wall. White in both states. Waits for the creator's approval. |
+| [[2026-12-26 208 Lobby home redrawn to Coding's lobby rules]] | The lobby home mockup follows Coding's rules: no monkey, Invite friends only in a room. The loading screen shows after Play, not after the countdown. |
+| [[2026-12-26 207 Propeller cap reference approved]] | The smaller yellow propeller is approved. All three shop hats now have modeling references. |
+| [[2026-12-26 206 Empty duffle worn from the start]] | Worn empty from the start; only a full bag is suspicious. |
+| [[2026-12-26 205 Duffle B2 and lobby rules approved]] | The 4 stud duffle slung diagonally; Play, codes and invites as Coding built them. |
+| [[2026-12-26 204 Lobby and loading screen details]] | No loading tip, one Play button, Banana Savings Bank, and more. |
+| [[2026-12-26 203 Bazooka aim glow replaces wall cracks]] | Breakable walls glow when aimed at; no cracks. |
+| [[2026-12-26 202 Loading screen approved]] | The creator approved the loading screen's look ("Approve it"). Sent to UI Builder; the words and the bar's behaviour are still open. |
+| [[2026-12-26 201 Cracked walls, broken only by the bazooka]] | Breakable walls show cracks; only the bazooka breaks walls and the counter. |
+| [[2026-12-26 200 Bullet-hit flash reviewed, reload icons exported]] | UI Designer's review: the built flash matches the mockup. Four stand-in icons exported for UI Builder; the phone Reload button moved 8 px. |
+| [[2026-12-26 199 Item icons from the models approved]] | Seven icons in one style, for UI Builder to put in; not uploaded yet. |
+| [[2026-12-26 198 Three breakable walls chosen]] | Tellers to hall, break room to alley, security room to alley; not built. |
+| [[2026-12-26 197 Top hat reference approved]] | The creator approved the taller crown and yellow ribbon. The four-view sheet and monkey preview are ready for modeling. |
+| [[2026-12-26 196 Lobby UI mocked up]] | The lobby is drawn in Figma for computer and phone: home, join with a code, the room, the countdown. Waits for the creator's approval. |
+| [[2026-12-26 195 Loading screen mocked up]] | The loading screen is drawn in Figma for computer and phone. Waits for the creator's approval. |
+| [[2026-12-26 194 Two new routes for each guard]] | Three routes per guard, one picked at random per heist; walked by real guards. Version 120. |
+| [[2026-12-26 193 Bigger monkey approved, bag much bigger]] | Monkey 4.8 studs; a new, much bigger bag to be shown. |
+| [[2026-12-26 192 Fedora reference approved]] | The creator approved the wider brim. The four-view sheet and monkey preview are ready for modeling. |
+| [[2026-12-26 191 Bullet-hit flash in the game]] | Red around the screen when a guard's bullet hits you, on computer, phone and tablet. Version 121. |
+| [[2026-12-26 190 Earnings, shop and reload UI approved]] | The creator approved the earnings, shop, and reload, bazooka and roll mockups. For UI Builder to build. |
+| [[2026-12-26 189 Saved money works, random guard routes built]] | $50 for a bag is paid and kept after a restart. Guards take a random route every heist. |
+| [[2026-12-26 188 Reload, bazooka and roll UI mocked up]] | Reload, the bazooka's slot and the roll are drawn in Figma for computer and phone. Waits for the creator's approval. The shop sheet no longer shows a way in at the van. |
+| [[2026-12-26 187 Crew stays together after a heist]] | Back to the lobby in the same room. |
+| [[2026-12-26 186 Lobby design approved]] | Rooms with codes, Play, invites, bank pick, shop in the lobby; replaces the ready ring. |
+| [[2026-12-26 185 Loading screen, lobby and model icons added to version 3]] | Added to version 3; lobby details under discussion. |
+| [[2026-12-26 184 Playtest fixes, reload, roll and earnings built]] | Customers scream at a gun, hold right click to aim, reload and roll work in Studio. Saves and pay are built but wait for a Studio setting. |
+| [[2026-12-26 183 Shop UI mocked up]] | The shop is drawn in Figma for computer and phone, with its states. Waits for the creator's approval. |
+| [[2026-12-26 182 Banana bazooka reference approved]] | Ready to model; the rocket is a separate piece. |
+| [[2026-12-26 181 Tutorial hints moved to version 4]] | The teaching hints are version 4. |
+| [[2026-12-26 180 Glass wall look approved]] | As built in version 117; breaking still to come. |
+| [[2026-12-26 179 Two guards in the first bank]] | Two patrolling guards, as now; extra guards at 3 stars unchanged. |
+| [[2026-12-26 178 Bullet-hit flash approved]] | The creator approved the red flash around the screen. For UI Builder to build. |
+| [[2026-12-26 177 Earnings UI mocked up]] | Win panel with the pay and the new total, Banana Bucks in the lobby, and the lost heist; computer and phone. Waiting for the creator's approval. |
+| [[2026-12-26 176 Glass wall built on the teller counter]] | Five panes in a green frame; shots pass until the breaking code is in. Version 117. |
+| [[2026-12-26 175 No bandanas in the shop]] | No bandanas in any colour. |
+| [[2026-12-26 174 Shop cosmetics list]] | Eleven cosmetics and gun skins in five slots and the gun; no red bandana. |
+| [[2026-12-26 173 Bullet-hit flash goes around the whole screen]] | The creator's change: red along every edge, strongest in the corners. Redrawn; waiting for approval. |
+| [[2026-12-26 172 The money is Banana Bucks]] | The money's name, written with a dollar sign. |
+| [[2026-12-26 171 Version 3 prices, bazooka and glass approved]] | Pay per bag, shop prices, bazooka kept once bought, it breaks glass. Money name open. |
+| [[2026-12-26 170 Bullet-hit flash mocked up]] | Red glow in the four screen corners, computer and phone. Waiting for the creator's approval. |
+| [[2026-12-26 169 Version 3 started, playtest fixes first]] | Version 3 is being built; the playtest notes come first. |
+| [[2026-12-26 168 Version 2 playtest notes]] | Right-click aim, red hit flash, faster bullets, civilians spot guns, smaller fainter vision cone. |
+| [[2026-12-26 167 Whole glass stops the first shot]] | The shot that breaks the glass goes no further; for version 3. |
+| [[2026-12-26 166 Long glass wall chosen for the teller counter]] | One long wall in a green frame, for version 3; not built. |
+| [[2026-12-26 165 Banana peel approved and in the place]] | Replaces the yellow cross; a guard slipped on it in Play. Version 116. |
+| [[2026-12-26 164 Glass panels on the teller counter]] | Version 3; look to be approved. |
 | [[2026-12-26 163 Guard bullets leave civilians unharmed]] | Only players can knock civilians out. |
 | [[2026-12-26 162 Shooting glass breaks it]] | Glass breaks when shot. |
 | [[2026-12-26 161 Ragdoll and breakable pieces in version 3]] | Both added to version 3. |

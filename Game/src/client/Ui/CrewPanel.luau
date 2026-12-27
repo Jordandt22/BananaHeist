@@ -158,6 +158,12 @@ function CrewPanel.mount(gui: ScreenGui)
 		add(player)
 	end
 
+	-- The win panel would leave its edge showing.
+	local function render()
+		panel.Visible = Workspace:GetAttribute("HeistState") ~= "Won"
+	end
+	Workspace:GetAttributeChangedSignal("HeistState"):Connect(render)
+	render()
 	Layout.watch(function(metrics)
 		scale.Scale = metrics.scale
 		panel.Position = UDim2.fromOffset(metrics.margin, metrics.topBar + 2)

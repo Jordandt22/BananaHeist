@@ -1,0 +1,8 @@
+<svg width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+<circle cx="28" cy="28" r="15" stroke="black" stroke-opacity="0.72" stroke-width="5.8"/>
+<path d="M28 1V18M28 38V55M1 28H18M38 28H55" stroke="black" stroke-opacity="0.72" stroke-width="5.8" stroke-linecap="round"/>
+<circle cx="28" cy="28" r="3.8" fill="black" fill-opacity="0.72"/>
+<circle cx="28" cy="28" r="15" stroke="white" stroke-opacity="1" stroke-width="3.4"/>
+<path d="M28 1V18M28 38V55M1 28H18M38 28H55" stroke="white" stroke-opacity="1" stroke-width="3.4" stroke-linecap="round"/>
+<circle cx="28" cy="28" r="2.6" fill="white" fill-opacity="1"/>
+</svg>

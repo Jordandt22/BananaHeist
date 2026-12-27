@@ -10,6 +10,8 @@ local RANGE_LEEWAY = 3 -- the server sees players a moment late
 
 local Pickups = {}
 
+local onFloor: { [Model]: boolean } = {}
+
 export type Button = {
 	name: string,
 	action: string,
@@ -56,6 +58,7 @@ function Pickups.hasClearLine(player: Player, position: Vector3, target: Instanc
 	local params = RaycastParams.new()
 	params.FilterType = Enum.RaycastFilterType.Exclude
 	params.FilterDescendantsInstances = ignore
+	params.CollisionGroup = "Player" -- does not touch people who lie down
 	params.RespectCanCollide = true
 	return Workspace:Raycast(root.Position, position - root.Position, params) == nil
 end
@@ -74,6 +77,8 @@ function Pickups.setPhysics(item: Model, anchored: boolean)
 end
 
 -- Fastens an item to the back of a character. False when there is no back to fasten it to.
+-- An Attachment "WornSpot" in the item's PrimaryPart says how it hangs: that point touches the back, with
+-- the attachment's axes as the character's (-Z ahead, Y up). Without one it hangs straight.
 function Pickups.wearOnBack(item: Model, character: Model): boolean
 	local back = character:FindFirstChild("UpperTorso")
 	local handle = item.PrimaryPart
@@ -81,11 +86,22 @@ function Pickups.wearOnBack(item: Model, character: Model): boolean
 		return false
 	end
 	Pickups.setPhysics(item, false)
+	for _, part in item:GetDescendants() do
+		if part:IsA("BasePart") then
+			part.CollisionGroup = back.CollisionGroup
+		end
+	end
 	local spot = back:FindFirstChild("BodyBackAttachment") -- standard on R15 characters
 	local surface = if spot and spot:IsA("Attachment")
 		then spot.Position
 		else Vector3.zAxis * back.Size.Z / 2
-	item:PivotTo(back.CFrame * CFrame.new(surface + Vector3.zAxis * handle.Size.Z / 2))
+	local worn = handle:FindFirstChild("WornSpot")
+	if worn and worn:IsA("Attachment") then
+		local place = back.CFrame * CFrame.new(surface) * worn.CFrame:Inverse()
+		item:PivotTo(place * handle.CFrame:ToObjectSpace(item:GetPivot()))
+	else
+		item:PivotTo(back.CFrame * CFrame.new(surface + Vector3.zAxis * handle.Size.Z / 2))
+	end
 	for _, part in item:GetDescendants() do
 		if part:IsA("BasePart") then
 			local weld = Instance.new("WeldConstraint")
@@ -113,6 +129,23 @@ function Pickups.putOnFloor(item: Model, floor: Vector3)
 	Pickups.setPhysics(item, true)
 	item:PivotTo(CFrame.new(floor + Vector3.yAxis * handle.Size.Y / 2))
 	item.Parent = Workspace
+	onFloor[item] = true
+	item.Destroying:Once(function()
+		onFloor[item] = nil
+	end)
+end
+
+-- Whatever lies on something that is gone now drops to the floor below.
+function Pickups.settle()
+	for item in onFloor do
+		local handle = item.PrimaryPart
+		local floor = handle and item.Parent == Workspace and Characters.findFloor(handle.Position)
+		if handle and floor then
+			item:PivotTo(
+				item:GetPivot() + Vector3.yAxis * (floor.Y + handle.Size.Y / 2 - handle.Position.Y)
+			)
+		end
+	end
 end
 
 -- Calls drop for any player who is knocked down, dies, changes character or leaves.

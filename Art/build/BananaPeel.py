@@ -263,9 +263,11 @@ def fill_empty_space():
 
     folder = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "out", "BananaPeel")
 
+    # painted roughness is 0.50 or 0.70, so anything lower is empty or the darkened rim beside it, on every map
+    empty = np.array(Image.open(os.path.join(folder, "BananaPeel_Rough.png")).convert("RGB"))[:, :, 1] < 120
+
     def fill(image):
         px = np.array(image.convert("RGB"))
-        empty = px[:, :, 1] == 0                 # nothing painted has no green at all: the dark brown has 20 or more
         count, todo = int(empty.sum()), empty.copy()
         while todo.any() and not todo.all():
             for axis, step in ((0, 1), (0, -1), (1, 1), (1, -1)):
@@ -287,6 +289,8 @@ def fill_empty_space():
     for image in doc["images"]:
         view = doc["bufferViews"][image["bufferView"]]
         start = view.get("byteOffset", 0)
+        if "Normal" in image.get("name", ""):    # its empty space is flat already
+            continue
         picture, count = fill(Image.open(io.BytesIO(body[start:start + view["byteLength"]])))
         out = io.BytesIO()
         picture.save(out, "PNG")

@@ -18,6 +18,6 @@ return table.freeze({
 	NoiseSeconds = 4, -- between one noise and the next
 
 	-- Where the player stands, seen from the spot that is drilled: what fits the monkey's arm and the drill.
-	StandBack = 2.45,
-	StandLeft = 0.8,
+	StandBack = 2.68,
+	StandLeft = 0.98,
 })

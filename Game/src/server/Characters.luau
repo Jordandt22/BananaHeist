@@ -32,6 +32,7 @@ function Characters.findFloor(position: Vector3, other: Model?): Vector3?
 	local params = RaycastParams.new()
 	params.FilterType = Enum.RaycastFilterType.Exclude
 	params.FilterDescendantsInstances = ignore
+	params.CollisionGroup = "Player" -- does not touch people who lie down
 	params.RespectCanCollide = true
 	local hit = Workspace:Raycast(position, Vector3.yAxis * -FLOOR_REACH, params)
 	return if hit then hit.Position else nil

@@ -1,0 +1,43 @@
+{
+  "name": "Boots",
+  "triangles": 7056,
+  "parts": {
+    "LeftFoot": 3528,
+    "RightFoot": 3528
+  },
+  "size_studs": [
+    1.932,
+    1.247,
+    0.768
+  ],
+  "materials": [
+    "CuffCloth",
+    "Inside",
+    "Laces",
+    "Rubber",
+    "Upper"
+  ],
+  "maps": [
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\Boots\\LeftFoot_Color.png",
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\Boots\\LeftFoot_Normal.png",
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\Boots\\LeftFoot_Rough.png"
+  ],
+  "meshes": {
+    "LeftFoot": 3528,
+    "RightFoot": 3528
+  },
+  "glb": "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\Boots\\Boots.glb",
+  "pivots": {
+    "LeftFoot": [
+      0.5182,
+      -0.1961,
+      0.376
+    ],
+    "RightFoot": [
+      -0.5182,
+      -0.1961,
+      0.376
+    ]
+  },
+  "seconds": 102.5
+}

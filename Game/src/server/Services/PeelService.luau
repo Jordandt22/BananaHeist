@@ -28,7 +28,7 @@ local PeelService = {}
 
 local left: { [Player]: number } = {}
 local nextDropAt: { [Player]: number } = {}
-local peels: { [Model]: Vector3 } = {} -- where each one lies
+local peels: { [Model]: BasePart } = {} -- with its middle part
 
 local function setLeft(player: Player, count: number)
 	left[player] = count
@@ -118,7 +118,7 @@ local function drop(player: Player)
 	peel.Name = "BananaPeel"
 	Pickups.putOnFloor(peel, place)
 	peel:AddTag(PEEL_TAG)
-	peels[peel] = place
+	peels[peel] = peel.PrimaryPart :: BasePart
 end
 
 local function remove(peel: Model)
@@ -155,10 +155,10 @@ function PeelService.init()
 		nextDropAt[player] = nil
 	end)
 	RunService.Heartbeat:Connect(function()
-		for peel, place in table.clone(peels) do
+		for peel, middle in table.clone(peels) do
 			if
 				GuardService.slip(
-					place,
+					middle.Position - Vector3.yAxis * middle.Size.Y / 2,
 					PeelConfig.StepRadius,
 					PeelConfig.StepHeight,
 					PeelConfig.SlipSeconds

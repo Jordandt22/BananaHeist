@@ -1,0 +1,34 @@
+{
+  "name": "TopHat",
+  "triangles": 4368,
+  "parts": {
+    "TopHat": 4368
+  },
+  "size_studs": [
+    1.712,
+    1.713,
+    1.517
+  ],
+  "materials": [
+    "Black",
+    "Lining",
+    "Yellow"
+  ],
+  "maps": [
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\TopHat\\TopHat_Color.png",
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\TopHat\\TopHat_Normal.png",
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\TopHat\\TopHat_Rough.png"
+  ],
+  "meshes": {
+    "TopHat": 4368
+  },
+  "glb": "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\TopHat\\TopHat.glb",
+  "pivots": {
+    "TopHat": [
+      0.0,
+      0.0775,
+      4.2725
+    ]
+  },
+  "seconds": 28.6
+}

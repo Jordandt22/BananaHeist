@@ -1,0 +1,34 @@
+{
+  "name": "Sunglasses",
+  "triangles": 2924,
+  "parts": {
+    "Sunglasses": 2924
+  },
+  "size_studs": [
+    1.656,
+    1.266,
+    0.594
+  ],
+  "materials": [
+    "Black",
+    "Lens",
+    "LensBack"
+  ],
+  "maps": [
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\Sunglasses\\Sunglasses_Color.png",
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\Sunglasses\\Sunglasses_Normal.png",
+    "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\Sunglasses\\Sunglasses_Rough.png"
+  ],
+  "meshes": {
+    "Sunglasses": 2924
+  },
+  "glb": "C:\\Users\\jorda\\OneDrive\\Desktop\\Dev\\Games\\BananaHeist\\Art\\out\\Sunglasses\\Sunglasses.glb",
+  "pivots": {
+    "Sunglasses": [
+      0.0,
+      -0.1389,
+      3.07
+    ]
+  },
+  "seconds": 61.6
+}

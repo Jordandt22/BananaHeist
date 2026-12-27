@@ -22,6 +22,21 @@ function MovementRules.stepStamina(
 	return { share = share, winded = winded }
 end
 
+-- `sinceLast` is how long ago the last roll started.
+function MovementRules.canRoll(
+	stamina: Stamina,
+	sinceLast: number,
+	config: {
+		RollSeconds: number,
+		RollGapSeconds: number,
+		RollStaminaShare: number,
+	}
+): boolean
+	return not stamina.winded
+		and stamina.share >= config.RollStaminaShare
+		and sinceLast >= config.RollSeconds + config.RollGapSeconds
+end
+
 function MovementRules.getSpeed(crouching: boolean, sprinting: boolean, config: SpeedConfig): number
 	if crouching then
 		return config.CrouchSpeed

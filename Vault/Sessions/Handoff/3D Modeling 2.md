@@ -1,78 +1,98 @@
 # Handoff: 3D Modeling 2
 
-Updated 2026-12-26.
+Updated 2026-12-27, for the start of a new session. The full older text is in [[3D Modeling 2 - before the version 3 sessions]].
 
-## Now
+## Current state
 
-**The pastry chef is in the place**, version 114, tested in Play ([[2026-12-26 157 Pastry chef approved and in the place]]): `ServerStorage.Characters.Customers.Chef`, model 131474336827101, `Art/build/Chef.py`. `WideArms` = true (set it again after a swap), no `CrouchDrop`, `arm_turn` 0: turned in any further, his cuffs go into the belly. Nothing is waiting for approval. Full details of the older models: [[3D Modeling 2 - before the pastry chef]].
+- **The shop fedora is in the place**, version 135 ([[2026-12-26 228 Fedora in the place]]): `ReplicatedStorage.Cosmetics.Fedora`, model 79712158341161. Tested alone in Play.
+- **The top hat is in the place**, version 139 ([[2026-12-26 235 Top hat in the place]]): `ReplicatedStorage.Cosmetics.TopHat`, model 78593756939151. Tested alone in Play. `Art/build/TopHat.py`; after every bake run `py -3 Art/kit/fill_empty.py TopHat 125`.
+- **The propeller cap is in the place**, version 151 ([[2026-12-26 249 Propeller cap in the place]]): `ReplicatedStorage.Cosmetics.PropellerCap`, model 102521143530459, with `Propeller` inside `Head`. Tested on a moving player ([[2026-12-26 250 Propeller cap icon approved and cap tested on a player]]). `Art/build/PropellerCap.py`; after every bake run `py -3 Art/kit/fill_empty.py PropellerCap 115`. `holes.py` reads only the first mesh of a baked file: use `--unbaked`. If Blender dies with `amdhip64` in the log (graphics driver, seen 2026-12-26), set `DSART_CPU=1`.
+- **Seven item icons made from the models are approved** ([[2026-12-26 199 Item icons from the models approved]]) and handed to UI Builder. So are the bazooka's, the fedora's and the top hat's ([[2026-12-26 245 Bazooka, fedora and top hat icons approved]]). See "Item icons" below.
+- Every model given to this session is approved, uploaded and in the place. The last one was the pastry chef, saved as version 114 ([[2026-12-26 157 Pastry chef approved and in the place]]).
+- All five version 2 customers are in: old lady, jogger, businessman, tourist, chef.
+- Check for a running Blender before every render or bake: 3D Modeling 1 works in parallel.
+- Commit cc1aac3 (made by another session, pushed) holds all of this session's models. This handoff is newer than that commit.
 
-- Jaw and neck blend over 0.24 studs. At 0.08 the corner showed a zigzag of hard edges when the walk tips his head back.
-- The jacket is low inside the scarf at the front and high at the back; low at the back opened a strip of skin.
-- `uvcheck.py` counts 7 overlapping texels inside the collar, never seen.
-- Texture pack 101672565514573, made 2026-12-26 at about 12:45 UTC.
-- Coding reports (2026-12-26): knocked out with three hits in a one-player Play, he lies flat on the floor and looks right, no script errors. Still not tested: two players, a phone.
+## Item icons
 
-Older models, all in the place:
+- Banana gun, banana peel, keycard, drill, loot bag, guard baton, guard gun: `Art/out/Icons/<Item>.png`, 512 x 512, see-through. Sheet beside the current icons: `Art/out/Icons/for_approval.png`. The loot bag's still shows the old small bag; `icons.py LootBag` would now draw the duffle (needs the creator's yes).
+- `py -3 Art/kit/icons.py [names] [--draft]` renders them from the baked GLBs (all seven 35 seconds, one 8). A new item is one entry in `ITEMS`. `py -3 Art/kit/icon_sheet.py [names]` makes the sheet.
+- One camera and one set of lights, front pointing right, a cream outline so the black items show on the dark slots. The banana gun's green is raised, because its paint was made for the game's light. The keycard shows its back: the black stripe reads better when small than the chip.
+- Not tried: the 13 and 15 pixel places (bag bar, crew panel), where the game tints a white icon. The simple icons should probably stay there; that is for UI Builder and the creator.
 
-- **Van** (`Art/build/Van.py`): after a new upload swap only the meshes; the invisible boxes in `Collision` were made in Studio.
-- **Drill** (`Art/build/Drill.py`): pivot in the grip, bit to -Z, `Bit` spins about its own Z axis. In use by the game.
-- **Card reader and keycard** (`Art/build/CardReader.py`): `Lens` has no SurfaceAppearance, so the code's colour shows.
-- **Young clerk** (`Art/build/Clerk.py`): no `WideArms`. If his hands brushing the trousers ever bothers the creator, raise `ARM` from 22 degrees and bake again.
+## Fedora
 
-**The senior advisor is in the place**, version 88, tested in Play ([[2026-12-26 120 Senior advisor approved and in the place]]): `ServerStorage.Characters.Advisor`, model 121817051397761 (133823729263863 is an unused earlier upload), `Art/build/Advisor.py`. No `WideArms`. Map Building set her behind the counter at (-7.2, 2.5, 6.8), version 89.
+- `Art/build/Fedora.py`, 3,978 triangles, 2.16 x 2.07 x 1.00 studs on the 4.0 stud monkey; scale it with the monkey (4.8 studs is approved, [[2026-12-26 193 Bigger monkey approved, bag much bigger]]). References: `gear/hat_fedora.png` for the shape, `gear/hat_fedora_preview.png` for the place on the head.
+- `py -3 Art/kit/hat_fit.py <Hat>` shows a hat on the monkey with its bandana and tests whether hair or cloth comes through. Hair under the brim is fine, hair on top of it is not.
+- One lock at the back left (0.72 to 0.88 studs out, up to z 3.74) keeps any brimmed hat from going lower. The fedora gets past it with `TILT` 3 degrees forward, `BACK_RISE` and a brim that curves down behind; `SCALE` 1.05. A hat that sits low without a brim, like the propeller cap, will meet the same lock.
+- Baked at 512, then `py -3 Art/kit/fill_empty.py Fedora 195` for the black space (run it again after every bake). `uvcheck.py`: no shared texture space.
+- The picture contradicts itself: the front view has a dip in the top edge, the back view a full dome. The model follows the front, so the dip shows from behind too.
+- How it was placed, for the next hat: insert, take only the mesh, scale it by 1.2, clear the metalness map, then hat CFrame = bandana CFrame times (-0.0002, 1.0238, -0.1436) (stats pivots of both, Blender (x, y, z) to Roblox (-x, z, y), times 1.2), and `Body` = hat CFrame :ToObjectSpace(head CFrame). It faces the right way without turning. The saved test player wears the Fedora, so just start Play.
+- **How shop items attach** (`Game/src/shared/Cosmetics.luau`): `ReplicatedStorage.Cosmetics.<Id>` is a Model whose MeshParts are named after the body part they sit on (`Head`, `UpperTorso`, `LeftFoot`, `RightFoot`), each with an Attachment `Body` where the middle of that body part is; smaller parts go inside one of those. A missing item gets a plain stand-in. Ids: Fedora, TopHat, PropellerCap, Sunglasses, FakeMoustache, GoldChain, BowTie, Boots, Sneakers. Gun skins: `ReplicatedStorage.GunSkins.<Id>`, a SurfaceAppearance for the gun's `Handle`; ids GoldGun, GreenGun, OverripeGun.
+- This session: hats, sunglasses, moustache, gold chain. 3D Modeling 1: boots, sneakers.
 
-- Arms rest 38 degrees out: any lower than 36 and the hands touch the skirt.
-- Hips at z 1.00 and a little forward (y -0.06), knees at z 0.58 at the back of the leg (y 0.10), bending over a band from z 0.46 to 0.90. With the knee at the front the bare skin folded.
-- Skirt and waistcoat have a short painted shadow (0.09), and under the arms it is faded out by position (`under_arm`, 3D Modeling 1's idea). Otherwise hands and sleeves leave a dark spot that stays when they move.
-- Left as it is: her lower shoe sinks up to 0.42 studs in the walk. Only the tip of a tilted shoe shows it, and she does not walk in the game.
+## My models
 
-**The jogger is in the place**, version 100, tested in Play ([[2026-12-26 138 Jogger approved and in the place]]): `ServerStorage.Characters.Customers.Jogger`, model 134419726218337, `Art/build/Jogger.py`. No `WideArms`, no `CrouchDrop`.
+Mesh and texture IDs are in `Art/assets.json`, build scripts in `Art/build/`. Paths below are under `ServerStorage`. Attributes on a character are lost when the model is swapped: set them again.
 
-- Hips at y 0.05 keep her feet flat in the scared crouch (at y 0 they sank 0.09). Arms rest 25 degrees out.
-- Sleeve weights go by distance from the arm's axis. By height alone the flared hem counted as sleeve and tore.
+| Model | Where | Model ID | Script | Remember |
+|---|---|---|---|---|
+| Tall guard | `Characters.Guards.Tall` | 138012690298280 | `GuardTall.py` | Entry 22 |
+| Round guard | `Characters.Guards.Round` | 84398106377658 | `GuardRound.py` | `WideArms`, `PropScale` 1.15; arms 35 degrees out, lower goes into the belly; entry 37 |
+| Burly guard | `Characters.Guards.Big` | 77897655574706 | `GuardBig.py` | `WideArms`, `PropScale` 1.5; entry 61 |
+| Young clerk | `Characters.Clerk` | 75009228913853 | `Clerk.py` | No `WideArms`; entry 107 |
+| Senior advisor | `Characters.Advisor` | 121817051397761 | `Advisor.py` | No `WideArms`; arms 38 degrees out, below 36 the hands touch the skirt; entry 120 |
+| Jogger | `Characters.Customers.Jogger` | 134419726218337 | `Jogger.py` | No `WideArms`; hips at y 0.05 keep her feet flat in the crouch; entry 138 |
+| Pastry chef | `Characters.Customers.Chef` | 131474336827101 | `Chef.py` | `WideArms`, `arm_turn` 0; entry 157 |
+| Banana crate | `Props.BananaCrate` | 95030439548922 | `BananaCrate.py` | Three copies stand in the vault |
+| Getaway van | `Props.GetawayVan` | 134743060351575 | `Van.py` | After a new upload swap only the meshes; the boxes in `Collision` were made in Studio |
+| Cordless drill | `Props.Drill` | 132371059127465 | `Drill.py` | Bit points to -Z, `Bit` spins about its own Z axis |
+| Card reader, keycard | `Props.CardReader`, `Props.Keycard` | 131837107245398 | `CardReader.py` | `Lens` has no SurfaceAppearance, so the code's colour shows; entry 96 |
+| Guard baton | `Props.GuardBaton` | 121915662074726 | `GuardBaton.py` | Entry 137 |
+| Guard gun | `Props.GuardGun` | 115796016587872 | `GuardGun.py` | Length 1.36 and the shifted `Grip` keep it inside the bigger hands; entry 155 |
 
-**The guard baton is in the place**, version 100 ([[2026-12-26 137 Guard baton approved and in the place]]): `ServerStorage.Props.GuardBaton`, model 121915662074726, `Art/build/GuardBaton.py`. `PropScale` 1.5 on `Guards.Big` and 1.15 on `Guards.Round`: set it again after swapping a guard. Coding reports (2026-12-26): a real swing by the burly guard lands, all three guards look right in the wind-up, nothing goes into a head, and two players see the same. In the wind-up the baton points down behind the back, so from the front you mostly see the raised arm; that is the stand-in pose, not the model.
+## Outstanding
 
-**The guard gun is in the place**, version 112, tested in Play ([[2026-12-26 155 Guard gun approved and in the place]]): `ServerStorage.Props.GuardGun`, model 115796016587872, `Art/build/GuardGun.py`. Its length (1.36) and the shifted `Grip` keep the grip inside the bigger guards' hands.
+- **Not tested on the chef:** two players, a phone. Knocking him out works (Coding reports, 2026-12-26, one player).
+- **Hiding spots are too close** (`CowerSpots` in the map, 3.0 studs apart): raised arms of neighbours go into each other. About 3.6 would clear it. That is Map Building's work. The creator and Map Building were told on 2026-12-26; nobody has asked for the change yet.
+- **To check from 2026-12-28:** the console message "No asset content representation found". It is usual for new texture packs and fades in a day or two ([[Tool Notes]]). Seen for 108384297933731 (gold chain), 75987460652974 (sunglasses), 101672565514573 (chef, confirmed), 99469882280707 (probably the guard gun), 137813754816378 and 121884475073377 (probably jogger and baton), and since the fedora for 89011621517337, since the top hat for 74674864353356, and earlier for 94411889689062 (round guard, check from 2026-12-27). All of them drew correctly.
+- **Small faults, left as they are:** a few faces at one wrist of the tall guard share texture space (194 texels; fix it if he is ever baked again). The burly guard's feet sink and float in the walk; only walk animations of his own would fix that. The advisor's shoe sinks in the walk, but she never walks in the game.
 
-- Test real clip frames without Studio: `Art/kit/clipcheck.py` and the joint angles in `Art/kit/clips.json` (both by 3D Modeling 1). `Art/kit/holes.py` finds spots where you see inside a model.
+## Next steps
 
-- 3D Modeling 1 reports: a stiff skirt needs low hip joints (1.05 studs, not 1.27), or the knee comes through; see `RIG` and the poses "step" and "run" in `Art/build/Teller.py`.
-- Joint angles of the game's four walk and run clips: [[2026-12-25 90 Bank teller in the place]]. 3D Modeling 1 tried all four on the teller in Play. For a skirt: hips at 1.05, knees at 0.66, arms resting about 29 degrees out, `WideArms` on (without it a hand goes 0.14 studs into the skirt). For trousers: try both sets and look at the hands.
+1. **Gold chain:** in the place ([[2026-12-27 265 Gold chain in the place]]). Its banana turns yellow-green in shade; the creator said "Leave it". Not version 168 (entry 270).
+2. No shop item left to make: gun skins wait for version 5 (entry 262).
 
-## Done, in the game
+## Open questions
 
-Details of all of these: [[3D Modeling 2 - before the Studio turn with van and drill]].
+- Should the propeller cap's propeller spin in the game? (Coding's work; the model is ready for it.)
 
-- **Burly guard:** `Characters.Guards.Big`, model 77897655574706, `Art/build/GuardBig.py`, entry 61. `WideArms` = true; set it again after a swap. His feet sink and float; only walk animations of his own would fix that, the creator's decision (entry 76).
-- **Banana crate:** `Props.BananaCrate`, model 95030439548922, `Art/build/BananaCrate.py`. Three copies stand in the vault.
-- **Round guard:** `Characters.Guards.Round`, model 84398106377658, `Art/build/GuardRound.py`, entry 37. `WideArms` = true. Arms rest 35 degrees out, any lower and they sink into his belly.
-- **Tall guard:** `Characters.Guards.Tall`, entry 22. To change him: `make.py GuardTall --bake`, then `blender -b --factory-startup -P Art/kit/rig15.py -- GuardTall --poses`, upload `rig/GuardTall_R15.glb`, swap the whole model.
-- Shape tools for every human: `Art/kit/human.py`.
-- **To check from 2026-12-27:** the round guard's texture pack 94411889689062 logged "No asset content representation found" on 2026-12-25 (see [[Tool Notes]]). If it still does, or he looks untextured, look into it.
-- **To check from 2026-12-28:** the same console message for 99469882280707, seen in Play right after the guard gun went in, so probably its texture pack (not confirmed), and for 137813754816378 and 121884475073377, probably the jogger's and the baton's. The chef's is 101672565514573 (confirmed). All of them draw correctly.
+## How a character is made (works, use it again)
 
-## Next
+1. Copy the closest script: `Chef.py` or `GuardRound.py` for a big belly, `Jogger.py` for a slim body, `Advisor.py` for a skirt. Shape tools: `Art/kit/human.py`.
+2. Preview with `py -3 Art/kit/make.py <Name>`, two or three rounds, then a sheet for the creator. Bake only after their yes, with `--bake`, one Blender on the machine at a time.
+3. `Art/kit/uvcheck.py` for shared texture space, `Art/kit/holes.py` for gaps, `Art/kit/clipcheck.py` for hands against the body in the real walk and run clips.
+4. `blender -b --factory-startup -P Art/kit/rig15.py -- <Name> --poses`, look at the poses, then upload `Art/out/<Name>/rig/<Name>_R15.glb`.
+5. Fill in and run `Art/kit/rig15_place.luau` in Edit mode. Customers go in `Characters.Customers`; the code uses everyone in that folder in turn. Bank staff stand directly in `Characters`.
+6. In Play: `/go` starts the heist, `/star` makes customers run and crouch, `/calm` resets them. Check hands, neck and soles, save the place, send "Studio free".
 
-1. No model is assigned to this session now. All five customers for version 2 are in the place; ask the creator or Ideas & Docs what comes next.
-2. For version 2, relayed by Ideas & Docs (2026-12-26): 3D Modeling 1 takes the other customers. The creator's guard gun picture is approved (entry 150). Coding reports (2026-12-26): approved customers go in the folder `ServerStorage.Characters.Customers`, built like the staff models; the code uses everyone in that folder in turn. Scared customers crouch with their hands on their head, by code, so keep the standard R15 joints and attachments, and test that pose before showing them. A stiff long coat needs the number attribute `CrouchDrop` (old lady 0.15).
-3. Rules for the next humans: arms 12 degrees out from straight down unless the body is in the way, joints unrotated (agreed with Coding), so shared animations look alike. Bank staff stand directly in `ServerStorage.Characters`, like the teller and the clerk. After placing one, check the clips in Play, hands and feet.
-4. Small fault left on the tall guard: at one wrist a few faces share texture space (194 of 2048 x 2048 texels). Nobody has seen it in the game; fix it if he is ever baked again.
+Rules for new humans: joints unrotated, arms 12 degrees out unless the body is in the way. Try both clip sets: the older one (`WideArms`) keeps hands out of a wide belly. A stiff long coat needs `CrouchDrop` (old lady 0.15). For a skirt: hips at 1.05, knees at about 0.6, arms about 29 degrees out or more.
 
 ## Traps found
 
-- **A script that sent `/star` with `SendAsync` hung** in `execute_luau` until the timeout. With the call in `task.spawn` it worked.
-- **Measure a held prop against the hand too.** Leaving out the points near the hand hid that the baton's end went into an ear.
-- **Invisible floor blocks must reach under the walls** by 2 studs, or a character that leans on the wall sinks half a stud: Roblox feels for the floor a little ahead of the feet.
-- **CollisionFidelity only sticks once the part is in the place**, and the importer turns every GLB half round about Y (3D Modeling 1). With Blender (x, y, z) to Roblox (-x, z, y) that is already counted in.
-- **An outline moved inward by more than its corner radius crosses itself**, and Blender's cut comes out empty without an error. `subtract` in `Van.py` stops with a message; `shrink` in `Drill.py` never crosses.
+- **The older clips tip the head back up to 23 degrees and 8 sideways**, and `clips.json` has no head angles. Pose that yourself. Blend jaw and neck widely (0.24 on the chef; 0.08 gave a zigzag), keep neck and shirt whole under the chin, and paint no shadow on skin that cloth slides over.
+- **`SendAsync` hangs in `execute_luau`.** Put it in `task.spawn`.
+- **Measure a held prop against the hand too**, or its end can go into an ear unnoticed.
+- **Invisible floor blocks must reach 2 studs under the walls**, or a character leaning on the wall sinks half a stud.
+- **CollisionFidelity only sticks once the part is in the place.**
 - **Blender's previews show both sides of a face, Roblox only the front.** Test with rays from outside before uploading.
-- **Thin ledges and thin painted lines break into dashes in Studio** (belt top, lash line, a painted smile). Slope or round ledges, paint lash lines as bands, and make mouths thin shapes.
-- **Faces buried where shapes meet bake dark and bleed out along the join.** Keep faces with no light at all bright in the paint (`paint` in `Monkey.py`, `shaded` in `Drill.py`).
-- **An arm close to a big belly tears the cloth** when shirt and sleeve are one skin. Make each sleeve a closed piece with a round end inside the shoulder (`GuardRound.py`).
-- **Two close parts with the same `detail` weight can share texture space.** Give one a slightly different weight (0.91) and run `uvcheck.py`.
-- A painted face needs its own patch in the texture, laid out from the front (`detail` in `GuardRound.py`).
-- Skin under clothes pokes through when a joint bends: cut it off just inside the cuff.
-- Unbaked paint slides over a posed model. Judge poses on the baked one.
+- **`ds.loft` can turn an open shape inside out** (the fedora's whole brim), and no render shows it. Run `holes.py --unbaked` before showing a sheet.
+- **Thin ledges and thin painted lines break into dashes in Studio.** Round the ledges, paint bands, model mouths as thin shapes.
+- **Faces buried where shapes meet bake dark and bleed out.** Keep faces with no light bright in the paint (`paint` in `Monkey.py`, `shaded` in `Drill.py`).
+- **An arm close to a big belly tears the cloth** when shirt and sleeve are one skin. Make each sleeve a closed piece with a round end inside the shoulder.
+- **Sleeve weights go by distance from the arm's axis**, not by height, or a flared hem tears. Keep buttons stiff, at the cloth's weight.
+- **Two close parts with the same `detail` weight can share texture space.** Give one 0.91.
+- **An outline moved inward by more than its corner radius crosses itself**, and the cut comes out empty without an error (`shrink` in `Drill.py` avoids it).
+- Cut skin off just inside the cuff, or it pokes through when a joint bends.
+- Unbaked paint slides over a posed model: judge poses on the baked one.
 - QuadriFlow refuses a skin with a pinched edge without an error; `quads()` tries other grids.
-- One material on several parts paints all of them: limit painted hair to its place.

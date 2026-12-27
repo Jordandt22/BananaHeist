@@ -73,4 +73,10 @@ function Detection.isInBox(cframe: CFrame, size: Vector3, position: Vector3): bo
 		and math.abs(p.Z) <= size.Z / 2
 end
 
+-- From a place to the nearest point of a box, 0 inside it.
+function Detection.distanceToBox(cframe: CFrame, size: Vector3, position: Vector3): number
+	local p = cframe:PointToObjectSpace(position)
+	return (p - p:Max(-size / 2):Min(size / 2)).Magnitude
+end
+
 return Detection

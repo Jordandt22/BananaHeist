@@ -2,6 +2,7 @@
 -- The control hints on a computer, and the thumb buttons on a touch screen.
 -- Each button presses its InputAction, and shows only while that action is Enabled.
 local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
 local UserInputService = game:GetService("UserInputService")
 local Workspace = game:GetService("Workspace")
 
@@ -10,13 +11,16 @@ local Build = require(script.Parent.Build)
 local Icons = require(script.Parent.Icons)
 local Layout = require(script.Parent.Layout)
 local Phase = require(script.Parent.Phase)
+local Roll = require(script.Parent.Roll)
 local Theme = require(script.Parent.Theme)
 
 local HINTS = {
-	{ key = "C", text = "Crouch" },
 	{ key = "Shift", text = "Sprint" },
+	{ key = "R", text = "Reload" },
 	{ key = "Alt", text = "Shift lock" },
 }
+local DIMMED = 0.6 -- how see-through something is that does nothing now
+local DIMMED_CAP = 0.93
 
 type Spec = {
 	size: number,
@@ -26,6 +30,8 @@ type Spec = {
 }
 local AIM: Spec = { size = 72, spot = Vector2.zero, icon = Icons.Aim, iconSize = 38 }
 local SHOOT: Spec = { size = 64, spot = Vector2.new(7, -74), icon = Icons.Gun, iconSize = 40 }
+local RELOAD: Spec = { size = 52, spot = Vector2.new(21, -134), icon = Icons.Reload, iconSize = 32 }
+local SHOOT_RING = 76
 local JUMP: Spec = { size = 60, spot = Vector2.new(-72, 12), icon = Icons.Jump, iconSize = 42 }
 local CROUCH: Spec = { size = 52, spot = Vector2.new(-57, -54), icon = Icons.Crouch, iconSize = 36 }
 local SPRINT: Spec =
@@ -38,16 +44,33 @@ export type Actions = {
 	jump: InputAction?,
 	aim: InputAction?,
 	shoot: InputAction?,
-	peel: InputAction?, -- has no thumb button: its toolbar slot is the button
+	reload: InputAction?,
+	peel: InputAction?, -- no thumb button, and neither has the bazooka: the toolbar slot is the button
+	bazooka: InputAction?,
 	ready: InputAction?, -- before the heist (Lobby)
 }
-type Button = { frame: TextButton, edge: UIStroke, scale: UIScale, action: InputAction, spec: Spec }
+type Button = {
+	frame: TextButton,
+	edge: UIStroke,
+	scale: UIScale,
+	icon: ImageLabel,
+	action: InputAction,
+	spec: Spec,
+}
 
 local Controls = {
 	LeftmostSpot = SPRINT.spot.X, -- where the thumb buttons start, from the aim button
 }
 
-local function createHint(order: number, key: string, text: string): Frame
+-- Returns a function that changes the words, and dims it all while the key does nothing.
+local function createHint(
+	order: number,
+	key: string,
+	text: string
+): (Frame, (text: string, dimmed: boolean) -> ())
+	local keyText = Build.text({ FontFace = Theme.ExtraBold, Text = key, TextSize = 12 })
+	local words =
+		Build.text({ LayoutOrder = 1, Text = text, TextColor3 = Theme.TextDim, TextSize = 12 })
 	local cap = Build.group({
 		Name = "Key",
 		BackgroundColor3 = Theme.Empty,
@@ -57,19 +80,29 @@ local function createHint(order: number, key: string, text: string): Frame
 		Build.padding(5, 1),
 		Build.make("UISizeConstraint", { MinSize = Vector2.new(35, 0) }),
 		Build.make("UIListLayout", { HorizontalAlignment = Enum.HorizontalAlignment.Center }),
-		Build.text({ FontFace = Theme.ExtraBold, Text = key, TextSize = 12 }),
+		keyText,
 	})
-	return Build.group({ Name = text, LayoutOrder = order }, {
-		Build.list(Enum.FillDirection.Horizontal, 7),
-		cap,
-		Build.text({ LayoutOrder = 1, Text = text, TextColor3 = Theme.TextDim, TextSize = 12 }),
-	})
+	local hint = Build.group(
+		{ Name = text, LayoutOrder = order },
+		{ Build.list(Enum.FillDirection.Horizontal, 7), cap, words }
+	)
+	return hint,
+		function(newText, dimmed)
+			words.Text = newText
+			words.TextTransparency = if dimmed then DIMMED else 0
+			keyText.TextTransparency = if dimmed then DIMMED else 0
+			cap.BackgroundTransparency = if dimmed then DIMMED_CAP else Theme.EmptyTransparency
+		end
 end
 
 local function createButton(gui: ScreenGui, action: InputAction, spec: Spec): Button
 	local edge = Build.edge()
 	edge.Thickness = 1.5
 	local scale = Instance.new("UIScale")
+	local icon = Build.icon(spec.icon, spec.iconSize, nil, {
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.fromScale(0.5, 0.5),
+	})
 	local frame = Build.make("TextButton", {
 		Name = action.Name,
 		AutoButtonColor = false,
@@ -82,20 +115,24 @@ local function createButton(gui: ScreenGui, action: InputAction, spec: Spec): Bu
 		Build.circle(),
 		edge,
 		scale,
-		Build.icon(spec.icon, spec.iconSize, nil, {
-			AnchorPoint = Vector2.new(0.5, 0.5),
-			Position = UDim2.fromScale(0.5, 0.5),
-		}),
+		icon,
 	})
 	local binding = Instance.new("InputBinding")
 	binding.Name = "TouchBinding"
 	binding.UIButton = frame
 	binding.Parent = action
-	return { frame = frame, edge = edge, scale = scale, action = action, spec = spec }
+	return {
+		frame = frame,
+		edge = edge,
+		scale = scale,
+		icon = icon,
+		action = action,
+		spec = spec,
+	}
 end
 
--- The shots left, on the corner of the shoot button.
-local function addAmmoBadge(button: Button)
+-- The shots on the corner of the shoot button, and the ring around it that fills during a reload.
+local function addShots(button: Button)
 	local number =
 		Build.text({ FontFace = Theme.ExtraBold, TextColor3 = Theme.Panel, TextSize = 12 })
 	local badge = Build.group({
@@ -103,11 +140,33 @@ local function addAmmoBadge(button: Button)
 		AnchorPoint = Vector2.new(0.5, 0.5),
 		BackgroundTransparency = 0,
 		Position = UDim2.fromScale(0.86, 0.08),
+		ZIndex = 2, -- above the ring
 		Parent = button.frame,
 	}, { Build.circle(), Build.padding(8, 1), number })
-	Ammo.watch(function(left, low)
-		number.Text = tostring(left)
+	local ring = Build.ring(SHOOT_RING, 4, true)
+	ring.frame.Name = "ReloadRing"
+	ring.frame.AnchorPoint = Vector2.new(0.5, 0.5)
+	ring.frame.Position = UDim2.fromScale(0.5, 0.5)
+	ring.frame.Parent = button.frame
+
+	local filling: RBXScriptConnection? = nil
+	Ammo.watch(function(shots)
+		local rockets = shots.rockets or 0
+		local low = if shots.bazooka then rockets == 0 else shots.low
+		local waiting = shots.reloading and not shots.bazooka
+		Icons.apply(button.icon, if shots.bazooka then Icons.Bazooka else Icons.Gun)
+		number.Text = if shots.bazooka then tostring(rockets) else `{shots.loaded} / {shots.spare}`
 		badge.BackgroundColor3 = if low then Theme.Danger else Theme.Accent
+		ring.frame.Visible = waiting
+		button.icon.ImageTransparency = if waiting then DIMMED / 2 else 0
+		if waiting and not filling then
+			filling = RunService.RenderStepped:Connect(function()
+				ring.set(Ammo.getReload() or 0)
+			end)
+		elseif filling and not waiting then
+			filling:Disconnect()
+			filling = nil
+		end
 	end)
 end
 
@@ -125,8 +184,18 @@ function Controls.mount(gui: ScreenGui, actions: Actions)
 		AnchorPoint = Vector2.new(1, 0.5),
 		Parent = gui,
 	}, 9, { Build.padding(9, 8), Build.list(Enum.FillDirection.Vertical, 5), hintScale })
+	local crouchHint, setCrouchHint = createHint(0, "C", "Crouch")
+	crouchHint.Parent = hints
 	for order, hint in HINTS do
-		createHint(order, hint.key, hint.text).Parent = hints
+		local line, setLine = createHint(order, hint.key, hint.text)
+		line.Parent = hints
+		if hint.text == "Reload" then
+			local function dim()
+				setLine(hint.text, Ammo.isBazooka()) -- the bazooka has nothing to reload
+			end
+			player:GetAttributeChangedSignal("InHand"):Connect(dim)
+			dim()
+		end
 	end
 
 	local sprint = createButton(gui, actions.sprint, SPRINT)
@@ -137,8 +206,11 @@ function Controls.mount(gui: ScreenGui, actions: Actions)
 	end
 	if actions.shoot then
 		local shoot = createButton(gui, actions.shoot, SHOOT)
-		addAmmoBadge(shoot)
+		addShots(shoot)
 		table.insert(buttons, shoot)
+	end
+	if actions.reload then
+		table.insert(buttons, createButton(gui, actions.reload, RELOAD))
 	end
 	if actions.aim then
 		local aim = createButton(gui, actions.aim, AIM)
@@ -149,7 +221,16 @@ function Controls.mount(gui: ScreenGui, actions: Actions)
 
 	-- Not before the heist: you cannot shoot yet.
 	local function isGunButton(button: Button): boolean
-		return button.action == actions.aim or button.action == actions.shoot
+		return button.action == actions.aim
+			or button.action == actions.shoot
+			or button.action == actions.reload
+	end
+	-- The key reloads at any time, but the button is only there with the gun out.
+	local function isOn(button: Button): boolean
+		if button.action == actions.reload then
+			return actions.shoot ~= nil and actions.shoot.Enabled and not Ammo.isBazooka()
+		end
+		return button.action.Enabled
 	end
 	local function render()
 		local input = UserInputService.PreferredInput
@@ -158,7 +239,7 @@ function Controls.mount(gui: ScreenGui, actions: Actions)
 		for _, button in buttons do
 			button.frame.Visible = active
 				and input == Enum.PreferredInput.Touch
-				and button.action.Enabled
+				and isOn(button)
 				and (Phase.isPlaying() or not isGunButton(button))
 		end
 	end
@@ -167,17 +248,23 @@ function Controls.mount(gui: ScreenGui, actions: Actions)
 	end
 	UserInputService:GetPropertyChangedSignal("PreferredInput"):Connect(render)
 	Workspace:GetAttributeChangedSignal("HeistState"):Connect(render)
-	player:GetAttributeChangedSignal("Down"):Connect(render)
+	for _, name in { "Down", "InHand" } do
+		player:GetAttributeChangedSignal(name):Connect(render)
+	end
 	render()
 
 	player:GetAttributeChangedSignal("Crouching"):Connect(function()
 		setLit(crouch.edge, player:GetAttribute("Crouching") == true)
 	end)
-	actions.sprint.Pressed:Connect(function()
-		setLit(sprint.edge, true)
+	player:GetAttributeChangedSignal("Sprinting"):Connect(function()
+		setLit(sprint.edge, player:GetAttribute("Sprinting") == true)
 	end)
-	actions.sprint.Released:Connect(function()
-		setLit(sprint.edge, false)
+
+	Roll.watch(function(sprinting, enough)
+		local dimmed = sprinting and not enough
+		setCrouchHint(if sprinting then "Roll" else "Crouch", dimmed)
+		Icons.apply(crouch.icon, if sprinting then Icons.Roll else Icons.Crouch)
+		crouch.icon.ImageTransparency = if dimmed then DIMMED else 0
 	end)
 
 	Layout.watch(function(metrics)
